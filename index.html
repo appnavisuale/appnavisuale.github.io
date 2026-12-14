@@ -448,9 +448,13 @@ function archView(){var A=(ARCH||[]).slice().sort(function(a,b){return bName(a).
   if(!A.length)h+='<div class="empty">Закрытых досок нет</div>';$('tk').innerHTML=h;keepScreen();
   Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');SHOWA=0;store('nv:board',BOARD);VIEW='tasks';store('nv:view','tasks');nav();tasksView()}})}
 /* v2267: карточка — ссылки доски (таблица КП, сайт, соцсети) и перенос срока */
-function cardLinks(t){sbq('tasks?select=title,descr&board=eq.'+encodeURIComponent(t.board)+'&is_link=eq.true&archived=eq.false&order=pos&limit=12',function(ls){if(CARD!==t.id||!$('cpl'))return;var u=[];
-  (ls||[]).forEach(function(x){var m=String(x.title||'').match(/https?:\/\/[^\s<]+/);if(m&&u.indexOf(m[0])===-1)u.push(m[0])});if(!u.length)return;
-  $('cpl').innerHTML='<div class="sl">Ссылки</div><div class="lks">'+u.map(function(x){return lkH(esc(x))}).join('')+'</div>'},1)}
+function cardLinks(t){var tx=String((t.title||'')+' '+(t.descr||'')).toLowerCase(),want={tab:/кп|контент|план|таблиц|статист|тем[аыу ]|текст|визуал|рубрик|отч[её]т/.test(tx),ig:/сторис|reels|рилс|пост|подписк|актуал|инст|лент|шапк|профил|обложк/.test(tx),site:/сайт|site|лендинг/.test(tx)};
+  if(!want.tab&&!want.ig&&!want.site)return;   /* v2269: только ссылки по теме задачи; колонки конкурентов и референсов — никогда */
+  sbq('lists?select=id,name&board=eq.'+encodeURIComponent(t.board),function(ls){var bad={};(ls||[]).forEach(function(l){if(/конкурент|референс|competitor|reference|вдохнов/i.test(l.name))bad[l.id]=1});
+  sbq('tasks?select=title,list_id&board=eq.'+encodeURIComponent(t.board)+'&is_link=eq.true&archived=eq.false&order=pos&limit=40',function(xs){if(CARD!==t.id||!$('cpl'))return;var u=[];
+  (xs||[]).forEach(function(x){if(bad[x.list_id])return;var m=String(x.title||'').match(/https?:\/\/[^\s<]+/);if(!m||u.indexOf(m[0])!==-1)return;var h=m[0];
+    var k=/docs\.google\.com\/spreadsheets/.test(h)?'tab':/instagram\.com/.test(h)?'ig':/t\.me|vk\.com|youtube|tiktok|rutube|dzen|tenchat|facebook|max\.ru|trello\.com|docs\.google|drive\.google/.test(h)?'':'site';if(k&&want[k])u.push(h)});
+  if(!u.length)return;$('cpl').innerHTML='<div class="sl">Ссылки</div><div class="lks">'+u.map(function(x){return lkH(esc(x))}).join('')+'</div>'},1)},1)}
 function mskDay(off){var d=new Date(Date.now()+off*864e5);return d.toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'})}
 function moveBox(t){var bx=$('mv');if(!bx)return;if(bx.innerHTML){bx.innerHTML='';return}
   var hm=t.due?new Date(t.due).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}):'12:00',wd=new Date(mskDay(0)+'T12:00:00+03:00').getDay(),fr=((5-wd+7)%7)||7;
