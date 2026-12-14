@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Navisuale</title><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* v2231: стиль Эйвы — тёмное пространство, зелёный свет (#08221E, #0C2F29, #5FD9AE, #EEF6F3, Manrope) */
 :root{--sp:#08221E;--dp:#0C2F29;--li:#5FD9AE;--tx:#EEF6F3;--mu:rgba(238,246,243,.55);--ln:rgba(95,217,174,.16);--gl:rgba(95,217,174,.35);--ac:#5FD9AE;--or:#5FD9AE;--rd:#ff7a7a;--soft:rgba(238,246,243,.06)}
@@ -97,9 +97,54 @@ html,body{overflow-x:hidden}
 .lgn{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(45% 45% at 50% 42%,rgba(95,217,174,.22),transparent 70%)}.lgn h1{margin:0;font-size:52px;font-weight:800;letter-spacing:-.02em}.lgn p{color:var(--mu);margin:10px 0 30px;font-size:16px}.lgn small{color:var(--mu);margin-top:16px;font-size:12px}
 @media (min-width:1100px){body.cpo #tk{margin-right:420px}}
 @media (max-width:699px){.vh{padding:10px 16px 8px}.vh h1{display:none}.grp{padding:14px 16px 8px}.tc{margin:0 12px 8px}.cols{padding:6px 14px 30px;gap:10px}.col{width:84vw}.bgrid{padding:6px 14px 30px;grid-template-columns:1fr 1fr}#cp{width:100%}}
+
+/* v2263: тонкий стиль Эйвы — лёгкие веса, моно-подписи, тонкие линии, углы 2–4 px, рассеянный свет без границ */
+:root{--mono:'JetBrains Mono',ui-monospace,monospace;--mu:#8fb3aa;--ln:rgba(95,217,174,.14);--rd:#F2727F}
+body{font-weight:400;background:transparent}
+body:before,body:after{content:'';position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(80px)}
+body:before{width:70vmax;height:70vmax;right:-25vmax;top:-35vmax;background:radial-gradient(circle,rgba(95,217,174,.20),rgba(95,217,174,0) 65%);animation:drift 26s ease-in-out infinite alternate}
+body:after{width:55vmax;height:55vmax;left:-25vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(95,217,174,.10),rgba(95,217,174,0) 65%);animation:drift 34s ease-in-out infinite alternate-reverse}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6vmax,5vmax) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){body:before,body:after,.orb,.logo i{animation:none}}
+.logo{display:flex;align-items:center;gap:12px;font-weight:300;font-size:19px;letter-spacing:.02em;text-shadow:none;margin:2px 8px 26px}
+.logo i{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle,rgba(190,255,232,.95) 0,rgba(95,217,174,.7) 22%,rgba(95,217,174,.18) 52%,rgba(95,217,174,0) 72%);animation:breath 5s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.12);opacity:1}}
+.shd,.grp,.sl,.colh span,.rw span,.tc .m,.cm2 small,.lgn small,.vh .sub{font-family:var(--mono);font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+.tc .m{letter-spacing:.04em;font-size:10.5px;text-transform:none}.tc .pjn,.tc .dl{font-weight:500}
+.rw span{font-size:9.5px;padding-top:2px}
+.vh h1,#mtitle,.cpt{font-weight:300;letter-spacing:-.005em}.vh h1{font-size:28px}.cpt{font-size:22px}
+.nv{font-weight:500;font-size:13.5px;border-radius:3px}.nv.on{background:rgba(95,217,174,.10);box-shadow:inset 2px 0 0 var(--li)}
+.pj{border-radius:3px}.pj b{font-family:var(--mono);font-weight:500;font-size:11px}
+.tc,.col,.bc,.rows,.ds,.cm2,.fl,.op,.note,.b,.toast,#burger,.cpx,.cin textarea,.tb2,.chip,.lk,.big{border-radius:3px}
+.tc{background:rgba(12,47,41,.55);padding:14px 15px}.tc .tt{font-weight:500;font-size:13.5px}.tc:hover{border-color:rgba(95,217,174,.32)}
+.tc.late{box-shadow:inset 2px 0 0 var(--rd)}.tc.today{box-shadow:inset 2px 0 0 var(--li)}.tc.sel{box-shadow:0 0 0 1px var(--li)}
+.ckb{width:18px;height:18px;border-width:1px;top:14px}.ckb.on{box-shadow:0 0 12px var(--li)}
+.ci i{border-width:1px;border-radius:2px}
+.col{background:rgba(12,47,41,.35)}.col .colh{font-weight:500}
+.bc{background:rgba(12,47,41,.55)}.bc b{font-weight:400;font-size:16px}
+.tb2,.chip{font-weight:500}.tb2.on,.chip.on{box-shadow:none}
+.b{font-weight:500}.b.p{box-shadow:0 0 24px rgba(95,217,174,.28)}
+.st b{font-weight:300;font-size:20px}.nm b{font-weight:500}
+.op{font-weight:500}.op .ic{border-radius:3px}
+.pn{border-radius:4px 4px 0 0}
+#side{background:rgba(8,34,30,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#cp{background:#0b2a25}
+.me{font-weight:500}.me span{background:radial-gradient(circle,rgba(190,255,232,.9),rgba(95,217,174,.45) 40%,rgba(95,217,174,0) 72%)}
+.ld:before{background:radial-gradient(circle,rgba(190,255,232,.9),rgba(95,217,174,.35) 40%,rgba(95,217,174,0) 70%);width:46px;height:46px;animation:breath 2.6s ease-in-out infinite}
+.ld{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+/* вход */
+.lgn{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px;background:none;position:relative;overflow:hidden}
+.orb{--o:min(90vmin,620px);width:var(--o);height:var(--o);flex:none;margin:calc(var(--o)*-.3) 0 calc(var(--o)*-.38);background:radial-gradient(closest-side,rgba(215,255,240,.8) 0,rgba(140,235,200,.5) 6%,rgba(95,217,174,.3) 14%,rgba(95,217,174,.17) 24%,rgba(95,217,174,.09) 36%,rgba(95,217,174,.04) 50%,rgba(95,217,174,.015) 66%,rgba(95,217,174,0) 100%);pointer-events:none;animation:breath 6s ease-in-out infinite}
+.lgn h1{margin:0;font-size:clamp(40px,8vw,64px);font-weight:200;letter-spacing:.02em;position:relative}
+.lgn p{color:var(--mu);margin:12px 0 38px;font-size:15px;font-weight:300;position:relative}
+.lgb{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:3px;background:var(--li);color:var(--sp);font-weight:600;font-size:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 0 34px rgba(95,217,174,.35);position:relative;font-family:inherit}
+.lgb:hover{box-shadow:0 0 44px rgba(95,217,174,.5)}.lgb svg{width:18px;height:18px}
+.lgs{margin-top:22px;min-height:20px;color:var(--mu);font-size:13px;font-weight:300;position:relative}.lgs a{color:var(--li);text-decoration:none;border-bottom:1px solid rgba(95,217,174,.35)}
+.lgalt{margin-top:28px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);cursor:pointer;position:relative}.lgalt:hover{color:var(--tx)}
+#tgw{margin-top:16px;min-height:0;position:relative}
 </style></head>
 <body>
-<div id="shell"><aside id="side"><div class="logo">Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
+<div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
 <main id="main"><div id="mtop"><span id="burger">☰</span><span id="mtitle">Navisuale</span></div><div id="app"><div class="ld">Собираю ленту…</div></div><div id="tk" style="display:none"></div></main></div>
 <div id="cp"><div class="cpx" id="cpx">✕</div><div id="cpb"></div><div class="cpf" id="cpf"></div></div>
 <div class="toast" id="toast"></div>
@@ -213,7 +258,9 @@ function bName(b){var n=String(b.name||'');if(n.length>2&&n===n.toUpperCase())n=
 function sbReady(cb){if(SB&&SB.tok)return cb();try{var c=JSON.parse(stored('nv:sb')||'null');if(c&&c.exp>Date.now()&&c.tok){SB=c;meLine();return cb()}}catch(e){}
   run('tasksLogin',[TOK],function(r){if(!r||r.err||!r.token){$('tk').innerHTML='<div class="empty">❗ '+esc((r&&r.err)||'Не получилось войти в задачи')+'</div>';return}
     SB={url:r.url,pub:r.pub,tok:r.token,nick:r.nick,name:r.name,lead:!!r.lead,exp:Date.now()+29*864e5};store('nv:sb',SB);store('nv:name',r.name||'');meLine();cb()})}
-function sbq(path,cb,quiet){fetch(SB.url+'/rest/v1/'+path,{headers:{apikey:SB.pub,'x-eywa':SB.tok}}).then(function(r){if(!r.ok)throw new Error('база ответила '+r.status);return r.json()}).then(cb).catch(function(e){if(quiet)return cb(null);$('tk').innerHTML='<div class="empty">❗ Не получилось открыть задачи — '+esc(e.message||'нет связи')+'</div>'})}
+var SBPX=0;try{SBPX=sessionStorage.getItem('nv:px')==='1'}catch(e){}
+function sbPx(path,cb,quiet){run('sbGet',[null,path,SB.tok],function(x){if(x&&x.rows)return cb(x.rows);if(quiet)return cb(null);$('tk').innerHTML='<div class="empty">❗ Не получилось открыть задачи — '+esc((x&&x.err)||'нет связи')+'</div>'})}
+function sbq(path,cb,quiet){if(SBPX)return sbPx(path,cb,quiet);fetch(SB.url+'/rest/v1/'+path,{headers:{apikey:SB.pub,'x-eywa':SB.tok}}).then(function(r){if(!r.ok)throw new Error('база ответила '+r.status);return r.json()}).then(cb).catch(function(e){if(e instanceof TypeError){SBPX=1;try{sessionStorage.setItem('nv:px','1')}catch(e2){}return sbPx(path,cb,quiet)}if(quiet)return cb(null);$('tk').innerHTML='<div class="empty">❗ Не получилось открыть задачи — '+esc(e.message||'нет связи')+'</div>'})}
 function loadBoards(cb){if(BOARDS)return cb();var now=new Date().toISOString();
   sbq('boards?select=id,name,codes&archived=eq.false&order=name',function(bs){
     if(!bs.length&&!loadBoards.re){loadBoards.re=1;store('nv:sb',null);SB=null;return sbReady(function(){loadBoards(cb)})}
@@ -278,9 +325,20 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
     },1)},1)},1)})}
 function linkify(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--li)">$1</a>')}
 /* вход в браузере */
-function loginScreen(){document.body.innerHTML='<div class="lgn"><h1>Navisuale</h1><p>Вся работа в одном пространстве</p><div id="tgw"></div><small>Без пароля — подтверждение придёт в Telegram</small></div>';
-  var sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';sc.setAttribute('data-telegram-login','navisuale_tasks_bot');sc.setAttribute('data-size','large');sc.setAttribute('data-radius','12');sc.setAttribute('data-onauth','onTgAuth(user)');sc.setAttribute('data-request-access','write');$('tgw').appendChild(sc)}
-function onTgAuth(u){fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webLogin',args:[u]})}).then(function(r){return r.json()}).then(function(x){if(!x||x.err){alert((x&&x.err)||'Не получилось войти');return}store('nv:t',x.t);store('nv:name',x.name||'');location.reload()}).catch(function(){alert('Нет связи, попробуй ещё раз')})}
+function loginScreen(){document.body.innerHTML='<div class="lgn"><div class="orb"></div><h1>Navisuale</h1><p>Вся работа в одном пространстве</p><button class="lgb" id="lgb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9 14l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9 14Z"/></svg>Войти через Telegram</button><div class="lgs" id="lgs"></div><div class="lgalt" id="lgalt">Войти по номеру телефона</div><div id="tgw"></div></div>';
+  $('lgb').onclick=webGo;$('lgalt').onclick=function(){$('lgalt').style.display='none';var sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';sc.setAttribute('data-telegram-login','navisuale_tasks_bot');sc.setAttribute('data-size','large');sc.setAttribute('data-radius','3');sc.setAttribute('data-onauth','onTgAuth(user)');sc.setAttribute('data-request-access','write');$('tgw').appendChild(sc)}}
+function onTgAuth(u){fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webLogin',args:[u]})}).then(function(r){return r.json()}).then(function(x){if(!x||x.err){alert((x&&x.err)||'Не получилось войти');return}webIn(x)}).catch(function(){alert('Нет связи, попробуй ещё раз')})}
+function webIn(x){store('nv:t',x.t);store('nv:name',x.name||'');location.replace(location.pathname)}
+/* v2263: вход без номера — код знает только эта страница, Эйва спрашивает в Telegram «Это ты?», страница сама забирает пропуск */
+var WEB={};function webCode(){var a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint8Array(32),r='';crypto.getRandomValues(b);for(var i=0;i<32;i++)r+=a[b[i]%a.length];return r}
+function webDev(){var u=navigator.userAgent,b=/Edg\//.test(u)?'Edge':/YaBrowser/.test(u)?'Яндекс':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'',o=/iPad|Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac OS/.test(u)?'Mac':/Windows/.test(u)?'Windows':/Linux/.test(u)?'Linux':'';return (b+(b&&o?', ':'')+o)||'браузер'}
+function webGo(){if(!WEB.code){WEB.code=webCode();WEB.t0=Date.now()}var c=WEB.code,tg='tg://resolve?domain=navisuale_tasks_bot&start=web_'+c,web='https://t.me/navisuale_tasks_bot?start=web_'+c;
+  webPollOnce(1);var hid=0,vh=function(){if(document.hidden)hid=1};document.addEventListener('visibilitychange',vh);window.addEventListener('blur',vh,{once:true});
+  location.href=tg;$('lgs').innerHTML='Открываю Telegram…';
+  setTimeout(function(){$('lgs').innerHTML=(hid?'В Telegram нажми «Да, это я» — и вход здесь сам':'Telegram не открылся? <a href="'+web+'" target="_blank" rel="noopener">Открыть через t.me</a>')},1600);
+  if(!WEB.iv)WEB.iv=setInterval(function(){webPollOnce(0)},2500)}
+function webPollOnce(first){if(Date.now()-WEB.t0>5*60*1000){clearInterval(WEB.iv);WEB.iv=0;WEB.code='';$('lgs').innerHTML='Время вышло — нажми «Войти» ещё раз';return}if(WEB.busy)return;WEB.busy=1;
+  fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webPoll',args:[{code:WEB.code,dev:first?webDev():''}]})}).then(function(r){return r.json()}).then(function(x){WEB.busy=0;if(x&&x.t){clearInterval(WEB.iv);$('lgs').innerHTML='✓ Вход подтверждён';webIn(x)}}).catch(function(){WEB.busy=0})}
 
 /* v2262: ссылки — коротко и аккуратно: «Google Таблица», «Instagram @ник», домен; полная ссылка — в подсказке */
 function prettyLink(u){try{var x=new URL(u),h=x.hostname.replace(/^www\./,''),p=x.pathname;
@@ -291,6 +349,10 @@ function prettyLink(u){try{var x=new URL(u),h=x.hostname.replace(/^www\./,''),p=
 function lkH(u){return '<a class="lk" href="'+u+'" target="_blank" rel="noopener" title="'+u+'" onclick="event.stopPropagation()"><span>🔗 '+esc(prettyLink(u.replace(/&amp;/g,'&')))+'</span></a>'}
 linkify=function(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,function(u){return lkH(u)})};
 var tcH0=tcH;tcH=function(t,showB){var h=tcH0(t,showB);if(/https?:\/\//.test(t.title||''))h=h.replace(/<div class="tt">([^<]*)<\/div>/,function(m,a){return '<div class="tt">'+linkify(a)+'</div>'});return h};
+/* v2263: Telegram — «Назад» закрывает карточку, меню и окно; свайп вниз не сворачивает приложение */
+try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var bbSync=function(){var o=$('cp').classList.contains('on')||$('side').classList.contains('open')||$('sh').classList.contains('on');o?TG.BackButton.show():TG.BackButton.hide()};
+  TG.BackButton.onClick(function(){if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else drawer(0);bbSync()});
+  new MutationObserver(bbSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})}}}catch(e){}
 /* запуск */
 $('burger').onclick=function(){drawer(!$('side').classList.contains('open'))};$('dbg').onclick=function(){drawer(0)};$('cpx').onclick=closeCard;meLine();
 if(!INIT&&!T0)loginScreen();else{var v0=SP&&/^p_/.test(SP)?'feed':(stored('nv:view')||'feed');if(!TITLES[v0])v0='feed';go(v0)}
