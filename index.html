@@ -227,6 +227,19 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 @media (min-width:700px){#app{min-width:380px}}
 
 @media (max-width:374px){.pf{gap:12px;padding:10px 12px 12px}.av{width:64px;height:64px}.st{font-size:10px;gap:6px}.st b{font-size:17px}}
+
+/* v2267: архив */
+.tc.arc{opacity:.62}.tc.arc .ckb{display:none}.col.arcl{opacity:.75}.colh em{font-style:normal;font-weight:400;color:var(--wm);font-size:11px;margin-left:6px}
+.pj .cnt{margin-left:auto;color:var(--wm);font-size:11px}
+.note2{margin:0 26px 12px;padding:10px 14px;border:1px solid var(--wl);border-radius:3px;color:var(--wm);font-size:12.5px}
+@media (max-width:699px){.note2{margin:0 14px 10px}}
+
+/* v2267: перенос и ссылки в карточке */
+.mvb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.mvb .b{padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.mvb .b small{color:var(--wm);font-weight:400;font-size:11px}
+.mvd{position:relative;justify-content:center}.mvd input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.lks{display:flex;flex-wrap:wrap;gap:8px}.lks .lk{padding:7px 10px;font-size:12.5px;max-width:100%}
+.cpf .b{cursor:pointer}
+.cpt.long{font-size:17px;line-height:1.35}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -314,7 +327,7 @@ window.onerror=function(m){var a=$('app');if(a&&/Собираю/.test(a.textCont
 var FEED0=0;function feedStart(){if(FEED0)return;FEED0=1;if(D.boot)load(SP&&/^p_/.test(SP)?'':'');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}}
 /* v2261: каркас Navisuale — разделы, вход в браузере, задачи из базы */
 /* v2265: мгновенно — прошлый экран из памяти телефона сразу, свежий сверху через секунду */
-function hkey(){return 'nv:h:'+VIEW+':'+(VIEW==='day'?DAYTAB:(BOARD||stored('nv:board')||'all'))}
+function hkey(){return 'nv:h:'+VIEW+':'+(VIEW==='day'?DAYTAB:VIEW==='arch'?'':(BOARD||stored('nv:board')||'all')+(SHOWA?':a':''))}
 function showCached(){var h=stored(hkey());if(!h)return false;$('tk').innerHTML=h;bindTc($('tk'));return true}
 function keepScreen(){try{localStorage.setItem(hkey(),$('tk').innerHTML)}catch(e){}}
 var VIEW='feed',SB=null,BOARDS=null,BOARD=null,PEOPLE={},CARD=null,DAYTAB='me',ODUE={};
@@ -322,7 +335,7 @@ var ICO={day:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
  tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>',
  feed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
  eywa:'<svg viewBox="0 0 24 24"><defs><radialGradient id="eg"><stop offset="0" stop-color="#5FD9AE" stop-opacity=".6"/><stop offset=".45" stop-color="#5FD9AE" stop-opacity=".3"/><stop offset="1" stop-color="#5FD9AE" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#eg)"/></svg>'};
-var TITLES={day:'Мой день',tasks:'Задачи',feed:'Лента',eywa:'Эйва'};
+var TITLES={day:'Мой день',tasks:'Задачи',feed:'Лента',eywa:'Эйва',arch:'Архив'};var ARCH=null,SHOWA=0;
 function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function nav(){$('nav').innerHTML=['day','tasks','feed','eywa'].map(function(v){return '<div class="nv'+(v===VIEW?' on':'')+'" data-v="'+v+'">'+ICO[v]+TITLES[v]+'</div>'}).join('');
@@ -340,15 +353,15 @@ function go(v){VIEW=v;store('nv:view',v);drawer(0);closeCard();nav();$('mtitle')
   if(v==='eywa'){sideList();$('tk').innerHTML='<div class="vh"><div><h1>Эйва</h1><div class="sub">Разговор с Эйвой скоро будет прямо здесь</div></div></div><div class="empty">Пока пиши Эйве в чат — голосом или текстом, как обычно<br><br><span class="b p" id="toE" style="display:inline-block;padding:13px 22px">Открыть чат с Эйвой</span></div>';
     $('toE').onclick=function(){var u='https://t.me/navisuale_tasks_bot';if(TG&&TG.initData){try{TG.openTelegramLink(u)}catch(e){}setTimeout(function(){try{TG.close()}catch(e){}},250)}else{location.href='tg://resolve?domain=navisuale_tasks_bot';setTimeout(function(){window.open(u,'_blank')},1200)}};return}
   $('plh').textContent='ПРОЕКТЫ';if(!showCached())$('tk').innerHTML='<div class="ld">Открываю задачи…</div>';
-  sbReady(function(){loadBoards(function(){sideList();if(VIEW==='day')dayView();else tasksView()})})}
+  sbReady(function(){loadBoards(function(){sideList();if(VIEW==='day')dayView();else if(VIEW==='arch')archView();else tasksView()})})}
 function sideList(){var h='';
   if(VIEW==='feed'||(VIEW==='eywa'&&!BOARDS)){if(!D||!D.units)return;$('plh').textContent='ПРОЕКТЫ';h=D.units.map(function(u){return '<div class="pj'+(u.id===D.cur&&VIEW==='feed'?' on':'')+'" data-u="'+esc(u.id)+'">'+icH(u.p,u.label)+'<span class="pn9">'+esc(u.label)+'</span></div>'}).join('');$('plist').innerHTML=h;
     Array.prototype.forEach.call($('plist').querySelectorAll('.pj'),function(x){x.onclick=function(){drawer(0);var id=x.getAttribute('data-u');if(VIEW!=='feed'){var was=D.cur;go('feed');if(id!==was)load(id);return}if(id!==D.cur)load(id)}});return}
   if(!BOARDS)return;$('plh').textContent='ПРОЕКТЫ';
-  var row=function(b){return '<div class="pj'+(VIEW==='tasks'&&BOARD===b.id?' on':'')+'" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<span class="pn9">'+esc(bName(b))+'</span>'+(ODUE[b.id]?'<b>'+ODUE[b.id]+'</b>':'')+'</div>'},srt=function(a,b){return bName(a).localeCompare(bName(b),'ru')};
+  var row=function(b){return '<div class="pj'+(VIEW==='tasks'&&BOARD===b.id?' on':'')+'" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<span class="pn9">'+esc(bName(b))+'</span>'+(ODUE[b.id]?'<b>'+ODUE[b.id]+'</b>':'')+'</div>'},srt=function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||bName(a).localeCompare(bName(b),'ru')};
   var pr=BOARDS.filter(function(b){return b.codes&&b.codes.length}).sort(srt),ag=BOARDS.filter(function(b){return !(b.codes&&b.codes.length)}).sort(srt);
-  h=pr.map(row).join('')+(ag.length?'<div class="shd">АГЕНТСТВО</div>'+ag.map(row).join(''):'');$('plist').innerHTML=h;
-  Array.prototype.forEach.call($('plist').querySelectorAll('.pj'),function(x){x.onclick=function(){drawer(0);BOARD=x.getAttribute('data-b');store('nv:board',BOARD);if(VIEW!=='tasks')go('tasks');else{showCached();tasksView()}}})}
+  h=pr.map(row).join('')+(ag.length?'<div class="shd">АГЕНТСТВО</div>'+ag.map(row).join(''):'')+(SB&&SB.lead&&ARCH&&ARCH.length?'<div class="shd">АРХИВ</div><div class="pj'+(VIEW==='arch'?' on':'')+'" id="toArch"><i class="pi">↺</i><span class="pn9">Закрытые доски</span><span class="cnt">'+ARCH.length+'</span></div>':'');$('plist').innerHTML=h;if($('toArch'))$('toArch').onclick=function(){drawer(0);go('arch')};
+  Array.prototype.forEach.call($('plist').querySelectorAll('.pj[data-b]'),function(x){x.onclick=function(){drawer(0);BOARD=x.getAttribute('data-b');SHOWA=0;store('nv:board',BOARD);if(VIEW!=='tasks')go('tasks');else{showCached();tasksView()}}})}
 function bName(b){if(b&&b.codes&&b.codes.length&&IC.names){var nm=b.codes.map(function(c){return IC.names[c]}).filter(Boolean);if(nm.length===b.codes.length)return nm.join(' и ')}var n=String(b.name||'');if(n.length>2&&n===n.toUpperCase())n=n.toLowerCase().replace(/(^|[\s\-«(])([a-zа-яё])/g,function(m,a,c){return a+c.toUpperCase()}).replace(/\b(Smm|Aam|Adt|Usa)\b/g,function(x){return x.toUpperCase()}).replace(/ (И|And) /g,function(x){return x.toLowerCase()});return n}
 /* база задач */
 function sbReady(cb){if(SB&&SB.tok)return cb();try{var c=JSON.parse(stored('nv:sb')||'null');if(c&&c.exp>Date.now()&&c.tok){SB=c;meLine();return cb()}}catch(e){}
@@ -357,22 +370,23 @@ function sbReady(cb){if(SB&&SB.tok)return cb();try{var c=JSON.parse(stored('nv:s
 var SBPX=0;try{SBPX=sessionStorage.getItem('nv:px')==='1'}catch(e){}
 function sbPx(path,cb,quiet){run('sbGet',[null,path,SB.tok],function(x){if(x&&x.rows)return cb(x.rows);if(quiet)return cb(null);$('tk').innerHTML='<div class="empty">❗ Не получилось открыть задачи — '+esc((x&&x.err)||'нет связи')+'</div>'})}
 function sbq(path,cb,quiet){if(SBPX)return sbPx(path,cb,quiet);fetch(SB.url+'/rest/v1/'+path,{headers:{apikey:SB.pub,'x-eywa':SB.tok}}).then(function(r){if(!r.ok)throw new Error('база ответила '+r.status);return r.json()}).then(cb).catch(function(e){if(e instanceof TypeError){SBPX=1;try{sessionStorage.setItem('nv:px','1')}catch(e2){}return sbPx(path,cb,quiet)}if(quiet)return cb(null);$('tk').innerHTML='<div class="empty">❗ Не получилось открыть задачи — '+esc(e.message||'нет связи')+'</div>'})}
-function loadBoards(cb){if(BOARDS)return cb();try{var c=JSON.parse(stored('nv:bd')||'null');if(c&&c.b&&c.b.length){BOARDS=c.b;PEOPLE=c.p||{};ODUE=c.o||{};cb();fetchBoards(function(){sideList()});return}}catch(e){}fetchBoards(cb)}
+function loadBoards(cb){if(BOARDS)return cb();try{var c=JSON.parse(stored('nv:bd')||'null');if(c&&c.b&&c.b.length){BOARDS=c.b;PEOPLE=c.p||{};ODUE=c.o||{};ARCH=c.a||null;cb();fetchBoards(function(){sideList()});return}}catch(e){}fetchBoards(cb)}
 function fetchBoards(cb){var now=new Date().toISOString();
   sbq('boards?select=id,name,codes&archived=eq.false&order=name',function(bs){
     if(!bs){return}if(!bs.length&&!fetchBoards.re){fetchBoards.re=1;store('nv:sb',null);SB=null;return sbReady(function(){fetchBoards(cb)})}
     BOARDS=bs;sbq('people?select=nick,name',function(pp){(pp||[]).forEach(function(p){PEOPLE[p.nick]=p.name||p.nick});
-      sbq('tasks?select=board&archived=eq.false&done=eq.false&is_link=eq.false&due=lt.'+encodeURIComponent(now),function(od){ODUE={};(od||[]).forEach(function(t){if(bById(t.board))ODUE[t.board]=(ODUE[t.board]||0)+1});store('nv:bd',{b:BOARDS,p:PEOPLE,o:ODUE});cb()},1)},1)})}
+      sbq('tasks?select=board&archived=eq.false&done=eq.false&is_link=eq.false&due=lt.'+encodeURIComponent(now),function(od){ODUE={};(od||[]).forEach(function(t){if(bById(t.board))ODUE[t.board]=(ODUE[t.board]||0)+1});var fin=function(){store('nv:bd',{b:BOARDS,p:PEOPLE,o:ODUE,a:ARCH});cb()};if(SB&&SB.lead)sbq('boards?select=id,name,codes&archived=eq.true&order=name',function(ab){ARCH=ab||[];fin()},1);else fin()},1)},1)})}
 function bById(id){for(var i=0;i<(BOARDS||[]).length;i++)if(BOARDS[i].id===id)return BOARDS[i];return null}
+function bAny(id){var b=bById(id);if(b)return b;for(var i=0;i<(ARCH||[]).length;i++)if(ARCH[i].id===id)return ARCH[i];return null}
 var MSK={timeZone:'Europe/Moscow'};
 function dkey(d){return new Date(d).toLocaleDateString('en-CA',MSK)}
 function dueTxt(due){if(!due)return '';var d=new Date(due),k=dkey(d),t=dkey(Date.now()),y=dkey(Date.now()-864e5),m=dkey(Date.now()+864e5),hm=d.toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});
   var dd=k===t?'сегодня':k===m?'завтра':k===y?'вчера':d.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'});return dd+(hm&&hm!=='00:00'&&hm!=='12:00'?', '+hm+' мск':'')}
 function lateDays(due){var a=new Date(dkey(due)),b=new Date(dkey(Date.now()));return Math.round((b-a)/864e5)}
 function who(t){return (t.assignees||[]).map(function(n){return String(PEOPLE[n]||n).split(' ')[0]}).join(', ')}
-function tcH(t,showB){var late=t.due&&!t.done&&new Date(t.due)<new Date()&&dkey(t.due)!==dkey(Date.now()),tod=t.due&&dkey(t.due)===dkey(Date.now()),b=showB&&bById(t.board);
+function tcH(t,showB){var late=!t.archived&&t.due&&!t.done&&new Date(t.due)<new Date()&&dkey(t.due)!==dkey(Date.now()),tod=t.due&&dkey(t.due)===dkey(Date.now()),b=showB&&bById(t.board);
   var m=[];if(b)m.push('<span class="pjn">'+esc(bName(b))+'</span>');if(t.due)m.push(late?'<span class="dl">просрочено '+(function(n){return n<=1?'с вчера':n+' '+pl(n,['день','дня','дней'])})(lateDays(t.due))+'</span>':'<span>'+esc(dueTxt(t.due))+'</span>');var w=who(t);if(w)m.push('<span>'+esc(w)+'</span>');
-  return '<div class="tc'+(late?' late':tod?' today':'')+(CARD===t.id?' sel':'')+'" data-t="'+esc(t.id)+'"'+(t.done?' style="opacity:.55"':'')+'><div class="tt">'+esc(t.title)+'</div>'+(m.length?'<div class="m">'+m.join('')+'</div>':'')+(t.is_link?'':'<span class="ckb'+(t.done?' on':'')+'" data-c="'+esc(t.id)+'"></span>')+'</div>'}
+  if(t.archived){tod=false;m.push('<span>в архиве</span>')}return '<div class="tc'+(late?' late':tod?' today':'')+(t.archived?' arc':'')+(CARD===t.id?' sel':'')+'" data-t="'+esc(t.id)+'"'+(t.done?' style="opacity:.55"':'')+'><div class="tt">'+esc(t.title)+'</div>'+(m.length?'<div class="m">'+m.join('')+'</div>':'')+(t.is_link?'':'<span class="ckb'+(t.done?' on':'')+'" data-c="'+esc(t.id)+'"></span>')+'</div>'}
 function bindTc(root){Array.prototype.forEach.call(root.querySelectorAll('.tc'),function(x){x.onclick=function(e){if(e.target.classList.contains('ckb'))return;openCard(x.getAttribute('data-t'))}});
   Array.prototype.forEach.call(root.querySelectorAll('.ckb'),function(c){c.onclick=function(e){e.stopPropagation();var id=c.getAttribute('data-c'),on=!c.classList.contains('on');c.classList.toggle('on',on);setDone(id,on)}})}
 function setDone(id,on){toast(on?'Закрываю…':'Возвращаю…',15000);run('taskDo',[TOK,on?'done':'undone',{id:id}],function(r){toast(on?'✓ '+(r&&r.msg?r.msg:'Готово'):'✓ Вернула в работу');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();if(CARD===id)openCard(id)})}
@@ -390,32 +404,51 @@ function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link
     $('tk').innerHTML=h+'</div>';bindTc($('tk'));keepScreen();
     Array.prototype.forEach.call($('tk').querySelectorAll('.tb2'),function(x){x.onclick=function(){DAYTAB=x.getAttribute('data-d');showCached();dayView()}})})}
 /* Доски */
-function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bById(b0))BOARD=b0}
-  if(!BOARD||!bById(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">Выбери доску проекта</div></div></div><div class="bgrid">'+BOARDS.map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span>без просрочек</span>')+'</div>'}).join('')+'</div>';
+function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=b0}
+  if(!BOARD||!bAny(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">Выбери доску проекта</div></div></div><div class="bgrid">'+BOARDS.slice().sort(function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||(b.codes&&b.codes.length?1:0)-(a.codes&&a.codes.length?1:0)||bName(a).localeCompare(bName(b),'ru')}).map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span>без просрочек</span>')+'</div>'}).join('')+'</div>';
     $('tk').innerHTML=h;keepScreen();Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');store('nv:board',BOARD);sideList();showCached();tasksView()}});return}
-  var b=bById(BOARD);$('mtitle').textContent=bName(b);sideList();
-  sbq('lists?select=id,name,pos&archived=eq.false&board=eq.'+encodeURIComponent(BOARD)+'&order=pos',function(ls){
-    sbq('tasks?select=id,title,due,done,list_id,assignees,is_link,board&archived=eq.false&board=eq.'+encodeURIComponent(BOARD)+'&order=pos&limit=1000',function(ts){
+  var b=bAny(BOARD),closedB=!bById(BOARD),all=closedB||SHOWA;$('mtitle').textContent=bName(b);sideList();
+  sbq('lists?select=id,name,pos,archived'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=archived,pos',function(ls){
+    sbq('tasks?select=id,title,due,done,list_id,assignees,is_link,board,archived'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=pos&limit=2000',function(ts){
       var n=ts.filter(function(t){return !t.is_link&&!t.done}).length,od=ODUE[BOARD]||0;
-      var h='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(od?', '+od+' '+pl(od,['просрочена','просрочены','просрочено']):'')+'</div></div><div class="tabs2"><span class="tb2" id="allb">Все доски</span></div></div><div class="cols">';
-      ls.forEach(function(l){var lt=ts.filter(function(t){return t.list_id===l.id});h+='<div class="col"><div class="colh">'+esc(l.name)+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
-      $('tk').innerHTML=h+'</div>';bindTc($('tk'));keepScreen();$('allb').onclick=function(){BOARD=null;store('nv:board',null);sideList();tasksView()}})})}
+      var h='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(od?', '+od+' '+pl(od,['просрочена','просрочены','просрочено']):'')+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+'<div class="cols">';
+      var lid={};ls.forEach(function(l){lid[l.id]=1});var orph=ts.filter(function(t){return !lid[t.list_id]});if(orph.length)ls=ls.concat([{id:'__',name:'Без колонки',archived:false}]);
+      ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'"><div class="colh">'+esc(l.name)+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
+      $('tk').innerHTML=h+'</div>';bindTc($('tk'));keepScreen();$('allb').onclick=function(){BOARD=null;SHOWA=0;store('nv:board',null);if(closedB)return go('arch');sideList();tasksView()};if($('arcb'))$('arcb').onclick=function(){SHOWA=SHOWA?0:1;showCached();tasksView()}})})}
+/* v2267: архив руководителя — закрытые доски Trello целиком (колонки, задачи, чек-листы, вложения, комментарии) */
+function archView(){var A=(ARCH||[]).slice().sort(function(a,b){return bName(a).localeCompare(bName(b),'ru')});$('mtitle').textContent='Архив';
+  var h='<div class="vh"><div><h1>Архив</h1><div class="sub">Закрытые доски Trello — '+A.length+', всё перенесено</div></div></div><div class="bgrid">'+A.map(function(b){return '<div class="bc arcbc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b><span>закрыта</span></div>'}).join('')+'</div>';
+  if(!A.length)h+='<div class="empty">Закрытых досок нет</div>';$('tk').innerHTML=h;keepScreen();
+  Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');SHOWA=0;store('nv:board',BOARD);VIEW='tasks';store('nv:view','tasks');nav();tasksView()}})}
+/* v2267: карточка — ссылки доски (таблица КП, сайт, соцсети) и перенос срока */
+function cardLinks(t){sbq('tasks?select=title,descr&board=eq.'+encodeURIComponent(t.board)+'&is_link=eq.true&archived=eq.false&order=pos&limit=12',function(ls){if(CARD!==t.id||!$('cpl'))return;var u=[];
+  (ls||[]).forEach(function(x){var m=String(x.title||'').match(/https?:\/\/[^\s<]+/);if(m&&u.indexOf(m[0])===-1)u.push(m[0])});if(!u.length)return;
+  $('cpl').innerHTML='<div class="sl">Ссылки</div><div class="lks">'+u.map(function(x){return lkH(esc(x))}).join('')+'</div>'},1)}
+function mskDay(off){var d=new Date(Date.now()+off*864e5);return d.toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'})}
+function moveBox(t){var bx=$('mv');if(!bx)return;if(bx.innerHTML){bx.innerHTML='';return}
+  var hm=t.due?new Date(t.due).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}):'12:00',wd=new Date(mskDay(0)+'T12:00:00+03:00').getDay(),fr=((5-wd+7)%7)||7;
+  var opt=[['Завтра',1],['Послезавтра',2],['Пятница',fr],['Через неделю',7]];
+  bx.innerHTML='<div class="sl">Перенести на</div><div class="mvb">'+opt.map(function(o){return '<span class="b" data-d="'+mskDay(o[1])+'">'+o[0]+'<small>'+esc(new Date(mskDay(o[1])+'T12:00:00+03:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))+'</small></span>'}).join('')+'<label class="b mvd">Дата<input type="date" id="mvi" min="'+mskDay(0)+'"></label></div>';
+  var go9=function(day){if(!day)return;var iso=new Date(day+'T'+hm+':00+03:00').toISOString();toast('Переношу…',15000);
+    run('taskDo',[TOK,'due',{id:t.id,due:iso}],function(r){toast('✓ Перенесла на '+dueTxt(iso));if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})};
+  Array.prototype.forEach.call(bx.querySelectorAll('.b[data-d]'),function(x){x.onclick=function(){go9(x.getAttribute('data-d'))}});$('mvi').onchange=function(){go9(this.value)}}
 /* Карточка */
 function closeCard(){CARD=null;$('cp').classList.remove('on');document.body.classList.remove('cpo');Array.prototype.forEach.call(document.querySelectorAll('.tc.sel'),function(x){x.classList.remove('sel')})}
 function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelectorAll('.tc'),function(x){x.classList.toggle('sel',x.getAttribute('data-t')===id)});
   $('cpb').innerHTML='<div class="ld">Открываю…</div>';$('cpf').innerHTML='';$('cp').classList.add('on');document.body.classList.add('cpo');
   sbq('tasks?select=*&id=eq.'+id,function(r){var t=(r||[])[0];if(!t){$('cpb').innerHTML='<div class="empty">Задачу не нашла</div>';return}
     sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
-      if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bById(t.board),dn=ck.filter(function(c){return c.done}).length;
-      var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt">'+linkify(esc(t.title))+'</div><div class="rows">'+
-        '<div class="rw"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw"><span>Статус</span><div>'+(t.done?'✓ сделано':'в работе')+'</div></div></div>';
+      if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bAny(t.board),dn=ck.filter(function(c){return c.done}).length;
+      var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt'+(String(t.title||'').length>70?' long':'')+'">'+linkify(esc(t.title))+'</div><div class="rows">'+
+        '<div class="rw"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw"><span>Статус</span><div>'+(t.done?'✓ сделано':'в работе')+'</div></div></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
       if(t.descr)h+='<div class="ds">'+linkify(esc(t.descr))+'</div>';
       if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+linkify(esc(c.text))+'</span></div>'}).join('');
       if(fl.length)h+='<div class="sl">Вложения</div>'+fl.map(function(f){return '<a class="fl" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a>'}).join('');
       h+='<div class="sl">Комментарии</div>'+(cm.length?cm.map(function(c){return '<div class="cm2"><b>'+esc(PEOPLE[c.author]||c.author||'')+'</b> — '+linkify(esc(c.text))+'<small>'+esc(dueTxt(c.created_at))+'</small></div>'}).join(''):'<div class="sub">Пока нет</div>')+
         '<div class="cin"><textarea id="cmt" placeholder="Написать комментарий"></textarea><span class="b p" id="cms">→</span></div>';
-      $('cpb').innerHTML=h;
-      $('cpf').innerHTML=(t.trello_id&&!/^app-/.test(t.trello_id)?'<a class="b" href="https://trello.com/c/'+esc(t.trello_id)+'" target="_blank" rel="noopener">Trello</a>':'')+(t.is_link?'':'<span class="b p" id="cdn">'+(t.done?'Вернуть в работу':'✓ Готово')+'</span>');
+      $('cpb').innerHTML=h;cardLinks(t);
+      $('cpf').innerHTML=(t.trello_id&&!/^app-/.test(t.trello_id)?'<a class="b" href="https://trello.com/c/'+esc(t.trello_id)+'" target="_blank" rel="noopener">Trello</a>':'')+(t.is_link||t.archived||t.done?'':'<span class="b" id="cmv">Перенести</span>')+(t.is_link?'':'<span class="b p" id="cdn">'+(t.done?'Вернуть в работу':'✓ Готово')+'</span>');
+      if($('cmv'))$('cmv').onclick=function(){moveBox(t)};
       if($('cdn'))$('cdn').onclick=function(){setDone(id,!t.done)};
       Array.prototype.forEach.call($('cpb').querySelectorAll('.ci'),function(x){x.onclick=function(){x.classList.toggle('d');run('taskDo',[TOK,'check',{id:id,cid:x.getAttribute('data-k')}],function(r){if(r&&r.err)x.classList.toggle('d')})}});
       $('cms').onclick=function(){var v=$('cmt').value.trim();if(!v)return;$('cmt').value='';toast('Отправляю…',15000);run('taskDo',[TOK,'comment',{id:id,text:v}],function(){toast('✓ Комментарий добавила');openCard(id)})}
