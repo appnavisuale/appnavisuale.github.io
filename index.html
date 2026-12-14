@@ -296,23 +296,23 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 /* v2272: закрытая панель карточки не бросает тень на край экрана */
 #cp:not(.on){box-shadow:none;visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}#cp.on{visibility:visible}
 
-/* v2273: светлый холст с точками (вариант 3 руководителя 14.12.2026) — меняется только фон; доски, панель и карточка задачи как были */
+/* v2273: светлый холст с точками (вариант 3 руководителя 14.12.2026) — только в «Задачах» и «Архиве»; доски, панель и карточка задачи как были */
 :root{--ink:#0C2F29;--inkm:#55706a;--inkl:rgba(12,47,41,.12)}
-html{background:#F5F7F6}body:before,body:after,html:after{display:none}
-#main{background:radial-gradient(rgba(12,47,41,.13) 1px,transparent 1.2px) 0 0/22px 22px,#F5F7F6;min-height:100vh}
-#side{background:#0b2621;backdrop-filter:none;-webkit-backdrop-filter:none}
-.col{background:#0b2621;border-color:#16362f}.tc{background:#0d2c27;border-color:#173a32}.tc.late{background:linear-gradient(90deg,#3b2a2d,#0d2c27 70%);border-color:#5b3b40}.bc{background:#0d2c27;border-color:#173a32}
-#main .vh h1{color:var(--ink)}#main .vh .sub,#main .grp{color:var(--inkm)}#main .tb2{color:var(--ink);border-color:rgba(12,47,41,.2);background:rgba(255,255,255,.7)}#main .tb2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#main .empty,#main .ld{color:var(--inkm)}#main .note2{color:var(--inkm);border-color:var(--inkl);background:rgba(255,255,255,.6)}
-#main .tdd,#main .tds,#main .tdmore,#main .tde{color:var(--inkm)}#main .tdg{color:var(--ink)}#main .tdp{color:#2d4a44}
-#main .tdi{border-bottom-color:var(--inkl)}#main .tdi:hover{background:rgba(12,47,41,.03)}#main .tdt2{color:var(--ink)}#main .tdm{color:var(--inkm)}#main .tdm .w,#main .tdm .stl{color:var(--ink)}
-#main .tdc{border-color:rgba(12,47,41,.4)}#main .tdc:hover,#main .tdc.on{background:var(--ink)}#main .tdmore:hover{color:var(--ink)}
-#main .tdn{background:#0d2c27;border-color:#173a32}#main .tdn.hot{background:linear-gradient(135deg,#3b2a2d,#0d2c27 75%);border-color:#5b3b40}
-#main .tdo{opacity:.85}
-#app .st{color:var(--inkm)}#app .st b,#app .nm b{color:var(--ink)}#app .nm{color:var(--inkm)}#app .av{box-shadow:0 0 0 2px #F5F7F6,0 0 0 3px rgba(12,47,41,.6)}
-#app .chips{background:rgba(245,247,246,.94)!important;border-bottom-color:var(--inkl)!important}#app .chip{color:var(--inkm);border-color:var(--inkl);background:#fff}#app .chip.on{color:#fff;background:var(--ink);border-color:var(--ink)}
-#app .sep{color:var(--inkm)}#app .sep:before,#app .sep:after{background:var(--inkl)}#app .note{color:var(--inkm);background:#fff;border-color:var(--inkl)}#app .err{color:var(--ink)}
-#main .rdt{color:#d14a59}
+body.lt{background:#F5F7F6}body.lt:before,body.lt:after{display:none}
+body.lt #main{background:radial-gradient(rgba(12,47,41,.13) 1px,transparent 1.2px) 0 0/22px 22px,#F5F7F6;min-height:100vh}
+body.lt #side{background:#0b2621;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.lt .col{background:#0b2621;border-color:#16362f}body.lt .tc{background:#0d2c27;border-color:#173a32}body.lt .tc.late{background:linear-gradient(90deg,#3b2a2d,#0d2c27 70%);border-color:#5b3b40}body.lt .bc{background:#0d2c27;border-color:#173a32}
+body.lt #main .vh h1{color:var(--ink)}body.lt #main .vh .sub,body.lt #main .grp{color:var(--inkm)}body.lt #main .tb2{color:var(--ink);border-color:rgba(12,47,41,.2);background:rgba(255,255,255,.7)}body.lt #main .tb2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+body.lt #main .empty,body.lt #main .ld{color:var(--inkm)}body.lt #main .note2{color:var(--inkm);border-color:var(--inkl);background:rgba(255,255,255,.6)}
+body.lt #main .tdd,body.lt #main .tds,body.lt #main .tdmore,body.lt #main .tde{color:var(--inkm)}body.lt #main .tdg{color:var(--ink)}body.lt #main .tdp{color:#2d4a44}
+body.lt #main .tdi{border-bottom-color:var(--inkl)}body.lt #main .tdi:hover{background:rgba(12,47,41,.03)}body.lt #main .tdt2{color:var(--ink)}body.lt #main .tdm{color:var(--inkm)}body.lt #main .tdm .w,body.lt #main .tdm .stl{color:var(--ink)}
+body.lt #main .tdc{border-color:rgba(12,47,41,.4)}body.lt #main .tdc:hover,body.lt #main .tdc.on{background:var(--ink)}body.lt #main .tdmore:hover{color:var(--ink)}
+body.lt #main .tdn{background:#0d2c27;border-color:#173a32}body.lt #main .tdn.hot{background:linear-gradient(135deg,#3b2a2d,#0d2c27 75%);border-color:#5b3b40}
+body.lt #main .tdo{opacity:.85}
+body.lt #app .st{color:var(--inkm)}body.lt #app .st b,body.lt #app .nm b{color:var(--ink)}body.lt #app .nm{color:var(--inkm)}body.lt #app .av{box-shadow:0 0 0 2px #F5F7F6,0 0 0 3px rgba(12,47,41,.6)}
+body.lt #app .chips{background:rgba(245,247,246,.94)!important;border-bottom-color:var(--inkl)!important}body.lt #app .chip{color:var(--inkm);border-color:var(--inkl);background:#fff}body.lt #app .chip.on{color:#fff;background:var(--ink);border-color:var(--ink)}
+body.lt #app .sep{color:var(--inkm)}body.lt #app .sep:before,body.lt #app .sep:after{background:var(--inkl)}body.lt #app .note{color:var(--inkm);background:#fff;border-color:var(--inkl)}body.lt #app .err{color:var(--ink)}
+body.lt #main .rdt{color:#d14a59}
 .lgn{background:#08221E}
 @media (max-width:699px){#side:not(.open){box-shadow:none}}
 </style></head>
@@ -422,7 +422,7 @@ var IC={p:{},names:{},me:''};try{var ic0=JSON.parse(localStorage.getItem('nv:ic'
 function icLoad(){if(IC.t&&Date.now()-IC.t<864e5&&IC.ppl)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView()})}
 function icH(code,lbl){var u=code&&IC.p[code];if(u)return '<img class="pi" src="'+u+'" alt="">';var t=String(lbl||code||'?').replace(/[^A-Za-zА-Яа-яЁё0-9]/g,'').charAt(0).toUpperCase();return '<i class="pi">'+esc(t)+'</i>'}
 function bCode(b){return (b&&b.codes&&b.codes[0])||''}
-function go(v){VIEW=v;store('nv:view',v);drawer(0);closeCard();nav();$('mtitle').textContent=TITLES[v];
+function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch');drawer(0);closeCard();nav();$('mtitle').textContent=TITLES[v];
   $('app').style.display=v==='feed'?'':'none';$('tk').style.display=v==='feed'?'none':'';window.scrollTo(0,0);
   if(v==='feed'){$('plh').textContent='ПРОЕКТЫ';feedStart();sideList();return}
   if(v==='eywa'){sideList();$('tk').innerHTML='<div class="vh"><div><h1>Эйва</h1><div class="sub">Разговор с Эйвой скоро будет прямо здесь</div></div></div><div class="empty">Пока пиши Эйве в чат — голосом или текстом, как обычно<br><br><span class="b p" id="toE" style="display:inline-block;padding:13px 22px">Открыть чат с Эйвой</span></div>';
@@ -633,7 +633,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2274';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2275';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* запуск */
 if(INIT||T0)setTimeout(icLoad,400);
