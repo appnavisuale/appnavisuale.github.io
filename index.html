@@ -287,6 +287,12 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 .tdn .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);font-weight:500}.tdn .v{font-weight:300;font-size:20px;margin:6px 0 4px;color:var(--w)}.tdn .d{font-size:12.5px;color:var(--wm);line-height:1.4}
 @media (max-width:1000px){.tdcols{grid-template-columns:1fr;gap:20px}.tdr2{order:-1}.tdnews{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.tdnews::-webkit-scrollbar{display:none}.tdn{flex:none;width:230px;scroll-snap-align:start;margin:0}.tdn .v{font-size:16px}}
 @media (max-width:699px){.td{padding:0 16px 40px}.tdh{padding:26px 0 24px}.tdo{left:-160px;top:-220px;width:540px;height:540px}.tdg{font-size:32px}.tdp{font-size:15px}.tdt2{font-size:15.5px}.tdi{padding:13px 2px}}
+/* v2272: лица команды */
+.fcs{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:6px}.fc{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;width:58px}
+.fca{width:48px;height:48px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);box-shadow:0 0 0 2px #0b2a25;transition:box-shadow .2s,transform .15s;opacity:.55}.fca img{width:100%;height:100%;object-fit:cover}.fca b{font-weight:300;font-size:18px;color:var(--w)}
+.fcn{font-size:12px;color:var(--wm);transition:color .2s}.fc:hover .fca{opacity:.85}.fc:active .fca{transform:scale(.94)}
+.fc.on .fca{opacity:1;box-shadow:0 0 0 2px #0b2a25,0 0 0 3px #fff,0 0 22px rgba(95,217,174,.55)}.fc.on .fcn{color:var(--w)}
+.cn{font-weight:inherit;outline:none;border-radius:2px;min-width:20px}.cn[title]{cursor:text}.cn.ed{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.4);padding:0 4px;cursor:text;user-select:text;-webkit-user-select:text}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -391,7 +397,7 @@ function drawer(o){$('side').classList.toggle('open',!!o);$('dbg').classList.tog
 function meLine(){var n=(SB&&SB.name)||stored('nv:name')||'';$('me').innerHTML=n?(IC.me?'<img class="ava" src="'+IC.me+'" alt="">':'<span></span>')+esc(n):''}
 /* v2265: иконки проектов — фото рабочих чатов Telegram, моё фото; названия проектов от Эйвы; в памяти телефона на день */
 var IC={p:{},names:{},me:''};try{var ic0=JSON.parse(localStorage.getItem('nv:ic')||'null');if(ic0&&ic0.p)IC=ic0}catch(e){}
-function icLoad(){if(IC.t&&Date.now()-IC.t<864e5)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView()})}
+function icLoad(){if(IC.t&&Date.now()-IC.t<864e5&&IC.ppl)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView()})}
 function icH(code,lbl){var u=code&&IC.p[code];if(u)return '<img class="pi" src="'+u+'" alt="">';var t=String(lbl||code||'?').replace(/[^A-Za-zА-Яа-яЁё0-9]/g,'').charAt(0).toUpperCase();return '<i class="pi">'+esc(t)+'</i>'}
 function bCode(b){return (b&&b.codes&&b.codes[0])||''}
 function go(v){VIEW=v;store('nv:view',v);drawer(0);closeCard();nav();$('mtitle').textContent=TITLES[v];
@@ -481,7 +487,7 @@ function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=
       var n=ts.filter(function(t){return !t.is_link&&!t.done}).length,od=ODUE[BOARD]||0;
       var h='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(function(){var k=ts.filter(isLate).length;return k?', <span class="rdt">'+k+' '+pl(k,['просрочена','просрочены','просрочено'])+'</span>':''})()+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+'<div class="cols">';
       var lid={};ls.forEach(function(l){lid[l.id]=1});var orph=ts.filter(function(t){return !lid[t.list_id]});if(orph.length)ls=ls.concat([{id:'__',name:'Без колонки',archived:false}]);
-      ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});lt=lt.filter(isLate).concat(lt.filter(function(t){return !isLate(t)}));if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'" data-l="'+esc(l.id)+'"><div class="colh">'+esc(l.name)+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
+      ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});lt=lt.filter(isLate).concat(lt.filter(function(t){return !isLate(t)}));if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'" data-l="'+esc(l.id)+'"><div class="colh"><b class="cn"'+(!closedB&&l.id!=='__'&&!l.archived?' title="Переименовать — двойное нажатие"':'')+'>'+esc(l.name)+'</b>'+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
       $('tk').innerHTML=h+'</div>';bindTc($('tk'));Array.prototype.forEach.call($('tk').querySelectorAll('.odi'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}});keepScreen();if(!closedB)dragBoard();$('allb').onclick=function(){BOARD=null;SHOWA=0;store('nv:board',null);if(closedB)return go('arch');sideList();tasksView()};if($('arcb'))$('arcb').onclick=function(){SHOWA=SHOWA?0:1;showCached();tasksView()}};sbq(LQ,function(x){pls=x||[];go2()});sbq(TQ,function(x){pts=x||[];go2()})}
 /* v2267: архив руководителя — закрытые доски Trello целиком (колонки, задачи, чек-листы, вложения, комментарии) */
 function archView(){var A=(ARCH||[]).slice().sort(function(a,b){return bName(a).localeCompare(bName(b),'ru')});$('mtitle').textContent='Архив';
@@ -507,7 +513,13 @@ function moveBox(t){var bx=$('mv');if(!bx)return;if(bx.innerHTML){bx.innerHTML='
 /* v2268: статус — колонка доски, исполнители — люди команды; сначала Trello, потом база */
 var PPLT=null;
 function pkClose(){if($('pk'))$('pk').innerHTML=''}
-function cardEdit(t){if(t.archived||t.is_link)return;
+/* v2272: «Кто делает» — лица команды из Telegram, тап — назначил (светится), ещё тап — снял; сохраняется сразу (вариант 1 руководителя) */
+function faces(t){var draw=function(pp){if(CARD!==t.id||!$('fcs'))return;var sel={};(t.assignees||[]).forEach(function(n){sel[n]=1});
+    $('fcs').innerHTML='<div class="sl">Кто делает</div><div class="fcs">'+pp.map(function(p){var u=(IC.ppl||{})[p.nick],nm=String(p.name||p.nick).split(' ')[0];return '<div class="fc'+(sel[p.nick]?' on':'')+'" data-n="'+esc(p.nick)+'"><span class="fca">'+(u?'<img src="'+u+'" alt="">':'<b>'+esc(nm.charAt(0))+'</b>')+'</span><span class="fcn">'+esc(nm)+'</span></div>'}).join('')+'</div>';
+    var tm=null;Array.prototype.forEach.call($('fcs').querySelectorAll('.fc'),function(x){x.onclick=function(){var n=x.getAttribute('data-n');if(sel[n])delete sel[n];else sel[n]=1;x.classList.toggle('on',!!sel[n]);clearTimeout(tm);
+      tm=setTimeout(function(){var ns=Object.keys(sel);t.assignees=ns;run('taskDo',[TOK,'assign',{id:t.id,nicks:ns}],function(){toast(ns.length?'✓ Делает '+ns.map(function(k){return String(PEOPLE[k]||k).split(' ')[0]}).join(', '):'✓ Исполнитель снят');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView()})},700)}})};
+  if(PPLT)return draw(PPLT);sbq('people?select=nick,name,trello_id&order=name',function(pp){PPLT=(pp||[]).filter(function(p){return p.trello_id});draw(PPLT)},1)}
+function cardEdit(t){if(t.archived||t.is_link)return;faces(t);
   $('rst').onclick=function(){if($('pk').getAttribute('data-k')==='st'&&$('pk').innerHTML)return pkClose();$('pk').setAttribute('data-k','st');var cur=t.done?'done':stOf(t)[0];
     $('pk').innerHTML='<div class="sl">Статус</div><div class="pkl">'+STS.concat([['done','Сделано','#5FD9AE']]).map(function(x){return '<span class="b'+(x[0]===cur?' on':'')+'" data-s="'+x[0]+'">'+(x[2]?'<i class="sti" style="background:'+x[2]+'"></i>':'')+x[1]+'</span>'}).join('')+'</div>';
     Array.prototype.forEach.call($('pk').querySelectorAll('[data-s]'),function(x){x.onclick=function(){var k=x.getAttribute('data-s');if(k===cur)return pkClose();
@@ -523,7 +535,7 @@ function cardEdit(t){if(t.archived||t.is_link)return;
     var draw=function(){$('pk').innerHTML='<div class="sl">Исполнители</div><div class="pkl">'+pp.map(function(p){return '<span class="b'+(sel[p.nick]?' on':'')+'" data-n="'+esc(p.nick)+'">'+esc(String(p.name||p.nick).split(' ')[0])+'</span>'}).join('')+'</div><div class="pkf"><span class="b p" id="asok">Сохранить</span></div>';
       Array.prototype.forEach.call($('pk').querySelectorAll('[data-n]'),function(x){x.onclick=function(){var n=x.getAttribute('data-n');if(sel[n])delete sel[n];else sel[n]=1;draw()}});
       $('asok').onclick=function(){var ns=Object.keys(sel);toast('Сохраняю…',15000);run('taskDo',[TOK,'assign',{id:t.id,nicks:ns}],function(){toast('✓ Исполнители обновлены');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}};draw()};
-  $('ras').onclick=function(){if($('pk').getAttribute('data-k')==='as'&&$('pk').innerHTML)return pkClose();if(PPLT)return openAs(PPLT);
+  if($('ras'))$('ras').onclick=function(){if($('pk').getAttribute('data-k')==='as'&&$('pk').innerHTML)return pkClose();if(PPLT)return openAs(PPLT);
     sbq('people?select=nick,name,trello_id&order=name',function(pp){PPLT=(pp||[]).filter(function(p){return p.trello_id});openAs(PPLT)},1)}}
 /* v2269: перетаскивание — колонки за заголовок, задачи внутри и между колонками; пальцем (с задержкой, чтобы не мешать прокрутке) и мышкой; порядок сразу в Trello */
 var DRAGS=[];function dragBoard(){DRAGS.forEach(function(x){try{x.destroy()}catch(e){}});DRAGS=[];if(!window.Sortable||!Sortable.create)return;var cols=document.querySelector('#tk .cols');if(!cols)return;
@@ -543,7 +555,7 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
     sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
       if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bAny(t.board),dn=ck.filter(function(c){return c.done}).length;
       var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt'+(String(t.title||'').length>70?' long':'')+'">'+linkify(esc(t.title))+'</div><div class="rows">'+
-        '<div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="ras"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ Сделано':(function(x){return (x[2]?'<i class="sti" style="background:'+x[2]+'"></i>':'')+x[1]})(stOf(t)))+'</div></div></div><div id="pk"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
+        ''+(t.archived||t.is_link?'<div class="rw"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div>':'')+'<div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ Сделано':(function(x){return (x[2]?'<i class="sti" style="background:'+x[2]+'"></i>':'')+x[1]})(stOf(t)))+'</div></div></div><div id="pk"></div><div id="fcs"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
       if(t.descr)h+='<div class="ds">'+linkify(esc(t.descr))+'</div>';
       if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+linkify(esc(c.text))+'</span></div>'}).join('');
       if(fl.length)h+='<div class="sl">Вложения</div>'+fl.map(function(f){return '<a class="fl" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a>'}).join('');
@@ -586,6 +598,21 @@ var tcH0=tcH;tcH=function(t,showB){var h=tcH0(t,showB);if(/https?:\/\//.test(t.t
 try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var bbSync=function(){var o=$('cp').classList.contains('on')||$('side').classList.contains('open')||$('sh').classList.contains('on');o?TG.BackButton.show():TG.BackButton.hide()};
   TG.BackButton.onClick(function(){if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else drawer(0);bbSync()});
   new MutationObserver(bbSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})}}}catch(e){}
+/* v2272: кнопки экрана работают всегда, и в показанной из памяти копии — одним обработчиком на весь экран */
+$('tk').addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#allb,#arcb,.bc');if(!a||VIEW==='arch'&&a.classList.contains('bc'))return;e.stopPropagation();
+  if(a.id==='allb'){var cl=!bById(BOARD);BOARD=null;SHOWA=0;store('nv:board',null);if(cl)return go('arch');sideList();tasksView();return}
+  if(a.id==='arcb'){SHOWA=SHOWA?0:1;showCached();tasksView();return}
+  if(a.classList.contains('bc')&&a.getAttribute('data-b')){BOARD=a.getAttribute('data-b');SHOWA=0;store('nv:board',BOARD);sideList();showCached();tasksView()}},true);
+/* v2272: переименование колонки — двойное нажатие на название (или долгое касание), Enter — сохранить; сразу и в Trello */
+var LP=null;$('tk').addEventListener('touchstart',function(e){var n=e.target.closest&&e.target.closest('.cn[title]');if(!n)return;LP=setTimeout(function(){colRename(n)},550)},{passive:true});$('tk').addEventListener('touchend',function(){clearTimeout(LP)});
+$('tk').addEventListener('dblclick',function(e){var n=e.target.closest&&e.target.closest('.cn[title]');if(n)colRename(n)});
+function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.closest('.col'),lid=col&&col.getAttribute('data-l');if(!lid)return;n.contentEditable='true';n.classList.add('ed');n.focus();try{document.execCommand('selectAll',false,null)}catch(e){}
+  var fin=0,done=function(save){if(fin)return;fin=1;n.onkeydown=null;n.onblur=null;n.contentEditable='false';n.classList.remove('ed');var nw=n.textContent.replace(/\s+/g,' ').trim();if(!save||!nw||nw===old){n.textContent=old;return}
+    run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
+  n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
+/* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
+var APPV='2272';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+  var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* запуск */
 if(INIT||T0)setTimeout(icLoad,400);
 function mh(){var m=$('mtop');if(m&&m.offsetHeight)document.documentElement.style.setProperty('--mh',m.offsetHeight+'px')}window.addEventListener('resize',mh);setTimeout(mh,0);
