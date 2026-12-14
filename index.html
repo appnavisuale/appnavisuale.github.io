@@ -388,7 +388,7 @@ function render(){
   var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
   var pf=D.prof||{};h+='<div class="fd1">'+(sib?'<div class="fdl">'+esc(D.label||'')+'</div>':'');
   h+='<div class="pf"><div class="av" id="avp" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"><span class="bd">+</span></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
-  if(D.noIg)h+='<div class="note">Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским</div>';
+  if(D.noIg)h+='<div class="note">'+(D.nickBad?'Instagram @'+esc(D.nickBad)+' — личный аккаунт, его ленту Instagram не отдаёт. Переключи его в профессиональный (бизнес или автор) в настройках Instagram — 1 минута, бесплатно, и лента появится сама':'Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским')+'</div>';
   else if(D.igErr)h+='<div class="note">❗ Instagram сейчас не ответил, вышедшие посты не показаны</div>';
   h+='<div class="g" id="g">';
   D.mine.forEach(function(p,i){h+='<div class="t plan" data-i="'+i+'" style="background-image:url('+esc(p.img)+')">'+(p.k==='vid'?'<span class="ic" style="left:9px;right:auto">▶</span>':p.k==='car'?'<span class="ic" style="left:9px;right:auto">❐</span>':'')+'</div>'});
@@ -714,7 +714,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2289';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2290';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
