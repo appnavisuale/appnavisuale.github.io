@@ -484,7 +484,7 @@ var TITLES={day:'Сегодня',tasks:'Задачи',feed:'Лента',eywa:'Э
 function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function nav(){$('nav').innerHTML=['day','tasks','feed','eywa'].map(function(v){return '<div class="nv'+(v===VIEW?' on':'')+'" data-v="'+v+'">'+ICO[v]+TITLES[v]+'</div>'}).join('');
-  Array.prototype.forEach.call($('nav').querySelectorAll('.nv'),function(n){n.onclick=function(){go(n.getAttribute('data-v'))}})}
+  Array.prototype.forEach.call($('nav').querySelectorAll('.nv'),function(n){n.onclick=function(){var v=n.getAttribute('data-v');if(v==='tasks'){BOARD=null;SHOWA=0;store('nv:board',null)}go(v)}})}   /* v2289: «Задачи» в меню — всегда общий список досок */
 function drawer(o){$('side').classList.toggle('open',!!o);$('dbg').classList.toggle('open',!!o)}
 function meLine(){var n=TEST?TEST.name:(SB&&SB.name)||stored('nv:name')||'';$('me').innerHTML=n?(IC.me?'<img class="ava" src="'+IC.me+'" alt="">':'<span></span>')+esc(n):''}
 /* v2265: иконки проектов — фото рабочих чатов Telegram, моё фото; названия проектов от Эйвы; в памяти телефона на день */
@@ -714,7 +714,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2288';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2289';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
