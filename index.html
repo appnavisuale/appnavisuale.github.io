@@ -240,6 +240,11 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 .lks{display:flex;flex-wrap:wrap;gap:8px}.lks .lk{padding:7px 10px;font-size:12.5px;max-width:100%}
 .cpf .b{cursor:pointer}
 .cpt.long{font-size:17px;line-height:1.35}
+
+/* v2268: правка статуса и исполнителей */
+.rw.ed{cursor:pointer}.rw.ed div:after{content:'›';margin-left:8px;color:var(--wm)}.rw.ed:hover{background:rgba(255,255,255,.03)}
+.pkl{display:flex;flex-wrap:wrap;gap:8px}.pkl .b{flex:none;padding:9px 13px;cursor:pointer}.pkl .b.on{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.1)}
+.pkf{margin-top:10px;display:flex}.pkf .b{flex:none;padding:10px 18px;cursor:pointer}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -432,6 +437,22 @@ function moveBox(t){var bx=$('mv');if(!bx)return;if(bx.innerHTML){bx.innerHTML='
   var go9=function(day){if(!day)return;var iso=new Date(day+'T'+hm+':00+03:00').toISOString();toast('Переношу…',15000);
     run('taskDo',[TOK,'due',{id:t.id,due:iso}],function(r){toast('✓ Перенесла на '+dueTxt(iso));if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})};
   Array.prototype.forEach.call(bx.querySelectorAll('.b[data-d]'),function(x){x.onclick=function(){go9(x.getAttribute('data-d'))}});$('mvi').onchange=function(){go9(this.value)}}
+/* v2268: статус — колонка доски, исполнители — люди команды; сначала Trello, потом база */
+var PPLT=null;
+function pkClose(){if($('pk'))$('pk').innerHTML=''}
+function cardEdit(t){if(t.archived||t.is_link)return;
+  sbq('lists?select=id,name&board=eq.'+encodeURIComponent(t.board)+'&archived=eq.false&order=pos',function(ls){if(CARD!==t.id||!ls)return;var cur=ls.filter(function(l){return l.id===t.list_id})[0];
+    if(cur&&$('cst'))$('cst').textContent=(t.done?'✓ сделано, ':'')+cur.name;
+    $('rst').onclick=function(){if($('pk').getAttribute('data-k')==='st'&&$('pk').innerHTML)return pkClose();$('pk').setAttribute('data-k','st');
+      $('pk').innerHTML='<div class="sl">Статус — колонка доски</div><div class="pkl">'+ls.map(function(l){return '<span class="b'+(l.id===t.list_id?' on':'')+'" data-l="'+esc(l.id)+'">'+esc(l.name)+'</span>'}).join('')+'</div>';
+      Array.prototype.forEach.call($('pk').querySelectorAll('[data-l]'),function(x){x.onclick=function(){var lid=x.getAttribute('data-l');if(lid===t.list_id)return pkClose();toast('Переношу…',15000);
+        run('taskDo',[TOK,'move',{id:t.id,list:lid}],function(r){toast('✓ Теперь «'+(r&&r.list||'')+'»');if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}})}},1);
+  var openAs=function(pp){$('pk').setAttribute('data-k','as');var sel={};(t.assignees||[]).forEach(function(n){sel[n]=1});
+    var draw=function(){$('pk').innerHTML='<div class="sl">Исполнители</div><div class="pkl">'+pp.map(function(p){return '<span class="b'+(sel[p.nick]?' on':'')+'" data-n="'+esc(p.nick)+'">'+esc(String(p.name||p.nick).split(' ')[0])+'</span>'}).join('')+'</div><div class="pkf"><span class="b p" id="asok">Сохранить</span></div>';
+      Array.prototype.forEach.call($('pk').querySelectorAll('[data-n]'),function(x){x.onclick=function(){var n=x.getAttribute('data-n');if(sel[n])delete sel[n];else sel[n]=1;draw()}});
+      $('asok').onclick=function(){var ns=Object.keys(sel);toast('Сохраняю…',15000);run('taskDo',[TOK,'assign',{id:t.id,nicks:ns}],function(){toast('✓ Исполнители обновлены');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}};draw()};
+  $('ras').onclick=function(){if($('pk').getAttribute('data-k')==='as'&&$('pk').innerHTML)return pkClose();if(PPLT)return openAs(PPLT);
+    sbq('people?select=nick,name,trello_id&order=name',function(pp){PPLT=(pp||[]).filter(function(p){return p.trello_id});openAs(PPLT)},1)}}
 /* Карточка */
 function closeCard(){CARD=null;$('cp').classList.remove('on');document.body.classList.remove('cpo');Array.prototype.forEach.call(document.querySelectorAll('.tc.sel'),function(x){x.classList.remove('sel')})}
 function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelectorAll('.tc'),function(x){x.classList.toggle('sel',x.getAttribute('data-t')===id)});
@@ -440,13 +461,13 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
     sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
       if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bAny(t.board),dn=ck.filter(function(c){return c.done}).length;
       var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt'+(String(t.title||'').length>70?' long':'')+'">'+linkify(esc(t.title))+'</div><div class="rows">'+
-        '<div class="rw"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw"><span>Статус</span><div>'+(t.done?'✓ сделано':'в работе')+'</div></div></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
+        '<div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="ras"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ сделано':'в работе')+'</div></div></div><div id="pk"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
       if(t.descr)h+='<div class="ds">'+linkify(esc(t.descr))+'</div>';
       if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+linkify(esc(c.text))+'</span></div>'}).join('');
       if(fl.length)h+='<div class="sl">Вложения</div>'+fl.map(function(f){return '<a class="fl" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a>'}).join('');
       h+='<div class="sl">Комментарии</div>'+(cm.length?cm.map(function(c){return '<div class="cm2"><b>'+esc(PEOPLE[c.author]||c.author||'')+'</b> — '+linkify(esc(c.text))+'<small>'+esc(dueTxt(c.created_at))+'</small></div>'}).join(''):'<div class="sub">Пока нет</div>')+
         '<div class="cin"><textarea id="cmt" placeholder="Написать комментарий"></textarea><span class="b p" id="cms">→</span></div>';
-      $('cpb').innerHTML=h;cardLinks(t);
+      $('cpb').innerHTML=h;cardLinks(t);cardEdit(t);
       $('cpf').innerHTML=(t.trello_id&&!/^app-/.test(t.trello_id)?'<a class="b" href="https://trello.com/c/'+esc(t.trello_id)+'" target="_blank" rel="noopener">Trello</a>':'')+(t.is_link||t.archived||t.done?'':'<span class="b" id="cmv">Перенести</span>')+(t.is_link?'':'<span class="b p" id="cdn">'+(t.done?'Вернуть в работу':'✓ Готово')+'</span>');
       if($('cmv'))$('cmv').onclick=function(){moveBox(t)};
       if($('cdn'))$('cdn').onclick=function(){setDone(id,!t.done)};
