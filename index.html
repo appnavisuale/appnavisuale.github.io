@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Сетка</title><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8">
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Navisuale</title><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* v2231: стиль Эйвы — тёмное пространство, зелёный свет (#08221E, #0C2F29, #5FD9AE, #EEF6F3, Manrope) */
@@ -45,7 +45,7 @@ body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-
 .err{padding:60px 22px;text-align:center;color:var(--tx);font-size:14px}
 </style></head>
 <body>
-<div id="app"><div class="ld">Собираю сетку…</div></div>
+<div id="app"><div class="ld">Собираю ленту…</div></div>
 <div class="toast" id="toast"></div>
 <div class="sh" id="sh"><div class="pn" id="pn"></div></div>
 <input type="file" id="file" accept="image/*" style="display:none">
@@ -104,9 +104,9 @@ $('file').onchange=function(){
   (function next(){var f=fs.pop();if(!f){toast('✓ Добавила');return}shrink(f,function(u){var tmp={id:'tmp'+Math.random(),img:u};D.mine.unshift(tmp);render();
     run('gridAdd',[TOK,D.cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
 };
-function load(uid){if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю сетку…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
+function load(uid){if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю ленту…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
 function fresh(uid){run('gridData',[TOK,uid],function(r){if(!r||r.err)return;MEM[r.cur]=r;memSet(r);if(D.cur!==r.cur||BUSY||$('sh').classList.contains('on')||Date.now()-(window._dragEnd||0)<3000)return;var a=JSON.stringify([D.posts,D.mine,D.prof]),b=JSON.stringify([r.posts,r.mine,r.prof]);D=r;if(a!==b)render()})}
 window.onerror=function(m){var a=$('app');if(a&&/Собираю/.test(a.textContent))a.innerHTML='<div class="err">❗ '+esc(m)+'</div>'};
-if(!INIT&&!T0){$('app').innerHTML='<div class="err">Открой сетку из Эйвы в Telegram</div>'}else if(D.boot)load('');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}
+if(!INIT&&!T0){$('app').innerHTML='<div class="err">Открой Navisuale из Эйвы в Telegram</div>'}else if(D.boot)load('');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}
 </script>
 </body></html>
