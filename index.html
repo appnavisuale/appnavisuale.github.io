@@ -316,6 +316,13 @@ body.lt #main .rdt{color:#d14a59}
 .lgn{background:#08221E}
 @media (max-width:699px){#side:not(.open){box-shadow:none}}
 .bnm[title],.cpt[title]{cursor:text}.bnm.ed,.cpt.ed{outline:none;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.4);border-radius:3px;padding:0 6px;user-select:text;-webkit-user-select:text}body.lt #main .bnm.ed{background:#fff;box-shadow:0 0 0 1px rgba(12,47,41,.4)}
+/* v2276: телефон — ничего не выходит за край (колонки «Сегодня» не шире экрана, текст переносится) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:1000px){.tdcols{grid-template-columns:minmax(0,1fr)!important}}
+.tdl,.tdr2,.tdb,.tdt2,.tdm{min-width:0;max-width:100%}.tdt2{overflow-wrap:anywhere;word-break:break-word}
+.td{box-sizing:border-box;width:100%;overflow-x:hidden}
+@media (max-width:699px){.tdnews{margin:0 -16px;padding:0 16px 4px}.tdn{width:min(78vw,280px)}.tdm{font-size:12px}}
+.tdnews{scroll-padding-left:16px;scroll-padding-right:16px}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -641,7 +648,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2276';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2277';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* запуск */
 if(INIT||T0)setTimeout(icLoad,400);
