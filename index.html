@@ -639,7 +639,7 @@ function drawer(o){$('side').classList.toggle('open',!!o);$('dbg').classList.tog
 function meLine(){var n=TEST?TEST.name:(SB&&SB.name)||stored('nv:name')||'';$('me').innerHTML=n?(IC.me?'<img class="ava" src="'+IC.me+'" alt="">':'<span></span>')+esc(n):''}
 /* v2265: иконки проектов — фото рабочих чатов Telegram, моё фото; названия проектов от Эйвы; в памяти телефона на день */
 var IC={p:{},names:{},me:''};try{var ic0=JSON.parse(localStorage.getItem('nv:ic')||'null');if(ic0&&ic0.p)IC=ic0}catch(e){}
-function icLoad(){if(IC.t&&Date.now()-IC.t<(Object.keys(IC.ppl||{}).length>2?864e5:36e5)&&IC.v===3)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView();if(VIEW==='arch'&&ARCH)archView()})}
+function icLoad(){if(IC.t&&Date.now()-IC.t<(Object.keys(IC.ppl||{}).length>2?864e5:36e5)&&IC.v===4)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView();if(VIEW==='arch'&&ARCH)archView()})}
 function icH(code,lbl){var u=code&&IC.p[code];if(u)return '<img class="pi" src="'+u+'" alt="">';var t=String(lbl||code||'?').replace(/[^A-Za-zА-Яа-яЁё0-9]/g,'').charAt(0).toUpperCase();return '<i class="pi">'+esc(t)+'</i>'}
 function bCode(b){return (b&&b.codes&&b.codes[0])||''}
 function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch');drawer(0);closeCard();nav();$('mtitle').classList.remove('pills');$('mtitle').textContent=TITLES[v];
@@ -916,7 +916,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2321';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2322';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
