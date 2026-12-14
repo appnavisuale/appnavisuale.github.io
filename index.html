@@ -355,6 +355,23 @@ body.tst #shell{padding-top:44px}body.tst #side{top:44px;height:calc(100vh - 44p
 #app .chips.parts .chip{border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:500;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);box-shadow:none}
 #app .chips.parts .chip.on{background:#fff;color:#08221E;border-color:#fff}
 @media (max-width:699px){#app .chips.parts{position:sticky;top:var(--mh,60px);z-index:6;background:rgba(8,34,30,.94)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)!important;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#app .chips.parts::-webkit-scrollbar{display:none}#app .chips.parts .chip{flex:none}}
+
+/* v2284: вкладки соцсетей и «таблетки» частей в шапке телефона */
+#app .ntabs{display:flex;gap:24px;border-bottom:1px solid rgba(255,255,255,.1);margin:4px 16px 16px;flex-basis:100%;overflow-x:auto;scrollbar-width:none}#app .ntabs::-webkit-scrollbar{display:none}
+#app .ntabs span{padding:10px 0 11px;font-size:14px;color:rgba(255,255,255,.55);cursor:pointer;white-space:nowrap;transition:color .2s}#app .ntabs span:hover{color:#fff}#app .ntabs span.on{color:#fff;box-shadow:inset 0 -2px 0 #fff}
+#app.two{flex-wrap:wrap}#app.two .ntabs{max-width:1180px;margin-left:auto;margin-right:auto}
+#app .t.tx{background:rgba(255,255,255,.05);display:flex;align-items:flex-start}#app .t.tx span:first-child{padding:12px;font-size:12px;line-height:1.4;color:rgba(255,255,255,.75);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+a.av.nav0{display:block;text-decoration:none}
+#mtitle.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;font-size:13px}#mtitle.pills::-webkit-scrollbar{display:none}
+#mtitle .mp{flex:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);font-weight:500;font-size:13px;cursor:pointer}#mtitle .mp.on{background:#fff;color:#08221E;border-color:#fff}
+@media (max-width:699px){#app .chips.parts{display:none!important}#app .ntabs{margin:2px 16px 12px}}
+
+/* v2292: «Просрочено» — без фона, тонкая красная линия слева (вариант 1 руководителя) */
+.odb.v1{background:none!important;border:0!important;border-left:2px solid #d1495b!important;border-radius:0!important;box-shadow:none!important;margin:0 26px 20px;padding:2px 0 2px 16px}
+.odb.v1 .odh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#d1495b;padding:0 0 6px;display:flex;align-items:center;gap:9px}.odb.v1 .odh i{width:7px;height:7px;border-radius:50%;background:#d1495b;box-shadow:0 0 0 4px rgba(209,73,91,.15);display:inline-block}
+.odb.v1 .odi{border:0!important;padding:6px 0;background:none!important}.odb.v1 .odi:hover span{text-decoration:underline;text-decoration-color:rgba(209,73,91,.4)}.odb.v1 .odi span{font-size:14.5px;color:#fff}.odb.v1 .odi em{color:#d1495b}
+body.lt .odb.v1 .odi span{color:#0C2F29}
+@media (max-width:699px){.odb.v1{margin:0 16px 16px}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -386,6 +403,12 @@ function render(){
   var two=twoMode(),sib=two?sibUnit():null;a.classList.toggle('two',!!sib);
   var me9=(D.units||[]).filter(function(u){return u.id===D.cur})[0],parts=(D.units||[]).filter(function(u){return gk(u)===gk(me9)});
   var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
+  /* v2284: вкладки соцсетей (вариант А руководителя) — Instagram, Telegram, YouTube, Vk, Rutube; на телефоне части проекта — «таблетками» в шапке */
+  var nets=(D.nets||['Instagram']).slice();if(sib){var s9=MEM[sib.id]||memGet(sib.id);((s9&&s9.nets)||[]).forEach(function(n){if(nets.indexOf(n)===-1)nets.push(n)})}
+  var NETC=nets.indexOf(NET)!==-1?NET:'Instagram';if(nets.length>1)h+='<div class="ntabs">'+nets.map(function(n){return '<span class="'+(n===NETC?'on':'')+'" data-n="'+n+'">'+n+'</span>'}).join('')+'</div>';
+  mPills(parts.length?parts:(me9?[me9]:[]));
+  if(NETC!=='Instagram'){h+='<div class="fd1" id="nf1"><div class="ld">Собираю ленту…</div></div>'+(sib?'<div class="fd2" id="nf2"></div>':'');a.innerHTML=h;if(VIEW==='feed')sideList();bindFeedTop(a);
+    netLoad(D.cur,'nf1',D.label,!!sib);if(sib)netLoad(sib.id,'nf2',sib.label,true);return}
   var pf=D.prof||{};h+='<div class="fd1">'+(sib?'<div class="fdl">'+esc(D.label||'')+'</div>':'');
   h+='<div class="pf"><div class="av" id="avp" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"><span class="bd">+</span></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
   if(D.noIg)h+='<div class="note">'+(D.nickBad?'Instagram @'+esc(D.nickBad)+' — личный аккаунт, его ленту Instagram не отдаёт. Переключи его в профессиональный (бизнес или автор) в настройках Instagram — 1 минута, бесплатно, и лента появится сама':'Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским')+'</div>';
@@ -395,8 +418,7 @@ function render(){
   var nm=D.mine.length,stair=nm&&D.posts.length&&nm%3!==0;if(nm&&D.posts.length&&!stair)h+='<div class="sep">ВЫШЛО В INSTAGRAM</div>';
   D.posts.forEach(function(p,i){var q=nm+i,bc=!stair?'':i===0?(q%3?' btl':' bt'):(q-3<nm?' bt':'');h+='<div class="t pub'+bc+'" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'background:#0C2F29')+'">'+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+(stair&&i===0?'<span class="lb">ВЫШЛО</span>':'')+'</div>'});
   h+='</div></div>'+(sib?'<div class="fd2" id="fd2"><div class="ld">Собираю ленту…</div></div>':'');
-  a.innerHTML=h;if(VIEW==='feed')sideList();
-  Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
+  a.innerHTML=h;if(VIEW==='feed')sideList();bindFeedTop(a);
   Array.prototype.forEach.call(a.querySelectorAll('.fd1 .t.pub'),function(t){t.onclick=function(){pubOpen(D,D.posts[+t.getAttribute('data-p')])}});
   feed2();if(!render._pf){render._pf=1;setTimeout(feedPrefetch,1500)}
   Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
@@ -409,6 +431,21 @@ function render(){
 }
 /* v2278: вышедший пост — на компьютере крупно по центру, как в Instagram (вариант В руководителя); на телефоне — карточка снизу; на планшете — только лента (открывает Instagram) */
 /* v2281: ленты всех проектов загружаются заранее, по одной в фоне — переключение мгновенное */
+var NET=(function(){try{return localStorage.getItem('nv:net')||'Instagram'}catch(e){return 'Instagram'}})(),NETM={};
+function bindFeedTop(a){Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
+  Array.prototype.forEach.call(a.querySelectorAll('.ntabs span'),function(t){t.onclick=function(){NET=t.getAttribute('data-n');try{localStorage.setItem('nv:net',NET)}catch(e){}render();window.scrollTo(0,0)}})}
+function mPills(L){var m=$('mtitle');if(!m)return;if(VIEW!=='feed'||innerWidth>=700||!L.length){m.classList.remove('pills');return}m.classList.add('pills');
+  m.innerHTML=L.map(function(u){var lb=L.length>1?u.label:(gName([u])||u.label);return '<span class="mp'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</span>'}).join('');
+  Array.prototype.forEach.call(m.querySelectorAll('.mp'),function(x){x.onclick=function(){var id=x.getAttribute('data-u');if(id!==D.cur)load(id)}})}
+function netLoad(uid,el,label,showLb){var key=uid+'|'+NET,net=NET,draw=function(X){var e=$(el);if(!e||net!==NET)return;e.innerHTML=netHtml(X,label,showLb);
+    Array.prototype.forEach.call(e.querySelectorAll('.t.pub'),function(t){t.onclick=function(){pubOpen(Object.assign({label:label},X),X.posts[+t.getAttribute('data-p')])}});netDedupe()};
+  var m=NETM[key];if(!m){try{m=JSON.parse(localStorage.getItem('net:'+key)||'null')}catch(e){}}if(m){NETM[key]=m;draw(m)}
+  run('gridNet',[TOK,uid,net],function(r){if(!r||r.err&&!r.posts)return;NETM[key]=r;try{localStorage.setItem('net:'+key,JSON.stringify(r))}catch(e){}draw(r)})}
+function netDedupe(){var sb=twoMode()?sibUnit():null;if(!sb||!$('nf2'))return;var a=NETM[D.cur+'|'+NET],b=NETM[sb.id+'|'+NET];if(a&&b&&a.url&&a.url===b.url){$('nf2').style.display='none';$('app').classList.remove('two');var l=$('nf1').querySelector('.fdl');if(l)l.style.display='none'}}
+function netHtml(X,label,showLb){if(X.none)return (showLb?'<div class="fdl">'+esc(label)+'</div>':'')+'<div class="note">У этой части проекта нет '+esc(X.net||NET)+'</div>';
+  var pf=X.prof||{},last=(X.posts||[])[0],h=(showLb?'<div class="fdl">'+esc(label)+'</div>':'')+'<div class="pf"><a class="av nav0" href="'+esc(X.url||'#')+'" target="_blank" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></a><div class="st"><div><b>'+(pf.fol!=null?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(X.posts||[]).length+'</b>публикации</div><div><b>'+(last&&last.ts?new Date(last.ts).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit'}):'—')+'</b>последний пост</div></div></div>';
+  if(X.err&&!(X.posts||[]).length)h+='<div class="note">❗ '+esc(X.net||NET)+' сейчас не ответил, попробую позже</div>';
+  h+='<div class="g">';(X.posts||[]).forEach(function(p,i){h+='<div class="t pub'+(p.img?'':' tx')+'" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'')+'">'+(p.img?'':'<span>'+esc(String(p.cap||(p.poll?'Опрос':'Пост')).slice(0,140))+'</span>')+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});return h+'</div>'}
 function feedPrefetch(){var L=(D.units||[]).filter(function(u){return !MEM[u.id]&&!memGet(u.id)});var nx=function(){var u=L.shift();if(!u)return;run('gridData',[TOK,u.id],function(r){if(r&&!r.err&&r.cur){MEM[r.cur]=r;try{localStorage.setItem(ck(r.cur),JSON.stringify(r))}catch(e){}}setTimeout(nx,300)})};nx()}
 var TGT=null;function TD(){return TGT&&MEM[TGT]?MEM[TGT]:D}
 function gk(u){return u?(u.g||u.p||u.id):''}
@@ -427,12 +464,12 @@ function feed2(){var sb=sibUnit();if(!$('fd2')||!sb||!twoMode())return;var show=
   var m=MEM[sb.id]||memGet(sb.id);if(m)show(m);run('gridData',[TOK,sb.id],function(X){if(X&&!X.err){MEM[sb.id]=X;show(X)}})}
 function pubDate(ts){if(!ts)return '';var d=new Date(ts);return d.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'})+' мск'}
 function pubOpen(X,p){if(!p)return;var k=devKind(),go=function(){if(p.url)(TG&&TG.openLink?TG.openLink(p.url):window.open(p.url,'_blank'))};if(k==='tablet')return go();
-  var pf=X.prof||{},nums='<div class="pnum"><div><b>'+(p.lk!=null?num(p.lk):'—')+'</b>лайки</div><div><b>'+(p.cm!=null?num(p.cm):'—')+'</b>комментарии</div><div id="pv"><b>…</b>просмотры</div><div id="ps"><b>…</b>сохранения</div></div>';
-  var info='<div class="pu"><span class="pav" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></span><b>'+esc(pf.user||X.label||'')+'</b></div><div class="pcap">'+(p.cap?esc(p.cap).replace(/\n/g,'<br>'):'<span class="mu">Без подписи</span>')+'</div><div class="pdt">'+esc(pubDate(p.ts))+'</div>'+nums+'<div class="b po" id="pgo">Открыть в Instagram</div>';
+  var pf=X.prof||{},nums=X.net&&X.net!=='Instagram'?'<div class="pnum"><div><b>'+(p.vw!=null&&p.vw!==''?esc(typeof p.vw==='number'?num(p.vw):p.vw):'—')+'</b>просмотры</div></div>':'<div class="pnum"><div><b>'+(p.lk!=null?num(p.lk):'—')+'</b>лайки</div><div><b>'+(p.cm!=null?num(p.cm):'—')+'</b>комментарии</div><div id="pv"><b>…</b>просмотры</div><div id="ps"><b>…</b>сохранения</div></div>';
+  var info='<div class="pu"><span class="pav" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></span><b>'+esc(pf.user||X.label||'')+'</b></div><div class="pcap">'+(p.cap?esc(p.cap).replace(/\n/g,'<br>'):'<span class="mu">Без подписи</span>')+'</div><div class="pdt">'+esc(pubDate(p.ts))+'</div>'+nums+'<div class="b po" id="pgo">Открыть в '+esc(X.net||'Instagram')+'</div>';
   if(k==='phone'){$('pn').innerHTML='<div class="pbig" style="background-image:url('+esc(p.img)+')"></div>'+info;$('sh').classList.add('on')}
   else{var m=$('pm');if(!m){m=document.createElement('div');m.id='pm';document.body.appendChild(m)}m.innerHTML='<div class="pmb"><div class="pmi"><div class="pimg" style="background-image:url('+esc(p.img)+')">'+(p.vid?'<span class="pvid">▶</span>':'')+'</div><div class="pinfo">'+info+'</div></div><span class="pmx" id="pmx">✕</span></div>';m.classList.add('on');
     var cl=function(){m.classList.remove('on');document.removeEventListener('keydown',ek)},ek=function(e){if(e.key==='Escape')cl()};document.addEventListener('keydown',ek);$('pmx').onclick=cl;m.onclick=function(e){if(e.target===m||e.target.classList.contains('pmb'))cl()}}
-  $('pgo').onclick=go;if(p.id&&X.cur)run('gridPost',[TOK,X.cur,p.id],function(r){r=r||{};if($('pv'))$('pv').innerHTML='<b>'+(r.views!=null?num(r.views):r.reach!=null?num(r.reach):'—')+'</b>'+(r.views!=null?'просмотры':'охват');if($('ps'))$('ps').innerHTML='<b>'+(r.saved!=null?num(r.saved):'—')+'</b>сохранения'})}
+  $('pgo').onclick=go;if(p.id&&X.cur&&!(X.net&&X.net!=='Instagram'))run('gridPost',[TOK,X.cur,p.id],function(r){r=r||{};if($('pv'))$('pv').innerHTML='<b>'+(r.views!=null?num(r.views):r.reach!=null?num(r.reach):'—')+'</b>'+(r.views!=null?'просмотры':'охват');if($('ps'))$('ps').innerHTML='<b>'+(r.saved!=null?num(r.saved):'—')+'</b>сохранения'})}
 function openPost(i,X,sid){
   X=X||D;TGT=X===D?null:sid;if(TGT)MEM[TGT]=X;CUR=i;
   var h='<div class="big" style="background-image:url('+esc(X.mine[i].img)+')"></div><div class="row"><div class="b p" id="rep">Заменить картинку</div><div class="b" id="del">Удалить</div></div>';
@@ -492,7 +529,7 @@ var IC={p:{},names:{},me:''};try{var ic0=JSON.parse(localStorage.getItem('nv:ic'
 function icLoad(){if(IC.t&&Date.now()-IC.t<(Object.keys(IC.ppl||{}).length>2?864e5:36e5)&&IC.v===2)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView()})}
 function icH(code,lbl){var u=code&&IC.p[code];if(u)return '<img class="pi" src="'+u+'" alt="">';var t=String(lbl||code||'?').replace(/[^A-Za-zА-Яа-яЁё0-9]/g,'').charAt(0).toUpperCase();return '<i class="pi">'+esc(t)+'</i>'}
 function bCode(b){return (b&&b.codes&&b.codes[0])||''}
-function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch');drawer(0);closeCard();nav();$('mtitle').textContent=TITLES[v];
+function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch');drawer(0);closeCard();nav();$('mtitle').classList.remove('pills');$('mtitle').textContent=TITLES[v];
   $('app').style.display=v==='feed'?'':'none';$('tk').style.display=v==='feed'?'none':'';window.scrollTo(0,0);
   if(v==='feed'){$('plh').textContent='ПРОЕКТЫ';feedStart();sideList();return}
   if(v==='eywa'){sideList();$('tk').innerHTML='<div class="vh"><div><h1>Эйва</h1><div class="sub">Разговор с Эйвой скоро будет прямо здесь</div></div></div><div class="empty">Пока пиши Эйве в чат — голосом или текстом, как обычно<br><br><span class="b p" id="toE" style="display:inline-block;padding:13px 22px">Открыть чат с Эйвой</span></div>';
@@ -578,7 +615,7 @@ function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=
   if(!document.querySelector('#tk .cols')||($('tk').getAttribute('data-b')!==bid&&!stored(hkey())))$('tk').innerHTML='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">Открываю…</div></div></div>';$('tk').setAttribute('data-b',bid);
   var go2=function(){if(!pls||!pts||BOARD!==bid||VIEW!=='tasks')return;var ls=pls,ts=pts;
       var n=ts.filter(function(t){return !t.is_link&&!t.done}).length,od=ODUE[BOARD]||0;
-      var h='<div class="vh"><div><h1 class="bnm"'+(SB&&SB.lead&&!closedB?' title="Нажми, чтобы переименовать"':'')+'>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(function(){var k=ts.filter(isLate).length;return k?', <span class="rdt">'+k+' '+pl(k,['просрочена','просрочены','просрочено'])+'</span>':''})()+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+'<div class="cols">';
+      var h='<div class="vh"><div><h1 class="bnm"'+(SB&&SB.lead&&!closedB?' title="Нажми, чтобы переименовать"':'')+'>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(function(){var k=ts.filter(isLate).length;return k?', <span class="rdt">'+k+' '+pl(k,['просрочена','просрочены','просрочено'])+'</span>':''})()+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+(function(){var L=ts.filter(isLate).sort(function(a,c){return new Date(a.due)-new Date(c.due)});if(!L.length||closedB)return '';return '<div class="odb v1"><div class="odh"><i></i>Просрочено '+L.length+'</div>'+L.map(function(t){return '<div class="odi" data-t="'+esc(t.id)+'"><span>'+esc(t.title)+'</span><em>'+esc(dueTxt(t.due))+(who(t)?', '+esc(who(t)):'')+'</em></div>'}).join('')+'</div>'})()+'<div class="cols">';   /* v2292: блок «Просрочено» над колонками — вариант 1, прозрачный, линия слева */
       var lid={};ls.forEach(function(l){lid[l.id]=1});var orph=ts.filter(function(t){return !lid[t.list_id]});if(orph.length)ls=ls.concat([{id:'__',name:'Без колонки',archived:false}]);
       ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});lt=lt.filter(isLate).concat(lt.filter(function(t){return !isLate(t)}));if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'" data-l="'+esc(l.id)+'"><div class="colh"><b class="cn"'+(!closedB&&l.id!=='__'&&!l.archived?' title="Нажми, чтобы переименовать"':'')+'>'+esc(l.name)+'</b>'+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
       $('tk').innerHTML=h+'</div>';bindTc($('tk'));Array.prototype.forEach.call($('tk').querySelectorAll('.odi'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}});keepScreen();if(!closedB)dragBoard();$('allb').onclick=function(){BOARD=null;SHOWA=0;store('nv:board',null);if(closedB)return go('arch');sideList();tasksView()};if($('arcb'))$('arcb').onclick=function(){SHOWA=SHOWA?0:1;showCached();tasksView()}};sbq(LQ,function(x){pls=x||[];go2()});sbq(TQ,function(x){pts=x||[];go2()})}
@@ -714,7 +751,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2290';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2292';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
