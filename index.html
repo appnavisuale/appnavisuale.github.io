@@ -347,6 +347,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.tst #shell{padding-top:44px}body.tst #side{top:44px;height:calc(100vh - 44px)}
 .asr{display:flex;align-items:center;gap:12px;padding:8px 6px;cursor:pointer;border-radius:3px;font-size:15px}.asr:hover{background:rgba(255,255,255,.06)}.asr .fca{opacity:1;width:38px;height:38px}
 .me{cursor:pointer}
+#aspop{position:absolute;left:12px;right:12px;bottom:70px;z-index:30;background:#0e302a;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:6px;box-shadow:0 -12px 30px rgba(0,0,0,.45);max-height:60vh;overflow:auto}#aspop .asr{font-size:14px;padding:7px 8px}#aspop .asr.on{background:rgba(255,255,255,.08)}#aspop .fca{width:30px;height:30px;opacity:1}
+#side{position:sticky}@media (max-width:699px){#side{position:fixed}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -389,7 +391,7 @@ function render(){
   a.innerHTML=h;if(VIEW==='feed')sideList();
   Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
   Array.prototype.forEach.call(a.querySelectorAll('.fd1 .t.pub'),function(t){t.onclick=function(){pubOpen(D,D.posts[+t.getAttribute('data-p')])}});
-  feed2();
+  feed2();if(!render._pf){render._pf=1;setTimeout(feedPrefetch,1500)}
   Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
   $('avp').onclick=addMenu;
   if(SORT)SORT.destroy();
@@ -399,6 +401,8 @@ function render(){
   var ch=a.querySelector('.chip.on');if(ch)ch.scrollIntoView({inline:'center',block:'nearest'});
 }
 /* v2278: вышедший пост — на компьютере крупно по центру, как в Instagram (вариант В руководителя); на телефоне — карточка снизу; на планшете — только лента (открывает Instagram) */
+/* v2281: ленты всех проектов загружаются заранее, по одной в фоне — переключение мгновенное */
+function feedPrefetch(){var L=(D.units||[]).filter(function(u){return !MEM[u.id]&&!memGet(u.id)});var nx=function(){var u=L.shift();if(!u)return;run('gridData',[TOK,u.id],function(r){if(r&&!r.err&&r.cur){MEM[r.cur]=r;try{localStorage.setItem(ck(r.cur),JSON.stringify(r))}catch(e){}}setTimeout(nx,300)})};nx()}
 function devKind(){var w=innerWidth,touch=matchMedia('(pointer:coarse)').matches;return w<700?'phone':touch?'tablet':'desk'}
 function twoMode(){return devKind()==='desk'&&innerWidth>=1200}
 function sibUnit(){var me=(D.units||[]).filter(function(u){return u.id===D.cur})[0];if(!me||!me.p)return null;return (D.units||[]).filter(function(u){return u.p===me.p&&u.id!==D.cur})[0]||null}
@@ -449,7 +453,7 @@ $('file').onchange=function(){
     run('gridAdd',[TOK,D.cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
 };
 function load(uid){if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю ленту…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
-function fresh(uid){run('gridData',[TOK,uid],function(r){if(!r||r.err)return;MEM[r.cur]=r;memSet(r);if(D.cur!==r.cur||BUSY||$('sh').classList.contains('on')||Date.now()-(window._dragEnd||0)<3000)return;var a=JSON.stringify([D.posts,D.mine,D.prof]),b=JSON.stringify([r.posts,r.mine,r.prof]);D=r;if(a!==b)render()})}
+function fresh(uid){run('gridData',[TOK,uid],function(r){if(!r||r.err)return;MEM[r.cur]=r;memSet(r);if(D.cur!==r.cur||BUSY||$('sh').classList.contains('on')||Date.now()-(window._dragEnd||0)<3000)return;var a=JSON.stringify([D.posts,D.mine,D.prof,D.units]),b=JSON.stringify([r.posts,r.mine,r.prof,r.units]);D=r;if(a!==b)render()})}
 window.onerror=function(m){var a=$('app');if(a&&/Собираю/.test(a.textContent))a.innerHTML='<div class="err">❗ '+esc(m)+'</div>'};
 var FEED0=0;function feedStart(){if(FEED0)return;FEED0=1;if(D.boot)load(SP&&/^p_/.test(SP)?'':'');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}}
 /* v2261: каркас Navisuale — разделы, вход в браузере, задачи из базы */
@@ -695,16 +699,26 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2282';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2284';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
-function asMenu(){if(TEST||!(SB&&SB.lead))return;sbq('people?select=nick,name,lead&order=name',function(pp){pp=(pp||[]).filter(function(p){return !p.lead});
-  $('pn').innerHTML='<div class="sl">Смотреть глазами</div>'+pp.map(function(p){var u=(IC.ppl||{})[p.nick];return '<div class="asr" data-n="'+esc(p.nick)+'"><span class="fca">'+(u?'<img src="'+u+'">':'<b>'+esc(String(p.name||p.nick).charAt(0))+'</b>')+'</span>'+esc(String(p.name||p.nick).split(' ')[0])+'</div>'}).join('')+'<div class="sub" style="margin-top:10px">Только просмотр — изменить ничего нельзя</div>';$('sh').classList.add('on');
-  Array.prototype.forEach.call($('pn').querySelectorAll('.asr'),function(x){x.onclick=function(){toast('Переключаю…',15000);run('asUser',[null,x.getAttribute('data-n')],function(r){if(!r||!r.t)return;try{localStorage.setItem('nv:test',JSON.stringify({t:r.t,sb:r.sb,name:r.name,exp:Date.now()+3*36e5}))}catch(e){}appClear();location.reload()})}})},1)}
-function asExit(){try{localStorage.removeItem('nv:test')}catch(e){}appClear();location.reload()}
-if(TEST){var tb=document.createElement('div');tb.id='testbar';tb.innerHTML='<span>Смотришь глазами — <b>'+esc(TEST.name||'')+'</b>, только просмотр</span><span class="b" id="asx">Вернуться к себе</span>';document.body.appendChild(tb);document.body.classList.add('tst');$('asx').onclick=asExit}
-$('me').onclick=asMenu;
+var ASALL=null;try{ASALL=JSON.parse(sessionStorage.getItem('nv:asall')||'null');if(ASALL&&ASALL.exp<Date.now())ASALL=null}catch(e){}
+function asPrefetch(){if(TEST||ASALL||!(SB&&SB.lead))return;run('asAll',[null],function(r){if(r&&r.list){ASALL=r;try{sessionStorage.setItem('nv:asall',JSON.stringify(r))}catch(e){}}})}
+function appReset(){appClear();SB=null;BOARDS=null;ARCH=null;PEOPLE={};ODUE={};TODAY=null;PPLT=null;MEM={};D={boot:1,uid:''};FEED0=0;closeCard();
+  var tb=$('testbar');if(TEST){if(!tb){tb=document.createElement('div');tb.id='testbar';document.body.appendChild(tb)}tb.innerHTML='<span>Смотришь глазами — <b>'+esc(TEST.name||'')+'</b>, только просмотр</span><span class="b" id="asx">Вернуться к себе</span>';$('asx').onclick=asExit;document.body.classList.add('tst')}else{if(tb)tb.remove();document.body.classList.remove('tst')}
+  meLine();go(VIEW)}
+function asSwitch(x){if(!x){TEST=null;try{localStorage.removeItem('nv:test')}catch(e){}}else{TEST={t:x.t,sb:x.sb,name:x.name,nick:x.nick,exp:Date.now()+2*36e5};try{localStorage.setItem('nv:test',JSON.stringify(TEST))}catch(e){}}asPop(0);appReset()}
+function asPop(on){var p=$('aspop');if(!on){if(p)p.remove();return}if(p){p.remove();return}
+  var L=(ASALL&&ASALL.list)||[];p=document.createElement('div');p.id='aspop';var me=TEST?TEST.nick:'';
+  p.innerHTML='<div class="asr'+(TEST?'':' on')+'" data-n="">'+(IC.me?'<span class="fca"><img src="'+IC.me+'"></span>':'<span class="fca"><b>В</b></span>')+'<span>Владимир — это ты</span></div>'+(L.length?L.map(function(x){var u=(IC.ppl||{})[x.nick];return '<div class="asr'+(x.nick===me?' on':'')+'" data-n="'+esc(x.nick)+'"><span class="fca">'+(u?'<img src="'+u+'">':'<b>'+esc(x.name.charAt(0))+'</b>')+'</span><span>'+esc(x.name)+'</span></div>'}).join(''):'<div class="sub" style="padding:8px 10px">Готовлю список…</div>');
+  $('side').appendChild(p);Array.prototype.forEach.call(p.querySelectorAll('.asr'),function(r){r.onclick=function(e){e.stopPropagation();var n=r.getAttribute('data-n');if(!n)return TEST?asSwitch(null):asPop(0);var x=L.filter(function(z){return z.nick===n})[0];if(x)asSwitch(x)}});
+  if(!L.length&&!TEST){run('asAll',[null],function(r){if(r&&r.list){ASALL=r;try{sessionStorage.setItem('nv:asall',JSON.stringify(r))}catch(e){}asPop(0);asPop(1)}})}
+  setTimeout(function(){document.addEventListener('click',function cl(e){if(!e.target.closest('#aspop')&&!e.target.closest('#me')){asPop(0);document.removeEventListener('click',cl)}})},0)}
+function asMenu(){if(!TEST&&!(SB&&SB.lead))return;asPop(1)}
+function asExit(){asSwitch(null)}
+if(TEST&&0){var tb=document.createElement('div');tb.id='testbar';tb.innerHTML='<span>Смотришь глазами — <b>'+esc(TEST.name||'')+'</b>, только просмотр</span><span class="b" id="asx">Вернуться к себе</span>';document.body.appendChild(tb);document.body.classList.add('tst');$('asx').onclick=asExit}
+$('me').onclick=asMenu;if(TEST){TEST.nick=TEST.nick||(TEST.sb&&TEST.sb.nick);setTimeout(function(){var tb=document.createElement('div');tb.id='testbar';tb.innerHTML='<span>Смотришь глазами — <b>'+esc(TEST.name||'')+'</b>, только просмотр</span><span class="b" id="asx">Вернуться к себе</span>';document.body.appendChild(tb);document.body.classList.add('tst');$('asx').onclick=asExit},0)}setTimeout(function(){sbReady(asPrefetch)},2500);
 /* v2279: доска не открылась за 12 секунд — сообщение и «Повторить» */
 setInterval(function(){var t=$('tk');if(VIEW!=='tasks'||!t)return;var s9=t.querySelector('.vh .sub');if(s9&&s9.textContent==='Открываю…'){t._w=(t._w||0)+1;if(t._w>=6){t._w=0;s9.innerHTML='Доска не открылась — <span class="b" id="rtr" style="display:inline-block;padding:6px 12px">Повторить</span>';$('rtr').onclick=function(){tasksView()}}}else t._w=0},2000);
 /* запуск */
