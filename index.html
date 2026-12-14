@@ -13,7 +13,9 @@ body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-
 .chip{flex:none;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(238,246,243,.06);color:var(--mu);border:1px solid var(--ln);white-space:nowrap;transition:all .2s}
 .chip.on{background:rgba(95,217,174,.14);color:var(--li);border-color:var(--li);box-shadow:0 0 18px rgba(95,217,174,.35)}
 .pf{display:flex;gap:18px;align-items:center;padding:12px 16px 14px}
-.av{width:78px;height:78px;border-radius:50%;flex:none;background:var(--dp) center/cover;box-shadow:0 0 0 2px var(--sp),0 0 0 4px var(--li),0 0 28px rgba(95,217,174,.45)}
+.av{width:78px;height:78px;border-radius:50%;flex:none;background:var(--dp) center/cover;box-shadow:0 0 0 2px var(--sp),0 0 0 4px var(--li),0 0 28px rgba(95,217,174,.45);position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.av .bd{position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;background:var(--li);color:#06201b;font-size:24px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3.5px var(--sp),0 0 18px rgba(95,217,174,.7)}.av:active{transform:scale(.96)}
+.op{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;background:rgba(238,246,243,.06);border:1px solid var(--ln);margin-bottom:8px;font-weight:700;font-size:14px;cursor:pointer}.op .ic{width:34px;height:34px;border-radius:10px;background:rgba(95,217,174,.14);color:var(--li);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}.op small{display:block;font-weight:500;font-size:11px;color:var(--mu);margin-top:2px}.ttl{font-weight:800;font-size:16px;margin:4px 0 2px}.sub{font-size:12px;color:var(--mu);margin-bottom:14px}
 .st{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:11px;color:var(--mu);letter-spacing:.02em}.st b{display:block;font-size:19px;font-weight:800;color:var(--tx);letter-spacing:-.01em}
 .nm{padding:2px 16px 14px;font-size:12.5px;line-height:1.45;color:var(--mu)}.nm b{font-size:15px;font-weight:800;color:var(--tx)}
 .note{margin:0 14px 12px;padding:11px 13px;background:rgba(95,217,174,.07);border:1px solid var(--ln);border-radius:12px;font-size:12px;color:var(--mu)}
@@ -47,9 +49,9 @@ body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-
 </style></head>
 <body>
 <div id="app"><div class="ld">Собираю ленту…</div></div>
-<div class="toast" id="toast"></div><div class="fab" id="fab" style="display:none">+</div>
+<div class="toast" id="toast"></div>
 <div class="sh" id="sh"><div class="pn" id="pn"></div></div>
-<input type="file" id="file" accept="image/*" style="display:none">
+<input type="file" id="file" accept="image/*" style="display:none"><input type="file" id="vfile" accept="video/*" style="display:none">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
 <script>
 var API='https://script.google.com/macros/s/AKfycbwNdmm_m1GDOMexQ_gjI70Z6ZsqdmpNyc0CtMMKkzHzwWt12B4IijpwE2_zyGM3RL68/exec', TG=window.Telegram&&Telegram.WebApp, QS=new URLSearchParams(location.search), INIT=TG?TG.initData:'', SP=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||QS.get('sp')||'', T0=QS.get('t')||'';
@@ -71,18 +73,18 @@ function render(){
   if(D.err){a.innerHTML='<div class="err">'+esc(D.err)+'</div>';return}
   var h='<div class="chips">'+D.units.map(function(u){return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(u.label)+'</div>'}).join('')+'</div>';
   var pf=D.prof||{};
-  h+='<div class="pf"><div class="av" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
+  h+='<div class="pf"><div class="av" id="avp" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"><span class="bd">+</span></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
   if(D.noIg)h+='<div class="note">Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским</div>';
   else if(D.igErr)h+='<div class="note">❗ Instagram сейчас не ответил, вышедшие посты не показаны</div>';
   h+='<div class="g" id="g">';
-  D.mine.forEach(function(p,i){h+='<div class="t plan" data-i="'+i+'" style="background-image:url('+esc(p.img)+')"><span class="dot"></span></div>'});
+  D.mine.forEach(function(p,i){h+='<div class="t plan" data-i="'+i+'" style="background-image:url('+esc(p.img)+')"><span class="dot"></span>'+(p.k==='vid'?'<span class="ic" style="left:9px;right:auto">▶</span>':p.k==='car'?'<span class="ic" style="left:9px;right:auto">❐</span>':'')+'</div>'});
   D.posts.forEach(function(p,i){h+='<div class="t pub" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'background:#0C2F29')+'">'+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});
   h+='</div>';
   a.innerHTML=h;
   Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
   Array.prototype.forEach.call(a.querySelectorAll('.t.pub'),function(t){t.onclick=function(){var p=D.posts[+t.getAttribute('data-p')];if(p&&p.url)(TG&&TG.openLink?TG.openLink(p.url):window.open(p.url,'_blank'))}});
   Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
-  $('fab').style.display=D.err?'none':'flex';$('fab').onclick=function(){MODE='add';$('file').multiple=true;$('file').value='';$('file').click()};
+  $('avp').onclick=addMenu;
   if(SORT)SORT.destroy();
   SORT=Sortable.create($('g'),{animation:160,delay:260,delayOnTouchOnly:true,touchStartThreshold:6,draggable:'.plan',
     onMove:function(e){return e.related.classList.contains('plan')},
@@ -96,11 +98,28 @@ function openPost(i){
   $('rep').onclick=function(){MODE='rep';$('file').multiple=false;$('file').value='';$('file').click()};
   $('del').onclick=function(){var p=D.mine[CUR];D.mine.splice(CUR,1);$('sh').classList.remove('on');render();run('gridDel',[TOK,D.cur,p.id],function(){toast('✓ Удалила')})};
 }
+function pick(mode,multi){MODE=mode;var fi=mode==='vid'?$('vfile'):$('file');fi.multiple=!!multi;fi.value='';$('sh').classList.remove('on');fi.click()}
+function addMenu(){
+  $('pn').innerHTML='<div class="ttl">Добавить в ленту</div><div class="sub">Встанет первым, с зелёной точкой</div>'+
+    '<div class="op" data-m="add"><span class="ic">▢</span><div>Фото<small>одно или несколько — каждое отдельным постом</small></div></div>'+
+    '<div class="op" data-m="vid"><span class="ic">▶</span><div>Видео или Reels<small>в ленте — обложка с ▶</small></div></div>'+
+    '<div class="op" data-m="car"><span class="ic">❐</span><div>Карусель<small>несколько фото в один пост</small></div></div>';
+  $('sh').classList.add('on');
+  Array.prototype.forEach.call($('pn').querySelectorAll('.op'),function(o){o.onclick=function(){var m=o.getAttribute('data-m');pick(m,m==='car'||m==='add')}});
+}
+function b64of(f,cb){var rd=new FileReader();rd.onload=function(){cb(String(rd.result).split(',')[1])};rd.readAsDataURL(f)}
+function vcover(f,cb){var v=document.createElement('video'),u=URL.createObjectURL(f),done=0;v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
+  function grab(){if(done)return;done=1;try{var W=1080,sc=Math.min(1,W/(v.videoWidth||W)),c=document.createElement('canvas');c.width=Math.round((v.videoWidth||1080)*sc);c.height=Math.round((v.videoHeight||1350)*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.86))}catch(e){cb('')}URL.revokeObjectURL(u)}
+  v.onloadeddata=function(){try{v.currentTime=Math.min(0.5,(v.duration||1)/4)}catch(e){grab()}};v.onseeked=grab;setTimeout(grab,8000)}
+$('vfile').onchange=function(){var f=(this.files||[])[0];if(!f)return;if(f.size>30*1024*1024){toast('❗ Видео больше 30 МБ — сожми или пришли короче',5000);return}
+  toast('Загружаю видео…',120000);vcover(f,function(cov){var tmp={id:'tmp'+Math.random(),img:cov,k:'vid'};D.mine.unshift(tmp);render();
+    b64of(f,function(vb){run('gridAdd',[TOK,D.cur,cov?cov.split(',')[1]:'',{k:'vid',v:vb,m:f.type||'video/mp4',n:f.name||'video.mp4'}],function(r){tmp.id=r.id;tmp.img=r.img;render();toast('✓ Видео добавила')})})})};
 $('sh').onclick=function(e){if(e.target===$('sh'))$('sh').classList.remove('on')};
 function shrink(f,cb){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var W=1080,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.86))};im.src=rd.result};rd.readAsDataURL(f)}
 $('file').onchange=function(){
   var fs=Array.prototype.slice.call(this.files||[]);if(!fs.length)return;
   if(MODE==='rep'){var p=D.mine[CUR];$('sh').classList.remove('on');shrink(fs[0],function(u){p.img=u;render();toast('Сохраняю…',15000);run('gridReplace',[TOK,D.cur,p.id,u.split(',')[1]],function(r){if(r&&r.err){toast('❗ '+r.err,3500);return}p.img=r.img;render();toast('✓ Картинку заменила')})});return}
+  if(MODE==='car'){fs=fs.slice(0,10);toast('Собираю карусель…',60000);var out=[];(function nx(i){if(i>=fs.length){var tmp={id:'tmp'+Math.random(),img:out[0],k:'car'};D.mine.unshift(tmp);render();run('gridAdd',[TOK,D.cur,out[0].split(',')[1],{k:'car',c:out.slice(1).map(function(x){return x.split(',')[1]})}],function(r){tmp.id=r.id;tmp.img=r.img;render();toast('✓ Карусель добавила')});return}shrink(fs[i],function(u){out.push(u);nx(i+1)})})(0);return}
   var left=fs.length;toast('Добавляю '+left+'…',60000);
   (function next(){var f=fs.pop();if(!f){toast('✓ Добавила');return}shrink(f,function(u){var tmp={id:'tmp'+Math.random(),img:u};D.mine.unshift(tmp);render();
     run('gridAdd',[TOK,D.cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
