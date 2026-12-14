@@ -349,6 +349,7 @@ body.tst #shell{padding-top:44px}body.tst #side{top:44px;height:calc(100vh - 44p
 .me{cursor:pointer}
 #aspop{position:absolute;left:12px;right:12px;bottom:70px;z-index:30;background:#0e302a;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:6px;box-shadow:0 -12px 30px rgba(0,0,0,.45);max-height:60vh;overflow:auto}#aspop .asr{font-size:14px;padding:7px 8px}#aspop .asr.on{background:rgba(255,255,255,.08)}#aspop .fca{width:30px;height:30px;opacity:1}
 #side{position:sticky}@media (max-width:699px){#side{position:fixed}}
+#app .chips:not(.parts){display:none}@media (min-width:700px){#app .chips.parts{display:flex;position:static;background:none!important;border:0!important;justify-content:center;padding:0 0 12px}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -378,7 +379,8 @@ function render(){
   var a=$('app');
   if(D.err){a.innerHTML='<div class="err">'+esc(D.err)+'</div>';return}
   var two=twoMode(),sib=two?sibUnit():null;a.classList.toggle('two',!!sib);
-  var h='<div class="chips">'+D.units.map(function(u){return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(u.label)+'</div>'}).join('')+'</div>';
+  var me9=(D.units||[]).filter(function(u){return u.id===D.cur})[0],parts=(D.units||[]).filter(function(u){return gk(u)===gk(me9)});
+  var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var pp=(D.units||[]).filter(function(z){return gk(z)===gk(u)}).every(function(z){return z.p===u.p}),lb=pp?String(u.label).replace(/^\S+\s+/,''):u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
   var pf=D.prof||{};h+='<div class="fd1">'+(sib?'<div class="fdl">'+esc(D.label||'')+'</div>':'');
   h+='<div class="pf"><div class="av" id="avp" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"><span class="bd">+</span></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
   if(D.noIg)h+='<div class="note">Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским</div>';
@@ -393,7 +395,7 @@ function render(){
   Array.prototype.forEach.call(a.querySelectorAll('.fd1 .t.pub'),function(t){t.onclick=function(){pubOpen(D,D.posts[+t.getAttribute('data-p')])}});
   feed2();if(!render._pf){render._pf=1;setTimeout(feedPrefetch,1500)}
   Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
-  $('avp').onclick=addMenu;
+  $('avp').onclick=function(){TGT=null;addMenu()};
   if(SORT)SORT.destroy();
   SORT=Sortable.create($('g'),{animation:160,delay:260,delayOnTouchOnly:true,touchStartThreshold:6,draggable:'.plan',
     onMove:function(e){return e.related.classList.contains('plan')},
@@ -403,13 +405,16 @@ function render(){
 /* v2278: вышедший пост — на компьютере крупно по центру, как в Instagram (вариант В руководителя); на телефоне — карточка снизу; на планшете — только лента (открывает Instagram) */
 /* v2281: ленты всех проектов загружаются заранее, по одной в фоне — переключение мгновенное */
 function feedPrefetch(){var L=(D.units||[]).filter(function(u){return !MEM[u.id]&&!memGet(u.id)});var nx=function(){var u=L.shift();if(!u)return;run('gridData',[TOK,u.id],function(r){if(r&&!r.err&&r.cur){MEM[r.cur]=r;try{localStorage.setItem(ck(r.cur),JSON.stringify(r))}catch(e){}}setTimeout(nx,300)})};nx()}
+var TGT=null;function TD(){return TGT&&MEM[TGT]?MEM[TGT]:D}
+function gk(u){return u?(u.g||u.p||u.id):''}
+function gName(L){var ps=[];L.forEach(function(u){if(u.p&&ps.indexOf(u.p)===-1)ps.push(u.p)});var nm=ps.map(function(c){return (IC.names||{})[c]}).filter(Boolean);return nm.length===ps.length&&nm.length?nm.join(' и '):String(L[0].label||'').replace(/ (Москва|Дубай|RU|ENG)$/,'')}
 function devKind(){var w=innerWidth,touch=matchMedia('(pointer:coarse)').matches;return w<700?'phone':touch?'tablet':'desk'}
 function twoMode(){return devKind()==='desk'&&innerWidth>=1200}
-function sibUnit(){var me=(D.units||[]).filter(function(u){return u.id===D.cur})[0];if(!me||!me.p)return null;return (D.units||[]).filter(function(u){return u.p===me.p&&u.id!==D.cur})[0]||null}
-function feed2(){var sb=sibUnit();if(!$('fd2')||!sb||!twoMode())return;var show=function(X){if(!$('fd2'))return;var pf=X.prof||{},h='<div class="fdl">'+esc(sb.label)+'</div><div class="pf"><div class="av" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></div><div class="st"><div><b>'+num(pf.n||(X.posts||[]).length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div><div class="g">';
+function sibUnit(){var me=(D.units||[]).filter(function(u){return u.id===D.cur})[0];if(!me||!gk(me))return null;return (D.units||[]).filter(function(u){return gk(u)===gk(me)&&u.id!==D.cur})[0]||null}
+function feed2(){var sb=sibUnit();if(!$('fd2')||!sb||!twoMode())return;var show=function(X){if(!$('fd2'))return;var pf=X.prof||{},h='<div class="fdl">'+esc(sb.label)+'</div><div class="pf"><div class="av" id="av2" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"><span class="bd">+</span></div><div class="st"><div><b>'+num(pf.n||(X.posts||[]).length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div><div class="g">';
     (X.mine||[]).forEach(function(p){h+='<div class="t plan" style="background-image:url('+esc(p.img)+')"></div>'});if((X.mine||[]).length&&(X.posts||[]).length)h+='<div class="sep">ВЫШЛО В INSTAGRAM</div>';
     (X.posts||[]).forEach(function(p,i){h+='<div class="t pub" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'background:#0C2F29')+'">'+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});
-    $('fd2').innerHTML=h+'</div>';Array.prototype.forEach.call($('fd2').querySelectorAll('.t.pub'),function(t){t.onclick=function(){pubOpen(X,X.posts[+t.getAttribute('data-p')])}})};
+    $('fd2').innerHTML=h+'</div>';$('av2').onclick=function(){TGT=sb.id;if(!MEM[sb.id])MEM[sb.id]=X;addMenu()};Array.prototype.forEach.call($('fd2').querySelectorAll('.t.pub'),function(t){t.onclick=function(){pubOpen(X,X.posts[+t.getAttribute('data-p')])}})};
   var m=MEM[sb.id]||memGet(sb.id);if(m)show(m);run('gridData',[TOK,sb.id],function(X){if(X&&!X.err){MEM[sb.id]=X;show(X)}})}
 function pubDate(ts){if(!ts)return '';var d=new Date(ts);return d.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'})+' мск'}
 function pubOpen(X,p){if(!p)return;var k=devKind(),go=function(){if(p.url)(TG&&TG.openLink?TG.openLink(p.url):window.open(p.url,'_blank'))};if(k==='tablet')return go();
@@ -440,17 +445,17 @@ function vcover(f,cb){var v=document.createElement('video'),u=URL.createObjectUR
   function grab(){if(done)return;done=1;try{var W=1080,sc=Math.min(1,W/(v.videoWidth||W)),c=document.createElement('canvas');c.width=Math.round((v.videoWidth||1080)*sc);c.height=Math.round((v.videoHeight||1350)*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.86))}catch(e){cb('')}URL.revokeObjectURL(u)}
   v.onloadeddata=function(){try{v.currentTime=Math.min(0.5,(v.duration||1)/4)}catch(e){grab()}};v.onseeked=grab;setTimeout(grab,8000)}
 $('vfile').onchange=function(){var f=(this.files||[])[0];if(!f)return;if(f.size>30*1024*1024){toast('❗ Видео больше 30 МБ — сожми или пришли короче',5000);return}
-  toast('Загружаю видео…',120000);vcover(f,function(cov){var tmp={id:'tmp'+Math.random(),img:cov,k:'vid'};D.mine.unshift(tmp);render();
-    b64of(f,function(vb){run('gridAdd',[TOK,D.cur,cov?cov.split(',')[1]:'',{k:'vid',v:vb,m:f.type||'video/mp4',n:f.name||'video.mp4'}],function(r){tmp.id=r.id;tmp.img=r.img;render();toast('✓ Видео добавила')})})})};
+  toast('Загружаю видео…',120000);vcover(f,function(cov){var tmp={id:'tmp'+Math.random(),img:cov,k:'vid'};TD().mine.unshift(tmp);render();
+    b64of(f,function(vb){run('gridAdd',[TOK,TD().cur,cov?cov.split(',')[1]:'',{k:'vid',v:vb,m:f.type||'video/mp4',n:f.name||'video.mp4'}],function(r){tmp.id=r.id;tmp.img=r.img;render();toast('✓ Видео добавила')})})})};
 $('sh').onclick=function(e){if(e.target===$('sh'))$('sh').classList.remove('on')};
 function shrink(f,cb){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var W=1080,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.86))};im.src=rd.result};rd.readAsDataURL(f)}
 $('file').onchange=function(){
   var fs=Array.prototype.slice.call(this.files||[]);if(!fs.length)return;
-  if(MODE==='rep'){var p=D.mine[CUR];$('sh').classList.remove('on');shrink(fs[0],function(u){p.img=u;render();toast('Сохраняю…',15000);run('gridReplace',[TOK,D.cur,p.id,u.split(',')[1]],function(r){if(r&&r.err){toast('❗ '+r.err,3500);return}p.img=r.img;render();toast('✓ Картинку заменила')})});return}
-  if(MODE==='car'){fs=fs.slice(0,10);toast('Собираю карусель…',60000);var out=[];(function nx(i){if(i>=fs.length){var tmp={id:'tmp'+Math.random(),img:out[0],k:'car'};D.mine.unshift(tmp);render();run('gridAdd',[TOK,D.cur,out[0].split(',')[1],{k:'car',c:out.slice(1).map(function(x){return x.split(',')[1]})}],function(r){tmp.id=r.id;tmp.img=r.img;render();toast('✓ Карусель добавила')});return}shrink(fs[i],function(u){out.push(u);nx(i+1)})})(0);return}
+  if(MODE==='rep'){var p=TD().mine[CUR];$('sh').classList.remove('on');shrink(fs[0],function(u){p.img=u;render();toast('Сохраняю…',15000);run('gridReplace',[TOK,TD().cur,p.id,u.split(',')[1]],function(r){if(r&&r.err){toast('❗ '+r.err,3500);return}p.img=r.img;render();toast('✓ Картинку заменила')})});return}
+  if(MODE==='car'){fs=fs.slice(0,10);toast('Собираю карусель…',60000);var out=[];(function nx(i){if(i>=fs.length){var tmp={id:'tmp'+Math.random(),img:out[0],k:'car'};TD().mine.unshift(tmp);render();run('gridAdd',[TOK,TD().cur,out[0].split(',')[1],{k:'car',c:out.slice(1).map(function(x){return x.split(',')[1]})}],function(r){tmp.id=r.id;tmp.img=r.img;render();toast('✓ Карусель добавила')});return}shrink(fs[i],function(u){out.push(u);nx(i+1)})})(0);return}
   var left=fs.length;toast('Добавляю '+left+'…',60000);
-  (function next(){var f=fs.pop();if(!f){toast('✓ Добавила');return}shrink(f,function(u){var tmp={id:'tmp'+Math.random(),img:u};D.mine.unshift(tmp);render();
-    run('gridAdd',[TOK,D.cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
+  (function next(){var f=fs.pop();if(!f){toast('✓ Добавила');return}shrink(f,function(u){var tmp={id:'tmp'+Math.random(),img:u};TD().mine.unshift(tmp);render();
+    run('gridAdd',[TOK,TD().cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
 };
 function load(uid){if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю ленту…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
 function fresh(uid){run('gridData',[TOK,uid],function(r){if(!r||r.err)return;MEM[r.cur]=r;memSet(r);if(D.cur!==r.cur||BUSY||$('sh').classList.contains('on')||Date.now()-(window._dragEnd||0)<3000)return;var a=JSON.stringify([D.posts,D.mine,D.prof,D.units]),b=JSON.stringify([r.posts,r.mine,r.prof,r.units]);D=r;if(a!==b)render()})}
@@ -486,7 +491,8 @@ function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==
   $('plh').textContent='ПРОЕКТЫ';if(!showCached())$('tk').innerHTML='<div class="ld">Открываю задачи…</div>';
   sbReady(function(){loadBoards(function(){sideList();if(VIEW==='day')dayView();else if(VIEW==='arch')archView();else tasksView()})})}
 function sideList(){var h='';
-  if(VIEW==='feed'||(VIEW==='eywa'&&!BOARDS)){if(!D||!D.units)return;$('plh').textContent='ПРОЕКТЫ';h=D.units.map(function(u){return '<div class="pj'+(u.id===D.cur&&VIEW==='feed'?' on':'')+'" data-u="'+esc(u.id)+'">'+icH(u.p,u.label)+'<span class="pn9">'+esc(u.label)+'</span></div>'}).join('');$('plist').innerHTML=h;
+  if(VIEW==='feed'||(VIEW==='eywa'&&!BOARDS)){if(!D||!D.units)return;$('plh').textContent='ПРОЕКТЫ';var G={},GO=[];D.units.forEach(function(u){var k=gk(u);if(!G[k]){G[k]=[];GO.push(k)}G[k].push(u)});var cg=gk((D.units||[]).filter(function(u){return u.id===D.cur})[0]);
+    h=GO.map(function(k){var L=G[k],u=L[0];return '<div class="pj'+(k===cg&&VIEW==='feed'?' on':'')+'" data-u="'+esc(u.id)+'">'+icH(u.p,u.label)+'<span class="pn9">'+esc(gName(L))+'</span></div>'}).join('');   /* v2282: одна строка на проект (части и проекты с общей доской вместе) */$('plist').innerHTML=h;
     Array.prototype.forEach.call($('plist').querySelectorAll('.pj'),function(x){x.onclick=function(){drawer(0);var id=x.getAttribute('data-u');if(VIEW!=='feed'){var was=D.cur;go('feed');if(id!==was)load(id);return}if(id!==D.cur)load(id)}});return}
   if(!BOARDS)return;$('plh').textContent='ПРОЕКТЫ';
   var row=function(b){return '<div class="pj'+(VIEW==='tasks'&&BOARD===b.id?' on':'')+'" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<span class="pn9">'+esc(bName(b))+'</span>'+(ODUE[b.id]?'<b>'+ODUE[b.id]+'</b>':'')+'</div>'},srt=function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||bName(a).localeCompare(bName(b),'ru')};
@@ -699,7 +705,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2284';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2285';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
