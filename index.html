@@ -391,7 +391,7 @@ body.lt .bgrid.ql .bc{border-bottom-color:rgba(12,47,41,.1)!important}body.lt .b
 /* v2295: Telegram и Vk — как канал */
 #app .tgl{display:flex;flex-direction:column;gap:12px;padding:0 0 40px}
 #app .tgm{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);border-radius:4px 14px 14px 14px;overflow:hidden;cursor:pointer;max-width:520px;transition:background .2s}#app .tgm:hover{background:rgba(255,255,255,.08)}
-#app .tgi{position:relative;aspect-ratio:4/3;background:#0C2F29 center/cover no-repeat}#app .tgi .ic{position:absolute;right:10px;top:8px}
+#app .tgi{position:relative;background:#0C2F29}#app .tgi img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}   /* v2307: пропорции картинки как есть, как в Telegram */#app .tgi .ic{position:absolute;right:10px;top:8px}
 #app .tgt{padding:12px 14px 4px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.9);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
 #app .tgf{display:flex;justify-content:space-between;gap:10px;padding:6px 14px 10px;font-size:11.5px;color:rgba(255,255,255,.45)}
 #app .ytg{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:0 0 40px}#app .ytc{cursor:pointer;min-width:0}
@@ -506,7 +506,7 @@ function netHtml(X,label,showLb){if(X.none)return (showLb?'<div class="fdl">'+es
   if(X.err&&!(X.posts||[]).length)h+='<div class="note">❗ '+esc(X.net||NET)+' сейчас не ответил, попробую позже</div>';
   var PS=(X.posts||[]).filter(function(p){return !(!p.img&&/ pinned (a |an )?(photo|video|message|file|poll)|закрепил/i.test(p.cap||''))});X.posts=PS;
   /* v2295: Telegram и Vk — лентой сообщений, как канал; YouTube и Rutube — обложками 16:9; не путается с Instagram */
-  if(X.net==='Telegram'||X.net==='Vk'){h+='<div class="tgl">';PS.forEach(function(p,i){var d=p.ts?new Date(p.ts):null;h+='<div class="tgm pub" data-p="'+i+'">'+(p.img?'<div class="tgi" style="background-image:url('+esc(p.img)+')">'+(p.vid?'<span class="ic">▶</span>':'')+'</div>':'')+(p.cap?'<div class="tgt">'+esc(String(p.cap).slice(0,600))+'</div>':'')+'<div class="tgf">'+(p.vw!=null&&p.vw!==''?'<span>'+esc(typeof p.vw==='number'?num(p.vw):p.vw)+' просмотров</span>':'<span></span>')+'<span>'+(d?esc(pubDate(p.ts)):'')+'</span></div></div>'});return h+'</div>'}
+  if(X.net==='Telegram'||X.net==='Vk'){h+='<div class="tgl">';PS.forEach(function(p,i){var d=p.ts?new Date(p.ts):null;h+='<div class="tgm pub" data-p="'+i+'">'+(p.img?'<div class="tgi"><img src="'+esc(p.img)+'" loading="lazy" alt="">'+(p.vid?'<span class="ic">▶</span>':'')+'</div>':'')+(p.cap?'<div class="tgt">'+esc(String(p.cap).slice(0,600))+'</div>':'')+'<div class="tgf">'+(p.vw!=null&&p.vw!==''?'<span>'+esc(typeof p.vw==='number'?num(p.vw):p.vw)+' просмотров</span>':'<span></span>')+'<span>'+(d?esc(pubDate(p.ts)):'')+'</span></div></div>'});return h+'</div>'}
   if(X.net==='YouTube'||X.net==='Rutube'){h+='<div class="ytg">';PS.forEach(function(p,i){h+='<div class="ytc pub" data-p="'+i+'"><div class="yti" style="background-image:url('+esc(p.img)+')"><span class="ic">▶</span></div><div class="ytt">'+esc(String(p.cap||'').slice(0,120))+'</div><div class="ytd">'+(p.ts?esc(pubDate(p.ts).split(',')[0]):'')+(p.vw?', '+esc(typeof p.vw==='number'?num(p.vw):p.vw)+' просмотров':'')+'</div></div>'});return h+'</div>'}
   h+='<div class="g">';PS.forEach(function(p,i){h+='<div class="t pub'+(p.img?'':' tx')+'" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'')+'">'+(p.img?'':'<span>'+esc(String(p.cap||(p.poll?'Опрос':'Пост')).slice(0,140))+'</span>')+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});return h+'</div>'}
 /* v2293: стартовая страница «Ленты» — тихий список проектов (вариант 1 руководителя): когда был последний пост, давно нет — красным и сверху */
@@ -878,7 +878,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2306';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2307';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
