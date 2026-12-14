@@ -25,10 +25,11 @@ body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-
 .t .dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--li);box-shadow:0 0 0 3px rgba(95,217,174,.25),0 0 14px var(--li);z-index:2}
 .t .ic{position:absolute;top:7px;right:9px;color:#fff;font-size:12px;text-shadow:0 0 4px #000}
 .t.add{background:rgba(95,217,174,.06);border:1.5px dashed rgba(95,217,174,.55);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--li);font-size:11px;font-weight:600;letter-spacing:.04em}
+.fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--li);color:#06201b;font-size:32px;font-weight:400;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(95,217,174,.55),0 8px 22px rgba(0,0,0,.45);z-index:8;cursor:pointer;-webkit-tap-highlight-color:transparent}.fab:active{transform:scale(.94)}
 .t.add b{font-size:34px;font-weight:300;line-height:1;text-shadow:0 0 16px var(--li)}
 .sortable-chosen{transform:scale(1.06);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 2px var(--li),0 0 26px var(--gl);z-index:5}
 .sortable-ghost{opacity:.25}
-.toast{position:fixed;left:14px;right:14px;bottom:18px;background:rgba(12,47,41,.92);border:1px solid var(--ln);backdrop-filter:blur(12px);color:var(--tx);font-size:12.5px;font-weight:600;padding:12px 14px;border-radius:14px;opacity:0;transform:translateY(8px);transition:all .22s;pointer-events:none;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{position:fixed;left:14px;right:14px;bottom:92px;background:rgba(12,47,41,.92);border:1px solid var(--ln);backdrop-filter:blur(12px);color:var(--tx);font-size:12.5px;font-weight:600;padding:12px 14px;border-radius:14px;opacity:0;transform:translateY(8px);transition:all .22s;pointer-events:none;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:none}
 .sh{position:fixed;inset:0;background:rgba(4,16,14,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .sh.on{opacity:1;pointer-events:auto}
@@ -46,7 +47,7 @@ body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-
 </style></head>
 <body>
 <div id="app"><div class="ld">Собираю ленту…</div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div class="fab" id="fab" style="display:none">+</div>
 <div class="sh" id="sh"><div class="pn" id="pn"></div></div>
 <input type="file" id="file" accept="image/*" style="display:none">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
@@ -73,7 +74,7 @@ function render(){
   h+='<div class="pf"><div class="av" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
   if(D.noIg)h+='<div class="note">Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским</div>';
   else if(D.igErr)h+='<div class="note">❗ Instagram сейчас не ответил, вышедшие посты не показаны</div>';
-  h+='<div class="g" id="g"><div class="t add" id="add"><b>+</b>пост</div>';
+  h+='<div class="g" id="g">';
   D.mine.forEach(function(p,i){h+='<div class="t plan" data-i="'+i+'" style="background-image:url('+esc(p.img)+')"><span class="dot"></span></div>'});
   D.posts.forEach(function(p,i){h+='<div class="t pub" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'background:#0C2F29')+'">'+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});
   h+='</div>';
@@ -81,7 +82,7 @@ function render(){
   Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
   Array.prototype.forEach.call(a.querySelectorAll('.t.pub'),function(t){t.onclick=function(){var p=D.posts[+t.getAttribute('data-p')];if(p&&p.url)(TG&&TG.openLink?TG.openLink(p.url):window.open(p.url,'_blank'))}});
   Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
-  $('add').onclick=function(){MODE='add';$('file').multiple=true;$('file').value='';$('file').click()};
+  $('fab').style.display=D.err?'none':'flex';$('fab').onclick=function(){MODE='add';$('file').multiple=true;$('file').value='';$('file').click()};
   if(SORT)SORT.destroy();
   SORT=Sortable.create($('g'),{animation:160,delay:260,delayOnTouchOnly:true,touchStartThreshold:6,draggable:'.plan',
     onMove:function(e){return e.related.classList.contains('plan')},
