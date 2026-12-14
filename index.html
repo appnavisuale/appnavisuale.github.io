@@ -435,6 +435,14 @@ body.lt .bgrid.ql .bc{border-bottom-color:rgba(12,47,41,.1)!important}body.lt .b
 #app .shc{flex:none;width:132px;aspect-ratio:9/16;border-radius:3px;background:#0C2F29 center/cover no-repeat;position:relative;cursor:pointer}#app .shc span{position:absolute;left:7px;bottom:6px;font-size:11.5px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 @media (max-width:699px){#app .sl9{padding:0 12px}#app .shs{padding:0 12px}#app .shc{width:104px}}
 #app .shv{position:absolute;left:7px;bottom:6px;font-size:11.5px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+
+/* v2315: плашка уведомления */
+.toast{display:flex;align-items:center;gap:14px;left:50%!important;right:auto!important;transform:translate(-50%,16px)!important;width:min(520px,calc(100vw - 28px))!important;bottom:28px!important;background:rgba(15,58,51,.94)!important;border:1px solid rgba(95,217,174,.35)!important;border-radius:6px!important;padding:16px 20px!important;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 60px rgba(95,217,174,.15);overflow:hidden;z-index:90;font-weight:400!important}
+.toast.on{transform:translate(-50%,0)!important}.toast .teo{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(closest-side,rgba(95,217,174,.85),rgba(95,217,174,0))}
+.toast .ttx{flex:1;min-width:0}.toast .ttx b{display:block;font-weight:500;font-size:15.5px;color:#fff}.toast .ttx span{display:block;font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast .undo{color:#5FD9AE!important;font-weight:600;font-size:14px;cursor:pointer;margin:0!important;flex:none}.toast .tbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#5FD9AE}
+.toast.bad{border-color:rgba(242,114,127,.5)!important;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 60px rgba(242,114,127,.18)}.toast.bad .teo{background:radial-gradient(closest-side,rgba(242,114,127,.85),rgba(242,114,127,0))}.toast.bad .tbar{background:#f2727f}
+@media (max-width:699px){.toast{bottom:calc(22px + env(safe-area-inset-bottom))!important}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -456,7 +464,12 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pl(n,f){n=Math.abs(n)%100;var a=n%10;return n>10&&n<20?f[2]:a>1&&a<5?f[1]:a===1?f[0]:f[2]}
 function num(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
-function toast(t,ms){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2600)}
+/* v2315: уведомление — крупная плашка снизу со светом Эйвы и полосой времени (вариант 3 руководителя) */
+function toastDraw(t,ms,undo){var e=$('toast'),bad=/^❗/.test(t),busy=/…$/.test(t);t=String(t).replace(/^[✓❗]\s*/,'');var i=t.indexOf(' — '),a=i>0?t.slice(0,i):t,b=i>0?t.slice(i+3):'';
+  e.className='toast'+(bad?' bad':'');e.innerHTML='<i class="teo"></i><div class="ttx"><b>'+esc(a)+'</b>'+(b?'<span>'+esc(b)+'</span>':'')+'</div>'+(undo?'<span class="undo">Вернуть</span>':'')+(busy?'':'<em class="tbar"></em>');
+  void e.offsetWidth;e.classList.add('on');var bar=e.querySelector('.tbar');if(bar){bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition='width '+(ms/1000)+'s linear';bar.style.width='0%'}
+  if(undo)e.querySelector('.undo').onclick=function(){undo();e.classList.remove('on')};clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms)}
+function toast(t,ms){toastDraw(t,ms||3200)}
 function run(fn,args,ok,fail){var body={a:fn,args:args.slice(1),init:INIT,sp:SP,t:T0};if(TEST){body.init='';body.t=TEST.t}var onErr=function(m){toast('❗ Не получилось — '+m,6000);var a=$('app');if(a&&/Собираю/.test(a.textContent))a.innerHTML='<div class="err">❗ '+esc(m)+'</div>'};
   var p=fn==='gridData'?fetch(API+'?api=grid&q='+encodeURIComponent(JSON.stringify(body))):fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
   p.then(function(r){return r.json()}).then(function(x){if(x&&x.err&&fn!=='gridData'){if(fail)return fail(x.err);onErr(x.err);return}ok&&ok(x)}).catch(function(e){if(fail)return fail('нет связи');onErr('нет связи, попробуй ещё раз')})}
@@ -671,7 +684,7 @@ function bgDo(op,arg,undo){run('taskDo',[TOK,op,arg],function(r){if(r&&r.err)ret
 function bgFail(m,undo){toast('❗ Не сохранилось — '+(m||'нет связи')+'. Вернула как было',7000);if(undo)undo();tRefresh('')}
 function rowsOf(id){return document.querySelectorAll('[data-t="'+id+'"]')}
 function setDone(id,on){var R=rowsOf(id);Array.prototype.forEach.call(R,function(x){if(on){x.style.transition='opacity .25s';x.style.opacity='0';setTimeout(function(){x.style.display='none'},250)}});if(on&&CARD===id)closeCard();
-  toast(on?'✓ Сделано':'✓ Вернула в работу');bgDo(on?'done':'undone',{id:id},function(){Array.prototype.forEach.call(R,function(x){x.style.display='';x.style.opacity=''})})}
+  var nm9=(function(){var x=R[0]&&R[0].querySelector('.tt,.tdt2,span');return x?x.textContent.trim():''})();undoToast((on?'✓ Сделано':'✓ Вернула в работу')+(nm9?' — '+nm9:''),function(){setDone(id,!on)},6000);bgDo(on?'done':'undone',{id:id},function(){Array.prototype.forEach.call(R,function(x){x.style.display='';x.style.opacity=''})})}
 /* Мой день */
 /* v2271: «Сегодня» — свет Эйвы и фраза о дне, тихий список своих дел, газета дня (макет руководителя 14.12.2026) */
 var TODAY=null;try{TODAY=JSON.parse(localStorage.getItem('nv:today')||'null')}catch(e){}
@@ -751,7 +764,7 @@ function tMenu(id,anchor){var L=SB&&SB.lead,it=[['done','Сделано'],['due'
     if(a==='del'){popClose();var gone=0;Array.prototype.forEach.call(document.querySelectorAll('[data-t="'+id+'"]'),function(x){x.style.display='none'});if(CARD===id)closeCard();
       var tm=setTimeout(function(){gone=1;run('taskDo',[TOK,'delete',{id:id}],function(r){if(r&&!r.err)tRefresh(id)})},10000);undoToast('Задача удалена',function(){if(gone)return;clearTimeout(tm);Array.prototype.forEach.call(document.querySelectorAll('[data-t="'+id+'"]'),function(x){x.style.display=''})},10000);return}
   }})}
-function undoToast(t,undo,ms){var e=$('toast');e.innerHTML=esc(t)+' <span class="undo">Вернуть</span>';e.classList.add('on');clearTimeout(e._t);var u=e.querySelector('.undo');u.onclick=function(){undo();e.classList.remove('on');e.textContent=''};e._t=setTimeout(function(){e.classList.remove('on')},ms||8000)}
+function undoToast(t,undo,ms){toastDraw(t,ms||8000,undo)}
 function calPick(anchor,cur,cb){var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],today=mskDay(0),sel=cur?mskDayOf(cur):'',hm=cur?new Date(cur).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}):'12:00';
   var y=+(sel||today).slice(0,4),m=+(sel||today).slice(5,7)-1,d=popOpen(anchor,'<div class="ncal"></div>',300);
   var draw=function(){var f=new Date(Date.UTC(y,m,1)),off=(f.getUTCDay()+6)%7,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),h='<div class="nch"><span class="nav9" data-n="-1">‹</span><b>'+MN[m]+' '+y+'</b><span class="nav9" data-n="1">›</span></div><div class="ncg">'+['пн','вт','ср','чт','пт','сб','вс'].map(function(x){return '<i class="wd">'+x+'</i>'}).join('');
@@ -888,7 +901,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2314';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2315';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
