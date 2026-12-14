@@ -100,7 +100,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 @media (max-width:699px){.vh{padding:10px 16px 8px}.vh h1{display:none}.grp{padding:14px 16px 8px}.tc{margin:0 12px 8px}.cols{padding:6px 14px 30px;gap:10px}.col{width:84vw}.bgrid{padding:6px 14px 30px;grid-template-columns:1fr 1fr}#cp{width:100%}}
 
 /* v2263: тонкий стиль Эйвы — лёгкие веса, моно-подписи, тонкие линии, углы 2–4 px, рассеянный свет без границ */
-:root{--mono:'JetBrains Mono',ui-monospace,monospace;--mu:#8fb3aa;--ln:rgba(95,217,174,.14);--rd:#F2727F}
+:root{--mu:#8fb3aa;--ln:rgba(95,217,174,.14);--rd:#F2727F}
 body{font-weight:400;background:transparent}
 body:before,body:after{content:'';position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(80px)}
 body:before{width:70vmax;height:70vmax;right:-25vmax;top:-35vmax;background:radial-gradient(circle,rgba(95,217,174,.20),rgba(95,217,174,0) 65%);animation:drift 26s ease-in-out infinite alternate}
@@ -110,12 +110,12 @@ body:after{width:55vmax;height:55vmax;left:-25vmax;bottom:-30vmax;background:rad
 .logo{display:flex;align-items:center;gap:12px;font-weight:300;font-size:19px;letter-spacing:.02em;text-shadow:none;margin:2px 8px 26px}
 .logo i{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle,rgba(190,255,232,.95) 0,rgba(95,217,174,.7) 22%,rgba(95,217,174,.18) 52%,rgba(95,217,174,0) 72%);animation:breath 5s ease-in-out infinite}
 @keyframes breath{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.12);opacity:1}}
-.shd,.grp,.sl,.colh span,.rw span,.tc .m,.cm2 small,.lgn small,.vh .sub{font-family:var(--mono);font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+.shd,.grp,.sl,.colh span,.rw span,.tc .m,.cm2 small,.lgn small,.vh .sub{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
 .tc .m{letter-spacing:.04em;font-size:10.5px;text-transform:none}.tc .pjn,.tc .dl{font-weight:500}
 .rw span{font-size:9.5px;padding-top:2px}
 .vh h1,#mtitle,.cpt{font-weight:300;letter-spacing:-.005em}.vh h1{font-size:28px}.cpt{font-size:22px}
 .nv{font-weight:500;font-size:13.5px;border-radius:3px}.nv.on{background:rgba(95,217,174,.10);box-shadow:inset 2px 0 0 var(--li)}
-.pj{border-radius:3px}.pj b{font-family:var(--mono);font-weight:500;font-size:11px}
+.pj{border-radius:3px}.pj b{font-weight:500;font-size:11px}
 .tc,.col,.bc,.rows,.ds,.cm2,.fl,.op,.note,.b,.toast,#burger,.cpx,.cin textarea,.tb2,.chip,.lk,.big{border-radius:3px}
 .tc{background:rgba(12,47,41,.55);padding:14px 15px}.tc .tt{font-weight:500;font-size:13.5px}.tc:hover{border-color:rgba(95,217,174,.32)}
 .tc.late{box-shadow:inset 2px 0 0 var(--rd)}.tc.today{box-shadow:inset 2px 0 0 var(--li)}.tc.sel{box-shadow:0 0 0 1px var(--li)}
@@ -132,7 +132,7 @@ body:after{width:55vmax;height:55vmax;left:-25vmax;bottom:-30vmax;background:rad
 #cp{background:#0b2a25}
 .me{font-weight:500}.me span{background:radial-gradient(circle,rgba(190,255,232,.9),rgba(95,217,174,.45) 40%,rgba(95,217,174,0) 72%)}
 .ld:before{background:radial-gradient(circle,rgba(190,255,232,.9),rgba(95,217,174,.35) 40%,rgba(95,217,174,0) 70%);width:46px;height:46px;animation:breath 2.6s ease-in-out infinite}
-.ld{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.ld{font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 /* вход */
 .lgn{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px;background:none;position:relative;overflow:hidden}
 .orb{--o:min(90vmin,620px);width:var(--o);height:var(--o);flex:none;margin:calc(var(--o)*-.3) 0 calc(var(--o)*-.38);background:radial-gradient(closest-side,rgba(215,255,240,.8) 0,rgba(140,235,200,.5) 6%,rgba(95,217,174,.3) 14%,rgba(95,217,174,.17) 24%,rgba(95,217,174,.09) 36%,rgba(95,217,174,.04) 50%,rgba(95,217,174,.015) 66%,rgba(95,217,174,0) 100%);pointer-events:none;animation:breath 6s ease-in-out infinite}
@@ -141,7 +141,7 @@ body:after{width:55vmax;height:55vmax;left:-25vmax;bottom:-30vmax;background:rad
 .lgb{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:3px;background:var(--li);color:var(--sp);font-weight:600;font-size:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 0 34px rgba(95,217,174,.35);position:relative;font-family:inherit}
 .lgb:hover{box-shadow:0 0 44px rgba(95,217,174,.5)}.lgb svg{width:18px;height:18px}
 .lgs{margin-top:22px;min-height:20px;color:var(--mu);font-size:13px;font-weight:300;position:relative}.lgs a{color:var(--li);text-decoration:none;border-bottom:1px solid rgba(95,217,174,.35)}
-.lgalt{margin-top:28px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);cursor:pointer;position:relative}.lgalt:hover{color:var(--tx)}
+.lgalt{margin-top:28px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);cursor:pointer;position:relative}.lgalt:hover{color:var(--tx)}
 #tgw{margin-top:16px;min-height:0;position:relative}
 
 /* v2265: белый текст (салатовые — только кнопки), мягкий рассеянный свет без яркой середины, одна ровная шапка, меню на телефоне без наложений */
@@ -186,7 +186,6 @@ body:after{width:110vmax;height:110vmax;left:-55vmax;bottom:-60vmax;background:r
 #plist .shd{margin:18px 12px 6px}
 
 /* v2266: только Manrope (моноширинный убран навсегда); свет Эйвы — большой, мягкий, без кругов и яркой середины, дышит заметнее */
-:root{--mono:Manrope,-apple-system,sans-serif}
 .shd,.grp,.sl,.colh span,.rw span,.cm2 small,.vh .sub,.ld,.sep,.t .lb{font-family:Manrope,-apple-system,sans-serif;font-weight:500;letter-spacing:.08em;font-size:10.5px}
 .tc .m,.vh .sub{text-transform:none;letter-spacing:.01em;font-size:12px;font-weight:400}
 .ld{text-transform:none;letter-spacing:.01em;font-size:13px;font-weight:300}
@@ -213,6 +212,21 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 
 /* v2266: лента на компьютере и планшете — всегда 9 постов на экран при любом масштабе (ширина от высоты окна) */
 @media (min-width:700px){#app{max-width:min(760px,calc((100vh - 190px) * .75));max-width:min(760px,calc((100dvh - 190px) * .75));min-width:300px}}
+
+/* v2266: панель слева — три части без наложений на любом экране: шапка и разделы, список со своей прокруткой, имя внизу отдельной строкой */
+#side{display:flex;flex-direction:column;overflow:hidden;padding:20px 14px 0}
+#side .logo,#side #nav,#side #plh{flex:none}
+#side #plist{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0 -14px;padding:0 14px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent;overscroll-behavior:contain}
+#side #plist::-webkit-scrollbar{width:4px}#side #plist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+#side .me{position:static;flex:none;width:auto;margin:0 -14px;padding:14px 26px 18px;background:transparent;border-top:1px solid var(--wl);min-height:58px}
+#side .me:empty{display:none}
+@media (max-width:699px){#side{padding:calc(18px + env(safe-area-inset-top)) 14px 0}#side .me{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+
+/* v2266: цифры профиля не слипаются при любой ширине */
+.st{gap:10px;min-width:0}.st>*{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:700px){#app{min-width:380px}}
+
+@media (max-width:374px){.pf{gap:12px;padding:10px 12px 12px}.av{width:64px;height:64px}.st{font-size:10px;gap:6px}.st b{font-size:17px}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -421,7 +435,7 @@ function webGo(){if(!WEB.code){WEB.code=webCode();WEB.t0=Date.now()}var c=WEB.co
   setTimeout(function(){$('lgs').innerHTML=(hid?'В Telegram нажми «Да, это я» — и вход здесь сам':'Telegram не открылся? <a href="'+web+'" target="_blank" rel="noopener">Открыть через t.me</a>')},1600);
   if(!WEB.iv)WEB.iv=setInterval(function(){webPollOnce(0)},2500)}
 function webPollOnce(first){if(Date.now()-WEB.t0>5*60*1000){clearInterval(WEB.iv);WEB.iv=0;WEB.code='';$('lgs').innerHTML='Время вышло — нажми «Войти» ещё раз';return}if(WEB.busy)return;WEB.busy=1;
-  fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webPoll',args:[{code:WEB.code,dev:first?webDev():''}]})}).then(function(r){return r.json()}).then(function(x){WEB.busy=0;if(x&&x.t){clearInterval(WEB.iv);$('lgs').innerHTML='✓ Вход подтверждён';webIn(x)}}).catch(function(){WEB.busy=0})}
+  fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webPoll',args:[{code:WEB.code,dev:first?webDev():''}]})}).then(function(r){return r.json()}).then(function(x){WEB.busy=0;if(x&&x.t){clearInterval(WEB.iv);$('lgs').innerHTML='✓ Вход подтверждён';webIn(x)}else if(x&&x.err&&!x.wait){clearInterval(WEB.iv);WEB.iv=0;WEB.code='';$('lgs').innerHTML=esc(x.err)}}).catch(function(){WEB.busy=0})}
 
 /* v2262: ссылки — коротко и аккуратно: «Google Таблица», «Instagram @ник», домен; полная ссылка — в подсказке */
 function prettyLink(u){try{var x=new URL(u),h=x.hostname.replace(/^www\./,''),p=x.pathname;
