@@ -271,6 +271,22 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 .sh{z-index:40}
 @media (min-width:700px){.pn{left:50%;right:auto;bottom:auto;top:50%;width:440px;max-width:calc(100vw - 32px);max-height:80vh;overflow:auto;border-radius:4px;border:1px solid var(--wl);padding:20px 20px 22px;transform:translate(-50%,-46%);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .2s}
   .pn:before{display:none}.sh.on .pn{transform:translate(-50%,-50%);opacity:1}}
+
+/* v2271: экран «Сегодня» */
+.td{max-width:1180px;padding:0 48px 60px;position:relative}
+.tdh{position:relative;padding:64px 0 40px}.tdo{position:absolute;left:-200px;top:-280px;width:780px;height:780px;background:radial-gradient(closest-side,rgba(95,217,174,0.3200) 0%,rgba(95,217,174,0.3170) 5%,rgba(95,217,174,0.3080) 10%,rgba(95,217,174,0.2936) 15%,rgba(95,217,174,0.2744) 20%,rgba(95,217,174,0.2514) 25%,rgba(95,217,174,0.2255) 30%,rgba(95,217,174,0.1979) 35%,rgba(95,217,174,0.1698) 40%,rgba(95,217,174,0.1422) 45%,rgba(95,217,174,0.1160) 50%,rgba(95,217,174,0.0921) 55%,rgba(95,217,174,0.0709) 60%,rgba(95,217,174,0.0528) 65%,rgba(95,217,174,0.0378) 70%,rgba(95,217,174,0.0258) 75%,rgba(95,217,174,0.0166) 80%,rgba(95,217,174,0.0098) 85%,rgba(95,217,174,0.0051) 90%,rgba(95,217,174,0.0019) 95%,rgba(95,217,174,0.0000) 100%);pointer-events:none;animation:breath2 9s ease-in-out infinite}
+.tdd,.tdg,.tdp{position:relative}.tdd{font-size:13px;color:var(--wm);letter-spacing:.03em}.tdg{font-weight:200;font-size:52px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.01em;color:var(--w)}.tdp{font-weight:300;font-size:20px;color:rgba(255,255,255,.82);line-height:1.4}
+.tdcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;position:relative}
+.tds{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);font-weight:500;margin-bottom:6px;min-height:36px}.tds .tdt{letter-spacing:0;text-transform:none}
+.tdi{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer}.tdi:hover{background:rgba(255,255,255,.02)}
+.tdc{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:none;margin-top:3px;cursor:pointer}.tdc:hover,.tdc.on{background:var(--w)}
+.tdr{width:28px;height:28px;margin:-1px -4px 0;border-radius:50%;flex:none;cursor:pointer;background:radial-gradient(closest-side,rgba(242,114,127,0.8500) 0%,rgba(242,114,127,0.8426) 5%,rgba(242,114,127,0.8207) 10%,rgba(242,114,127,0.7852) 15%,rgba(242,114,127,0.7378) 20%,rgba(242,114,127,0.6803) 25%,rgba(242,114,127,0.6153) 30%,rgba(242,114,127,0.5453) 35%,rgba(242,114,127,0.4731) 40%,rgba(242,114,127,0.4013) 45%,rgba(242,114,127,0.3322) 50%,rgba(242,114,127,0.2679) 55%,rgba(242,114,127,0.2099) 60%,rgba(242,114,127,0.1592) 65%,rgba(242,114,127,0.1162) 70%,rgba(242,114,127,0.0811) 75%,rgba(242,114,127,0.0534) 80%,rgba(242,114,127,0.0324) 85%,rgba(242,114,127,0.0172) 90%,rgba(242,114,127,0.0067) 95%,rgba(242,114,127,0.0000) 100%);animation:eyb 3.6s ease-in-out infinite}.tdr:hover{animation:none;background:none;border:1px solid rgba(255,255,255,.6);width:20px;height:20px;margin:3px 0 0}
+.tdb{min-width:0;flex:1}.tdt2{font-size:18px;line-height:1.35;color:var(--w);overflow-wrap:anywhere}.tdm{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;font-size:12.5px;color:var(--wm)}.tdm .w{color:var(--w)}.tdm .red{color:var(--rd)}
+.tdmore{padding:14px 4px;font-size:13px;color:var(--wm);cursor:pointer}.tdmore:hover{color:var(--w)}.tde{padding:18px 4px;color:var(--wm);font-size:15px;font-weight:300}
+.tdn{padding:16px 18px;margin-bottom:10px;border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.07)}.tdn.hot{border-color:rgba(242,114,127,.25);background:linear-gradient(135deg,rgba(242,114,127,.10),rgba(255,255,255,.02))}
+.tdn .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);font-weight:500}.tdn .v{font-weight:300;font-size:20px;margin:6px 0 4px;color:var(--w)}.tdn .d{font-size:12.5px;color:var(--wm);line-height:1.4}
+@media (max-width:1000px){.tdcols{grid-template-columns:1fr;gap:20px}.tdr2{order:-1}.tdnews{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.tdnews::-webkit-scrollbar{display:none}.tdn{flex:none;width:230px;scroll-snap-align:start;margin:0}.tdn .v{font-size:16px}}
+@media (max-width:699px){.td{padding:0 16px 40px}.tdh{padding:26px 0 24px}.tdo{left:-160px;top:-220px;width:540px;height:540px}.tdg{font-size:32px}.tdp{font-size:15px}.tdt2{font-size:15.5px}.tdi{padding:13px 2px}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -366,7 +382,7 @@ var ICO={day:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
  tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>',
  feed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
  eywa:'<svg viewBox="0 0 24 24"><defs><radialGradient id="eg"><stop offset="0" stop-color="#5FD9AE" stop-opacity=".6"/><stop offset=".45" stop-color="#5FD9AE" stop-opacity=".3"/><stop offset="1" stop-color="#5FD9AE" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#eg)"/></svg>'};
-var TITLES={day:'Мой день',tasks:'Задачи',feed:'Лента',eywa:'Эйва',arch:'Архив'};var ARCH=null,SHOWA=0;
+var TITLES={day:'Сегодня',tasks:'Задачи',feed:'Лента',eywa:'Эйва',arch:'Архив'};var ARCH=null,SHOWA=0;
 function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function nav(){$('nav').innerHTML=['day','tasks','feed','eywa'].map(function(v){return '<div class="nv'+(v===VIEW?' on':'')+'" data-v="'+v+'">'+ICO[v]+TITLES[v]+'</div>'}).join('');
@@ -427,18 +443,31 @@ function bindTc(root){Array.prototype.forEach.call(root.querySelectorAll('.tc'),
   Array.prototype.forEach.call(root.querySelectorAll('.ckb'),function(c){c.onclick=function(e){e.stopPropagation();var id=c.getAttribute('data-c'),on=!c.classList.contains('on');c.classList.toggle('on',on);setDone(id,on)}})}
 function setDone(id,on){toast(on?'Закрываю…':'Возвращаю…',15000);run('taskDo',[TOK,on?'done':'undone',{id:id}],function(r){toast(on?'✓ '+(r&&r.msg?r.msg:'Готово'):'✓ Вернула в работу');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();if(CARD===id)openCard(id)})}
 /* Мой день */
+/* v2271: «Сегодня» — свет Эйвы и фраза о дне, тихий список своих дел, газета дня (макет руководителя 14.12.2026) */
+var TODAY=null;try{TODAY=JSON.parse(localStorage.getItem('nv:today')||'null')}catch(e){}
+function greet(){var h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
 function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link,labels&archived=eq.false&done=eq.false&is_link=eq.false&order=due.asc.nullslast&limit=400';
-  var tabs=SB.lead?'<div class="tabs2"><span class="tb2'+(DAYTAB==='me'?' on':'')+'" data-d="me">Мои</span><span class="tb2'+(DAYTAB==='team'?' on':'')+'" data-d="team">Команда</span></div>':'';
   var mine=!SB.lead||DAYTAB==='me';if(mine)q+='&assignees=cs.'+encodeURIComponent('{"'+SB.nick+'"}');else q+='&due=lt.'+encodeURIComponent(new Date(Date.now()+2*864e5).toISOString());
-  var dt9=DAYTAB;sbq(q,function(ts){if(VIEW!=='day'||DAYTAB!==dt9)return;ts=(ts||[]).filter(function(t){return bById(t.board)});var t0=dkey(Date.now()),t1=dkey(Date.now()+864e5),G={late:[],tod:[],tom:[],later:[],nod:[]};
-    ts.forEach(function(t){if(!t.due)G.nod.push(t);else{var k=dkey(t.due);if(k<t0)G.late.push(t);else if(k===t0)G.tod.push(t);else if(k===t1)G.tom.push(t);else G.later.push(t)}});
-    var d=new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',weekday:'long',day:'numeric',month:'long'});
-    var h='<div class="day"><div class="vh"><div><h1>Мой день</h1><div class="sub">'+esc(d.charAt(0).toUpperCase()+d.slice(1))+'</div></div>'+tabs+'</div>';
-    function grp(n,a,red){if(!a.length)return '';return '<div class="grp">'+n+(red?'<b>'+a.length+'</b>':'<span>'+a.length+'</span>')+'</div>'+a.map(function(t){return tcH(t,true)}).join('')}
-    h+=grp('Просрочено',G.late,1)+grp('Сегодня',G.tod)+grp('Завтра',G.tom)+(mine?grp('Позже',G.later)+grp('Без срока',G.nod):'');
-    if(!ts.length)h+='<div class="empty">✓ На сегодня задач нет'+(mine&&!SB.lead?'':'')+'</div>';
-    $('tk').innerHTML=h+'</div>';bindTc($('tk'));keepScreen();
-    Array.prototype.forEach.call($('tk').querySelectorAll('.tb2'),function(x){x.onclick=function(){DAYTAB=x.getAttribute('data-d');showCached();dayView()}})})}
+  var dt9=DAYTAB,TS=null,draw=function(){if(!TS||VIEW!=='day'||DAYTAB!==dt9)return;var ts=TS,now=new Date(),t0=dkey(Date.now()),wk=Date.now()+7*864e5;
+    var hot=ts.filter(isLate),tod=ts.filter(function(t){return !isLate(t)&&t.due&&dkey(t.due)===t0}),rest=ts.filter(function(t){return hot.indexOf(t)===-1&&tod.indexOf(t)===-1}),week=rest.filter(function(t){return t.due&&new Date(t.due)<wk});
+    var N=hot.length+tod.length,d=now.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',weekday:'long',day:'numeric',month:'long'}),Y=TODAY&&TODAY.y,T=TODAY&&TODAY.t,nm=(TODAY&&TODAY.name)||String((SB&&SB.name)||stored('nv:name')||'').split(' ')[0];
+    var phr=(N?'Сегодня '+N+' '+pl(N,['дело','дела','дел'])+(hot.length?', '+hot.length+' '+pl(hot.length,['горит','горят','горят']):'')+'.':'Сегодня дел нет.')+(Y&&Y.total?' Вчера '+pl(Y.ok,['вышел','вышли','вышли'])+' '+Y.ok+' '+pl(Y.ok,['проект','проекта','проектов'])+' из '+Y.total+'.':'');
+    var tabs=SB.lead?'<div class="tabs2 tdt"><span class="tb2'+(DAYTAB==='me'?' on':'')+'" data-d="me">Мои</span><span class="tb2'+(DAYTAB==='team'?' on':'')+'" data-d="team">Команда</span></div>':'';
+    var row=function(t){var b=bById(t.board),st=stOf(t),late=isLate(t);return '<div class="tdi'+(late?' late':'')+'" data-t="'+esc(t.id)+'"><span class="'+(late?'tdr':'tdc')+'" data-c="'+esc(t.id)+'"></span><div class="tdb"><div class="tdt2">'+esc(t.title)+'</div><div class="tdm">'+(b?'<span class="w">'+esc(bName(b))+'</span>':'')+(t.due?'<span class="'+(late?'red':'')+'">'+(late?'просрочено '+(lateDays(t.due)<1?'сегодня '+esc(dueTxt(t.due)).replace(/^сегодня, /,''):lateDays(t.due)===1?'с вчера':lateDays(t.due)+' '+pl(lateDays(t.due),['день','дня','дней'])):esc(dueTxt(t.due)))+'</span>':'')+(st[2]?'<span class="w stl"><i style="background:'+st[2]+'"></i>'+st[1]+'</span>':'')+(!mine&&who(t)?'<span>'+esc(who(t))+'</span>':'')+'</div></div></div>'};
+    var list=hot.concat(tod).map(row).join('')+(N?'':'<div class="tde">Свободный день — можно заняться тем, что давно ждёт</div>')+(rest.length?'<div class="tdmore" id="tdmore">'+(week.length?'Ещё '+week.length+' '+pl(week.length,['задача','задачи','задач'])+' на этой неделе':'Остальные задачи — '+rest.length)+'</div><div id="tdrest" style="display:none">'+rest.map(row).join('')+'</div>':'');
+    var news='';if(Y||T){var it=[];if(Y&&Y.total)it.push(['Вчера',Y.ok+' из '+Y.total+' '+pl(Y.total,['проекта','проектов','проектов'])+' '+pl(Y.ok,['вышел','вышли','вышли']),Y.miss&&Y.miss.length?'Не вышли — '+Y.miss.join(', '):'Всё вышло']);
+      if(T&&T.total)it.push(['Сегодня',T.ok+' из '+T.total+' уже '+pl(T.ok,['вышел','вышли','вышли']),(T.eb&&T.eb.length?(SB.lead?'Early Birds — '+T.eb.join(', '):'Early Bird сегодня есть'):'Early Birds пока нет')+(TODAY.at?', на '+TODAY.at+' мск':'')]);
+      it.push(['Горит',hot.length?hot.length+' '+pl(hot.length,['задача просрочена','задачи просрочены','задач просрочено']):'Просрочек нет',hot.slice(0,3).map(function(t){var b=bById(t.board);return t.title.slice(0,40)+(b?' — '+bName(b):'')}).join(', ')]);
+      news='<div class="tdnews">'+it.map(function(x){return '<div class="tdn'+(x[0]==='Горит'&&hot.length?' hot':'')+'"><div class="k">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div>'+(x[2]?'<div class="d">'+esc(x[2])+'</div>':'')+'</div>'}).join('')+'</div>'}
+    $('tk').innerHTML='<div class="td"><div class="tdh"><div class="tdo"></div><div class="tdd">'+esc(d.charAt(0).toUpperCase()+d.slice(1))+'</div><div class="tdg">'+greet()+(nm?', '+esc(nm):'')+'</div><div class="tdp">'+esc(phr)+'</div></div>'+
+      '<div class="tdcols"><div class="tdl"><div class="tds">'+(mine?'Мои дела':'Дела команды')+tabs+'</div>'+list+'</div>'+(news?'<div class="tdr2"><div class="tds">Коротко о дне</div>'+news+'</div>':'')+'</div></div>';
+    keepScreen();
+    Array.prototype.forEach.call($('tk').querySelectorAll('.tdi'),function(x){x.onclick=function(e){if(e.target.getAttribute('data-c'))return;openCard(x.getAttribute('data-t'))}});
+    Array.prototype.forEach.call($('tk').querySelectorAll('[data-c]'),function(c){c.onclick=function(e){e.stopPropagation();c.className='tdc on';setDone(c.getAttribute('data-c'),true)}});
+    Array.prototype.forEach.call($('tk').querySelectorAll('.tb2'),function(x){x.onclick=function(){DAYTAB=x.getAttribute('data-d');showCached();dayView()}});
+    if($('tdmore'))$('tdmore').onclick=function(){var r=$('tdrest');r.style.display=r.style.display==='none'?'':'none'}};
+  sbq(q,function(ts){TS=(ts||[]).filter(function(t){return bById(t.board)});draw()});
+  run('today',[null],function(x){if(!x||x.err)return;TODAY=x;try{localStorage.setItem('nv:today',JSON.stringify(x))}catch(e){}draw()})}
 /* Доски */
 function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=b0}
   if(!BOARD||!bAny(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">Выбери доску проекта</div></div></div><div class="bgrid">'+BOARDS.slice().sort(function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||(b.codes&&b.codes.length?1:0)-(a.codes&&a.codes.length?1:0)||bName(a).localeCompare(bName(b),'ru')}).map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span>без просрочек</span>')+'</div>'}).join('')+'</div>';
