@@ -464,7 +464,7 @@ function render(){
   var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
   /* v2284: вкладки соцсетей (вариант А руководителя) — Instagram, Telegram, YouTube, Vk, Rutube; на телефоне части проекта — «таблетками» в шапке */
   var nets=(D.nets||['Instagram']).slice();if(sib){var s9=MEM[sib.id]||memGet(sib.id);((s9&&s9.nets)||[]).forEach(function(n){if(nets.indexOf(n)===-1)nets.push(n)})}
-  var NETC=nets.indexOf(NET)!==-1?NET:'Instagram';if(nets.length>1)h+='<div class="ntabs">'+nets.map(function(n){return '<span class="'+(n===NETC?'on':'')+'" data-n="'+n+'">'+n+'</span>'}).join('')+'</div>';
+  var NETC=nets.indexOf(NET)!==-1?NET:(nets.indexOf('Instagram')!==-1?'Instagram':nets[0]||'Instagram');   /* v2308: нет Instagram (Bimmep, Sovavto) — сразу Telegram */if(nets.length>1)h+='<div class="ntabs">'+nets.map(function(n){return '<span class="'+(n===NETC?'on':'')+'" data-n="'+n+'">'+n+'</span>'}).join('')+'</div>';
   mPills(parts.length?parts:(me9?[me9]:[]));
   if(NETC!=='Instagram'){h+='<div class="fd1" id="nf1"><div class="ld">Собираю ленту…</div></div>'+(sib?'<div class="fd2" id="nf2"></div>':'');a.innerHTML=h;if(VIEW==='feed')sideList();bindFeedTop(a);
     netLoad(D.cur,'nf1',D.label,!!sib);if(sib)netLoad(sib.id,'nf2',sib.label,true);return}
@@ -878,7 +878,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2307';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2308';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
