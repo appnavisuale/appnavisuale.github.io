@@ -47,6 +47,13 @@ body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-
 @keyframes br{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
 .err{padding:60px 22px;text-align:center;color:var(--tx);font-size:14px}
 
+.cpt,.ds,.cm2,.rw div,.ci span,.bc b,.pj,.colh,.vh h1{overflow-wrap:anywhere;word-break:break-word}
+.lk{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:2px 8px;border-radius:7px;background:rgba(95,217,174,.1);color:var(--li);text-decoration:none;font-weight:600;font-size:.95em;vertical-align:baseline}.lk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tc .tt .lk{font-size:13px}
+.colh{gap:8px}.colh span{flex:none}.pj{gap:8px}.pj b{flex:none}
+.rw{align-items:flex-start}.rw div{min-width:0}
+#cpb,#tk,#main{min-width:0;max-width:100%}
+html,body{overflow-x:hidden}
 /* v2261: приложение Navisuale — каркас под телефон, планшет и компьютер */
 #shell{display:flex;min-height:100vh}
 #side{width:240px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--ln);padding:20px 14px 80px;background:rgba(12,47,41,.55);backdrop-filter:blur(10px);z-index:25}
@@ -201,7 +208,7 @@ function sideList(){var h='';
   if(VIEW==='eywa'||!BOARDS)return;
   h=BOARDS.map(function(b){return '<div class="pj'+(VIEW==='tasks'&&BOARD===b.id?' on':'')+'" data-b="'+esc(b.id)+'">'+esc(bName(b))+(ODUE[b.id]?'<b>'+ODUE[b.id]+'</b>':'')+'</div>'}).join('');$('plist').innerHTML=h;
   Array.prototype.forEach.call($('plist').querySelectorAll('.pj'),function(x){x.onclick=function(){drawer(0);BOARD=x.getAttribute('data-b');store('nv:board',BOARD);if(VIEW!=='tasks')go('tasks');else tasksView()}})}
-function bName(b){var n=String(b.name||'');return n.length>2&&n===n.toUpperCase()?n.charAt(0)+n.slice(1).toLowerCase():n}
+function bName(b){var n=String(b.name||'');if(n.length>2&&n===n.toUpperCase())n=n.toLowerCase().replace(/(^|[\s\-«(])([a-zа-яё])/g,function(m,a,c){return a+c.toUpperCase()}).replace(/\b(Smm|Aam|Adt|Usa)\b/g,function(x){return x.toUpperCase()}).replace(/ (И|And) /g,function(x){return x.toLowerCase()});return n}
 /* база задач */
 function sbReady(cb){if(SB&&SB.tok)return cb();try{var c=JSON.parse(stored('nv:sb')||'null');if(c&&c.exp>Date.now()&&c.tok){SB=c;meLine();return cb()}}catch(e){}
   run('tasksLogin',[TOK],function(r){if(!r||r.err||!r.token){$('tk').innerHTML='<div class="empty">❗ '+esc((r&&r.err)||'Не получилось войти в задачи')+'</div>';return}
@@ -256,10 +263,10 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
   sbq('tasks?select=*&id=eq.'+id,function(r){var t=(r||[])[0];if(!t){$('cpb').innerHTML='<div class="empty">Задачу не нашла</div>';return}
     sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
       if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bById(t.board),dn=ck.filter(function(c){return c.done}).length;
-      var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt">'+esc(t.title)+'</div><div class="rows">'+
+      var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt">'+linkify(esc(t.title))+'</div><div class="rows">'+
         '<div class="rw"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw"><span>Статус</span><div>'+(t.done?'✓ сделано':'в работе')+'</div></div></div>';
       if(t.descr)h+='<div class="ds">'+linkify(esc(t.descr))+'</div>';
-      if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+esc(c.text)+'</span></div>'}).join('');
+      if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+linkify(esc(c.text))+'</span></div>'}).join('');
       if(fl.length)h+='<div class="sl">Вложения</div>'+fl.map(function(f){return '<a class="fl" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a>'}).join('');
       h+='<div class="sl">Комментарии</div>'+(cm.length?cm.map(function(c){return '<div class="cm2"><b>'+esc(PEOPLE[c.author]||c.author||'')+'</b> — '+linkify(esc(c.text))+'<small>'+esc(dueTxt(c.created_at))+'</small></div>'}).join(''):'<div class="sub">Пока нет</div>')+
         '<div class="cin"><textarea id="cmt" placeholder="Написать комментарий"></textarea><span class="b p" id="cms">→</span></div>';
@@ -274,6 +281,16 @@ function linkify(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$
 function loginScreen(){document.body.innerHTML='<div class="lgn"><h1>Navisuale</h1><p>Вся работа в одном пространстве</p><div id="tgw"></div><small>Без пароля — подтверждение придёт в Telegram</small></div>';
   var sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';sc.setAttribute('data-telegram-login','navisuale_tasks_bot');sc.setAttribute('data-size','large');sc.setAttribute('data-radius','12');sc.setAttribute('data-onauth','onTgAuth(user)');sc.setAttribute('data-request-access','write');$('tgw').appendChild(sc)}
 function onTgAuth(u){fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webLogin',args:[u]})}).then(function(r){return r.json()}).then(function(x){if(!x||x.err){alert((x&&x.err)||'Не получилось войти');return}store('nv:t',x.t);store('nv:name',x.name||'');location.reload()}).catch(function(){alert('Нет связи, попробуй ещё раз')})}
+
+/* v2262: ссылки — коротко и аккуратно: «Google Таблица», «Instagram @ник», домен; полная ссылка — в подсказке */
+function prettyLink(u){try{var x=new URL(u),h=x.hostname.replace(/^www\./,''),p=x.pathname;
+  if(/docs\.google\.com/.test(h))return /spreadsheets/.test(p)?'Google Таблица':/document/.test(p)?'Google Документ':/presentation/.test(p)?'Google Презентация':/forms/.test(p)?'Google Форма':'Google Docs';
+  if(/drive\.google\.com/.test(h))return 'Google Диск';if(/instagram\.com/.test(h)){var m=p.split('/').filter(Boolean);return m[0]&&!/^(p|reel|reels|stories)$/.test(m[0])?'Instagram @'+m[0]:'Instagram'}
+  if(/^t\.me$/.test(h)){var t=p.split('/').filter(Boolean)[0];return t?'Telegram @'+t:'Telegram'}if(/trello\.com/.test(h))return 'Trello';if(/canva/.test(h))return 'Canva';if(/youtu/.test(h))return 'YouTube';if(/vk\.com/.test(h))return 'Vk';if(/dzen\.ru/.test(h))return 'Дзен';if(/tiktok/.test(h))return 'TikTok';if(/figma/.test(h))return 'Figma';
+  return h+(p&&p!=='/'?'/…':'')}catch(e){return String(u).slice(0,40)+'…'}}
+function lkH(u){return '<a class="lk" href="'+u+'" target="_blank" rel="noopener" title="'+u+'" onclick="event.stopPropagation()"><span>🔗 '+esc(prettyLink(u.replace(/&amp;/g,'&')))+'</span></a>'}
+linkify=function(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,function(u){return lkH(u)})};
+var tcH0=tcH;tcH=function(t,showB){var h=tcH0(t,showB);if(/https?:\/\//.test(t.title||''))h=h.replace(/<div class="tt">([^<]*)<\/div>/,function(m,a){return '<div class="tt">'+linkify(a)+'</div>'});return h};
 /* запуск */
 $('burger').onclick=function(){drawer(!$('side').classList.contains('open'))};$('dbg').onclick=function(){drawer(0)};$('cpx').onclick=closeCard;meLine();
 if(!INIT&&!T0)loginScreen();else{var v0=SP&&/^p_/.test(SP)?'feed':(stored('nv:view')||'feed');if(!TITLES[v0])v0='feed';go(v0)}
