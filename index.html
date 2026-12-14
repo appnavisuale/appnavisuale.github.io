@@ -349,7 +349,12 @@ body.tst #shell{padding-top:44px}body.tst #side{top:44px;height:calc(100vh - 44p
 .me{cursor:pointer}
 #aspop{position:absolute;left:12px;right:12px;bottom:70px;z-index:30;background:#0e302a;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:6px;box-shadow:0 -12px 30px rgba(0,0,0,.45);max-height:60vh;overflow:auto}#aspop .asr{font-size:14px;padding:7px 8px}#aspop .asr.on{background:rgba(255,255,255,.08)}#aspop .fca{width:30px;height:30px;opacity:1}
 #side{position:sticky}@media (max-width:699px){#side{position:fixed}}
-#app .chips:not(.parts){display:none}@media (min-width:700px){#app .chips.parts{display:flex;position:static;background:none!important;border:0!important;justify-content:center;padding:0 0 12px}}
+#app .chips:not(.parts){display:none}@media (min-width:700px){#app .chips.parts{display:flex;position:static;background:none!important;border:0!important;justify-content:flex-start;padding:4px 16px 14px}}
+/* v2283: части проекта — полукруглые «таблетки» с полным названием, как в первой версии */
+#app .chips.parts{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;padding:14px 16px 10px}
+#app .chips.parts .chip{border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:500;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);box-shadow:none}
+#app .chips.parts .chip.on{background:#fff;color:#08221E;border-color:#fff}
+@media (max-width:699px){#app .chips.parts{position:sticky;top:var(--mh,60px);z-index:6;background:rgba(8,34,30,.94)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)!important;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#app .chips.parts::-webkit-scrollbar{display:none}#app .chips.parts .chip{flex:none}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -380,7 +385,7 @@ function render(){
   if(D.err){a.innerHTML='<div class="err">'+esc(D.err)+'</div>';return}
   var two=twoMode(),sib=two?sibUnit():null;a.classList.toggle('two',!!sib);
   var me9=(D.units||[]).filter(function(u){return u.id===D.cur})[0],parts=(D.units||[]).filter(function(u){return gk(u)===gk(me9)});
-  var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var pp=(D.units||[]).filter(function(z){return gk(z)===gk(u)}).every(function(z){return z.p===u.p}),lb=pp?String(u.label).replace(/^\S+\s+/,''):u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
+  var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
   var pf=D.prof||{};h+='<div class="fd1">'+(sib?'<div class="fdl">'+esc(D.label||'')+'</div>':'');
   h+='<div class="pf"><div class="av" id="avp" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"><span class="bd">+</span></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>публикации</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(pf.fw!=null&&pf.fw!==''?num(pf.fw):'—')+'</b>подписки</div></div></div>';
   if(D.noIg)h+='<div class="note">Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским</div>';
@@ -705,7 +710,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2285';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2287';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
