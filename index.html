@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Сетка</title><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* v2231: стиль Эйвы — тёмное пространство, зелёный свет (#08221E, #0C2F29, #5FD9AE, #EEF6F3, Manrope) */
+:root{--sp:#08221E;--dp:#0C2F29;--li:#5FD9AE;--tx:#EEF6F3;--mu:rgba(238,246,243,.55);--ln:rgba(95,217,174,.16);--gl:rgba(95,217,174,.35);--ac:#5FD9AE;--or:#5FD9AE;--rd:#ff7a7a;--soft:rgba(238,246,243,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--sp)}
+body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-size:13px;-webkit-user-select:none;user-select:none;min-height:100vh;
+  background:radial-gradient(120% 60% at 80% -10%,rgba(95,217,174,.22),transparent 60%),radial-gradient(90% 50% at -10% 10%,rgba(95,217,174,.10),transparent 60%),var(--sp)}
+.chips{display:flex;gap:8px;padding:14px 14px 6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:6;background:linear-gradient(var(--sp) 70%,rgba(8,34,30,0));backdrop-filter:blur(8px)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(238,246,243,.06);color:var(--mu);border:1px solid var(--ln);white-space:nowrap;transition:all .2s}
+.chip.on{background:rgba(95,217,174,.14);color:var(--li);border-color:var(--li);box-shadow:0 0 18px rgba(95,217,174,.35)}
+.pf{display:flex;gap:18px;align-items:center;padding:14px 16px 8px}
+.av{width:78px;height:78px;border-radius:50%;flex:none;background:var(--dp) center/cover;box-shadow:0 0 0 2px var(--sp),0 0 0 4px var(--li),0 0 28px rgba(95,217,174,.45)}
+.st{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:11px;color:var(--mu);letter-spacing:.02em}.st b{display:block;font-size:19px;font-weight:800;color:var(--tx);letter-spacing:-.01em}
+.nm{padding:2px 16px 14px;font-size:12.5px;line-height:1.45;color:var(--mu)}.nm b{font-size:15px;font-weight:800;color:var(--tx)}
+.note{margin:0 14px 12px;padding:11px 13px;background:rgba(95,217,174,.07);border:1px solid var(--ln);border-radius:12px;font-size:12px;color:var(--mu)}
+.tabs{display:flex;justify-content:center;border-top:1px solid var(--ln)}.tabs div{padding:10px 0;width:64px;text-align:center;color:var(--mu)}.tabs .on{color:var(--li);border-top:2px solid var(--li);margin-top:-1px;text-shadow:0 0 10px var(--gl)}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 0 30px}
+.t{aspect-ratio:3/4;position:relative;background:var(--dp) center/cover no-repeat;overflow:hidden}
+.t.plan{box-shadow:inset 0 0 0 2px rgba(95,217,174,.55)}
+.t.plan:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,34,30,0) 60%,rgba(8,34,30,.55));pointer-events:none}
+.t .dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--li);box-shadow:0 0 0 3px rgba(95,217,174,.25),0 0 14px var(--li);z-index:2}
+.t .ic{position:absolute;top:7px;right:9px;color:#fff;font-size:12px;text-shadow:0 0 4px #000}
+.t.add{background:rgba(95,217,174,.06);border:1.5px dashed rgba(95,217,174,.55);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--li);font-size:11px;font-weight:600;letter-spacing:.04em}
+.t.add b{font-size:34px;font-weight:300;line-height:1;text-shadow:0 0 16px var(--li)}
+.sortable-chosen{transform:scale(1.06);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 2px var(--li),0 0 26px var(--gl);z-index:5}
+.sortable-ghost{opacity:.25}
+.toast{position:fixed;left:14px;right:14px;bottom:18px;background:rgba(12,47,41,.92);border:1px solid var(--ln);backdrop-filter:blur(12px);color:var(--tx);font-size:12.5px;font-weight:600;padding:12px 14px;border-radius:14px;opacity:0;transform:translateY(8px);transition:all .22s;pointer-events:none;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:none}
+.sh{position:fixed;inset:0;background:rgba(4,16,14,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.sh.on{opacity:1;pointer-events:auto}
+.pn{position:absolute;left:0;right:0;bottom:0;background:rgba(12,47,41,.96);border-top:1px solid var(--ln);border-radius:22px 22px 0 0;padding:10px 16px 26px;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.pn:before{content:'';display:block;width:40px;height:4px;border-radius:4px;background:rgba(238,246,243,.25);margin:0 auto 12px}
+.sh.on .pn{transform:none}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.b{flex:1;text-align:center;padding:13px 8px;border-radius:12px;background:rgba(238,246,243,.07);border:1px solid var(--ln);font-size:13px;font-weight:700;color:var(--tx);text-decoration:none}
+.b.p{background:var(--li);color:var(--sp);border-color:var(--li);box-shadow:0 0 22px rgba(95,217,174,.45)}
+.big{width:100%;aspect-ratio:3/4;max-height:42vh;background:var(--sp) center/contain no-repeat;margin-bottom:14px;border-radius:14px;border:1px solid var(--ln)}
+.ld{padding:60px 16px;text-align:center;color:var(--mu);font-weight:600;letter-spacing:.02em}
+.ld:before{content:'';display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,var(--li),rgba(95,217,174,0) 70%);animation:br 1.6s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.err{padding:60px 22px;text-align:center;color:var(--tx);font-size:14px}
+</style></head>
+<body>
+<div id="app"><div class="ld">Собираю сетку…</div></div>
+<div class="toast" id="toast"></div>
+<div class="sh" id="sh"><div class="pn" id="pn"></div></div>
+<input type="file" id="file" accept="image/*" style="display:none">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwNdmm_m1GDOMexQ_gjI70Z6ZsqdmpNyc0CtMMKkzHzwWt12B4IijpwE2_zyGM3RL68/exec', TG=window.Telegram&&Telegram.WebApp, QS=new URLSearchParams(location.search), INIT=TG?TG.initData:'', SP=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||QS.get('sp')||'', T0=QS.get('t')||'';
+try{TG&&TG.ready();TG&&TG.expand();TG&&TG.setHeaderColor&&TG.setHeaderColor('#08221E');TG&&TG.setBackgroundColor&&TG.setBackgroundColor('#08221E')}catch(e){}
+function ck(u){return 'grid:'+(u||SP||'first')}
+function memGet(u){try{return JSON.parse(localStorage.getItem(ck(u))||'null')}catch(e){return null}}
+var FIRST=1;function memSet(d){try{localStorage.setItem(ck(d.cur),JSON.stringify(d));if(FIRST)localStorage.setItem(ck(''),JSON.stringify(d))}catch(e){}FIRST=0}
+var D = memGet('') || {boot:1,uid:''}, TOK = '', SORT = null, CUR = null, MODE = 'add', MEM = {}, BUSY = 0;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pl(n,f){n=Math.abs(n)%100;var a=n%10;return n>10&&n<20?f[2]:a>1&&a<5?f[1]:a===1?f[0]:f[2]}
+function num(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function toast(t,ms){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2600)}
+function run(fn,args,ok){var body={a:fn,args:args.slice(1),init:INIT,sp:SP,t:T0},onErr=function(m){toast('❗ Не получилось — '+m,6000);var a=$('app');if(a&&/Собираю/.test(a.textContent))a.innerHTML='<div class="err">❗ '+esc(m)+'</div>'};
+  var p=fn==='gridData'?fetch(API+'?api=grid&q='+encodeURIComponent(JSON.stringify(body))):fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  p.then(function(r){return r.json()}).then(function(x){if(x&&x.err&&fn!=='gridData'){onErr(x.err);return}ok&&ok(x)}).catch(function(e){onErr('нет связи, попробуй ещё раз')})}
+function render(){
+  var a=$('app');
+  if(D.err){a.innerHTML='<div class="err">'+esc(D.err)+'</div>';return}
+  var h='<div class="chips">'+D.units.map(function(u){return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(u.label)+'</div>'}).join('')+'</div>';
+  var pf=D.prof||{};
+  h+='<div class="pf"><div class="av" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></div><div class="st"><div><b>'+num(pf.n||D.posts.length)+'</b>'+pl(pf.n||D.posts.length,['пост','поста','постов'])+'</div><div><b>'+(pf.fol?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+D.mine.length+'</b>впереди</div></div></div>';
+  h+='<div class="nm"><b>'+esc(pf.user||D.label)+'</b>'+(pf.bio?'<br>'+esc(pf.bio):'')+'</div>';
+  if(D.noIg)h+='<div class="note">Ленту Instagram не получилось подтянуть — нужен ник в «Ссылках», и аккаунт должен быть открытым бизнес- или авторским</div>';
+  else if(D.igErr)h+='<div class="note">❗ Instagram сейчас не ответил, вышедшие посты не показаны</div>';
+  h+='<div class="tabs"><div class="on"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="15" height="15" rx="2"/><path d="M6.5 1.5v15M11.5 1.5v15M1.5 6.5h15M1.5 11.5h15"/></svg></div></div><div class="g" id="g"><div class="t add" id="add"><b>+</b>пост</div>';
+  D.mine.forEach(function(p,i){h+='<div class="t plan" data-i="'+i+'" style="background-image:url('+esc(p.img)+')"><span class="dot"></span></div>'});
+  D.posts.forEach(function(p,i){h+='<div class="t pub" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'background:#0C2F29')+'">'+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});
+  h+='</div>';
+  a.innerHTML=h;
+  Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
+  Array.prototype.forEach.call(a.querySelectorAll('.t.pub'),function(t){t.onclick=function(){var p=D.posts[+t.getAttribute('data-p')];if(p&&p.url)(TG&&TG.openLink?TG.openLink(p.url):window.open(p.url,'_blank'))}});
+  Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
+  $('add').onclick=function(){MODE='add';$('file').multiple=true;$('file').value='';$('file').click()};
+  if(SORT)SORT.destroy();
+  SORT=Sortable.create($('g'),{animation:160,delay:260,delayOnTouchOnly:true,touchStartThreshold:6,draggable:'.plan',
+    onMove:function(e){return e.related.classList.contains('plan')},
+    onStart:function(){BUSY=1},onEnd:function(e){BUSY=0;window._dragEnd=Date.now();if(e.oldIndex===e.newIndex)return;var nw=[];Array.prototype.forEach.call($('g').querySelectorAll('.t.plan'),function(x){nw.push(D.mine[+x.getAttribute('data-i')])});D.mine=nw;render();run('gridOrder',[TOK,D.cur,nw.map(function(x){return x.id})],function(){toast('✓ Порядок сохранила')})}});
+  var ch=a.querySelector('.chip.on');if(ch)ch.scrollIntoView({inline:'center',block:'nearest'});
+}
+function openPost(i){
+  CUR=i;
+  var h='<div class="big" style="background-image:url('+esc(D.mine[i].img)+')"></div><div class="row"><div class="b p" id="rep">Заменить картинку</div><div class="b" id="del">Удалить</div></div>';
+  $('pn').innerHTML=h;$('sh').classList.add('on');
+  $('rep').onclick=function(){MODE='rep';$('file').multiple=false;$('file').value='';$('file').click()};
+  $('del').onclick=function(){var p=D.mine[CUR];D.mine.splice(CUR,1);$('sh').classList.remove('on');render();run('gridDel',[TOK,D.cur,p.id],function(){toast('✓ Удалила')})};
+}
+$('sh').onclick=function(e){if(e.target===$('sh'))$('sh').classList.remove('on')};
+function shrink(f,cb){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var W=1080,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.86))};im.src=rd.result};rd.readAsDataURL(f)}
+$('file').onchange=function(){
+  var fs=Array.prototype.slice.call(this.files||[]);if(!fs.length)return;
+  if(MODE==='rep'){var p=D.mine[CUR];$('sh').classList.remove('on');shrink(fs[0],function(u){p.img=u;render();toast('Сохраняю…',15000);run('gridReplace',[TOK,D.cur,p.id,u.split(',')[1]],function(r){if(r&&r.err){toast('❗ '+r.err,3500);return}p.img=r.img;render();toast('✓ Картинку заменила')})});return}
+  var left=fs.length;toast('Добавляю '+left+'…',60000);
+  (function next(){var f=fs.pop();if(!f){toast('✓ Добавила');return}shrink(f,function(u){var tmp={id:'tmp'+Math.random(),img:u};D.mine.unshift(tmp);render();
+    run('gridAdd',[TOK,D.cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
+};
+function load(uid){if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю сетку…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
+function fresh(uid){run('gridData',[TOK,uid],function(r){if(!r||r.err)return;MEM[r.cur]=r;memSet(r);if(D.cur!==r.cur||BUSY||$('sh').classList.contains('on')||Date.now()-(window._dragEnd||0)<3000)return;var a=JSON.stringify([D.posts,D.mine,D.prof]),b=JSON.stringify([r.posts,r.mine,r.prof]);D=r;if(a!==b)render()})}
+window.onerror=function(m){var a=$('app');if(a&&/Собираю/.test(a.textContent))a.innerHTML='<div class="err">❗ '+esc(m)+'</div>'};
+if(!INIT&&!T0){$('app').innerHTML='<div class="err">Открой сетку из Эйвы в Telegram</div>'}else if(D.boot)load('');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}
+</script>
+</body></html>
