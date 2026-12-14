@@ -255,6 +255,16 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 .odh{display:flex;align-items:center;gap:10px;color:#f6b3ba;font-weight:400}.odh b{font-weight:500;color:var(--rd)}
 .odh i{width:16px;height:16px;flex:none;margin:-3px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,114,127,.95),rgba(242,114,127,.45) 45%,rgba(242,114,127,0));animation:eyb 3.5s ease-in-out infinite}
 .odb{background:linear-gradient(90deg,rgba(242,114,127,.09),rgba(242,114,127,.02) 60%,rgba(242,114,127,0));border-color:rgba(242,114,127,.22)}
+
+/* v2269: перетаскивание */
+.colh{cursor:grab}.col .tc{touch-action:manipulation}
+.dg-ghost{opacity:.25}.dg-chosen{box-shadow:0 0 0 1px rgba(255,255,255,.5)}.dg-drag{transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:.95}
+/* v2269: просрочка — карточка мягко светится красным (вариант 2, руководитель 14.12.2026) */
+.tc.late{border-color:rgba(242,114,127,.35);background:linear-gradient(90deg,rgba(242,114,127,.13),rgba(12,47,41,.55) 70%);box-shadow:0 0 22px rgba(242,114,127,.12)}
+.rdt{color:var(--rd)}.col{min-height:60px}
+/* v2269: + вариант 4 — на просроченной вместо кружка дышит мягкий красный свет; наведение или нажатие — та же отметка «сделано» */
+.tc.late .ckb{border:0;width:24px;height:24px;right:9px;top:9px;background:radial-gradient(closest-side,rgba(242,114,127,.9),rgba(242,114,127,.38) 45%,rgba(242,114,127,0));animation:eyb 3.6s ease-in-out infinite}
+.tc.late .ckb:hover{animation:none;background:none;border:1px solid rgba(255,255,255,.6);width:18px;height:18px;right:12px;top:14px}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -428,10 +438,10 @@ function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=
   sbq('lists?select=id,name,pos,archived'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=archived,pos',function(ls){
     sbq('tasks?select=id,title,due,done,list_id,assignees,is_link,board,archived'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=pos&limit=2000',function(ts){
       var n=ts.filter(function(t){return !t.is_link&&!t.done}).length,od=ODUE[BOARD]||0;
-      var h='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(od?', '+od+' '+pl(od,['просрочена','просрочены','просрочено']):'')+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+(function(){var L=ts.filter(isLate).sort(function(a,c){return new Date(a.due)-new Date(c.due)});if(!L.length)return '';return '<div class="odb"><div class="odh"><i></i>Просрочено <b>'+L.length+'</b></div>'+L.map(function(t){return '<div class="odi" data-t="'+esc(t.id)+'"><span>'+esc(t.title)+'</span><em>'+esc(dueTxt(t.due))+(who(t)?', '+esc(who(t)):'')+'</em></div>'}).join('')+'</div>'})()+'<div class="cols">';
+      var h='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(function(){var k=ts.filter(isLate).length;return k?', <span class="rdt">'+k+' '+pl(k,['просрочена','просрочены','просрочено'])+'</span>':''})()+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+'<div class="cols">';
       var lid={};ls.forEach(function(l){lid[l.id]=1});var orph=ts.filter(function(t){return !lid[t.list_id]});if(orph.length)ls=ls.concat([{id:'__',name:'Без колонки',archived:false}]);
-      ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'"><div class="colh">'+esc(l.name)+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
-      $('tk').innerHTML=h+'</div>';bindTc($('tk'));Array.prototype.forEach.call($('tk').querySelectorAll('.odi'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}});keepScreen();$('allb').onclick=function(){BOARD=null;SHOWA=0;store('nv:board',null);if(closedB)return go('arch');sideList();tasksView()};if($('arcb'))$('arcb').onclick=function(){SHOWA=SHOWA?0:1;showCached();tasksView()}})})}
+      ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});lt=lt.filter(isLate).concat(lt.filter(function(t){return !isLate(t)}));if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'" data-l="'+esc(l.id)+'"><div class="colh">'+esc(l.name)+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
+      $('tk').innerHTML=h+'</div>';bindTc($('tk'));Array.prototype.forEach.call($('tk').querySelectorAll('.odi'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}});keepScreen();if(!closedB)dragBoard();$('allb').onclick=function(){BOARD=null;SHOWA=0;store('nv:board',null);if(closedB)return go('arch');sideList();tasksView()};if($('arcb'))$('arcb').onclick=function(){SHOWA=SHOWA?0:1;showCached();tasksView()}})})}
 /* v2267: архив руководителя — закрытые доски Trello целиком (колонки, задачи, чек-листы, вложения, комментарии) */
 function archView(){var A=(ARCH||[]).slice().sort(function(a,b){return bName(a).localeCompare(bName(b),'ru')});$('mtitle').textContent='Архив';
   var h='<div class="vh"><div><h1>Архив</h1><div class="sub">Закрытые доски Trello — '+A.length+', всё перенесено</div></div></div><div class="bgrid">'+A.map(function(b){return '<div class="bc arcbc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b><span>закрыта</span></div>'}).join('')+'</div>';
@@ -465,6 +475,16 @@ function cardEdit(t){if(t.archived||t.is_link)return;
       $('asok').onclick=function(){var ns=Object.keys(sel);toast('Сохраняю…',15000);run('taskDo',[TOK,'assign',{id:t.id,nicks:ns}],function(){toast('✓ Исполнители обновлены');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}};draw()};
   $('ras').onclick=function(){if($('pk').getAttribute('data-k')==='as'&&$('pk').innerHTML)return pkClose();if(PPLT)return openAs(PPLT);
     sbq('people?select=nick,name,trello_id&order=name',function(pp){PPLT=(pp||[]).filter(function(p){return p.trello_id});openAs(PPLT)},1)}}
+/* v2269: перетаскивание — колонки за заголовок, задачи внутри и между колонками; пальцем (с задержкой, чтобы не мешать прокрутке) и мышкой; порядок сразу в Trello */
+var DRAGS=[];function dragBoard(){DRAGS.forEach(function(x){try{x.destroy()}catch(e){}});DRAGS=[];if(!window.Sortable||!Sortable.create)return;var cols=document.querySelector('#tk .cols');if(!cols)return;
+  var common={emptyInsertThreshold:40,animation:160,delay:180,delayOnTouchOnly:true,touchStartThreshold:5,ghostClass:'dg-ghost',chosenClass:'dg-chosen',dragClass:'dg-drag',forceFallback:true,fallbackOnBody:true,scroll:true,scrollSensitivity:90,bubbleScroll:true};
+  DRAGS.push(Sortable.create(cols,Object.assign({},common,{draggable:'.col:not(.arcl)',handle:'.colh',filter:'[data-l="__"]',onEnd:function(e){if(e.oldIndex===e.newIndex)return;var it=e.item,pv=it.previousElementSibling,nx=it.nextElementSibling;
+    run('taskDo',[TOK,'lplace',{list:it.getAttribute('data-l'),prev:pv&&pv.getAttribute('data-l'),next:nx&&nx.getAttribute('data-l')}],function(){toast('✓ Порядок колонок сохранён');keepScreen()})}})));
+  Array.prototype.forEach.call(cols.querySelectorAll('.col:not(.arcl)'),function(c){if(c.getAttribute('data-l')==='__')return;
+    DRAGS.push(Sortable.create(c,Object.assign({},common,{group:'cards',draggable:'.tc:not(.arc)',filter:'.ckb',preventOnFilter:false,onEnd:function(e){if(e.from===e.to&&e.oldIndex===e.newIndex)return;var it=e.item,pv=it.previousElementSibling,nx=it.nextElementSibling;
+      pv=pv&&pv.classList.contains('tc')?pv.getAttribute('data-t'):null;nx=nx&&nx.classList.contains('tc')?nx.getAttribute('data-t'):null;
+      [e.from,e.to].forEach(function(cc){var n=cc.querySelectorAll('.tc').length,sp=cc.querySelector('.colh span');if(sp)sp.textContent=n});
+      run('taskDo',[TOK,'place',{id:it.getAttribute('data-t'),list:e.to.getAttribute('data-l'),prev:pv,next:nx}],function(){toast(e.from===e.to?'✓ Порядок сохранён':'✓ Перенесла в «'+((e.to.querySelector('.colh')||{}).firstChild||{}).textContent+'»');keepScreen()})}})))})}
 /* Карточка */
 function closeCard(){CARD=null;$('cp').classList.remove('on');document.body.classList.remove('cpo');Array.prototype.forEach.call(document.querySelectorAll('.tc.sel'),function(x){x.classList.remove('sel')})}
 function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelectorAll('.tc'),function(x){x.classList.toggle('sel',x.getAttribute('data-t')===id)});
