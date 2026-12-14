@@ -468,8 +468,8 @@ var PPLT=null;
 function pkClose(){if($('pk'))$('pk').innerHTML=''}
 function cardEdit(t){if(t.archived||t.is_link)return;
   sbq('lists?select=id,name&board=eq.'+encodeURIComponent(t.board)+'&archived=eq.false&order=pos',function(ls){if(CARD!==t.id||!ls)return;var cur=ls.filter(function(l){return l.id===t.list_id})[0];
-    if(cur&&$('cst'))$('cst').textContent=(t.done?'✓ сделано, ':'')+cur.name;
-    $('rst').onclick=function(){if($('pk').getAttribute('data-k')==='st'&&$('pk').innerHTML)return pkClose();$('pk').setAttribute('data-k','st');
+    if(cur&&$('cst')&&0)$('cst').textContent=cur.name;
+    if(0)$('rst').onclick=function(){if($('pk').getAttribute('data-k')==='st'&&$('pk').innerHTML)return pkClose();$('pk').setAttribute('data-k','st');
       $('pk').innerHTML='<div class="sl">Статус — колонка доски</div><div class="pkl">'+ls.filter(function(l){return !/^📌|закреп/i.test(l.name)}).map(function(l){return '<span class="b'+(l.id===t.list_id?' on':'')+'" data-l="'+esc(l.id)+'">'+esc(l.name)+'</span>'}).join('')+'</div>';
       Array.prototype.forEach.call($('pk').querySelectorAll('[data-l]'),function(x){x.onclick=function(){var lid=x.getAttribute('data-l');if(lid===t.list_id)return pkClose();toast('Переношу…',15000);
         run('taskDo',[TOK,'move',{id:t.id,list:lid}],function(r){toast('✓ Теперь «'+(r&&r.list||'')+'»');if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}})}},1);
@@ -497,7 +497,7 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
     sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
       if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bAny(t.board),dn=ck.filter(function(c){return c.done}).length;
       var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt'+(String(t.title||'').length>70?' long':'')+'">'+linkify(esc(t.title))+'</div><div class="rows">'+
-        '<div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="ras"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ сделано':'в работе')+'</div></div></div><div id="pk"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
+        '<div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="ras"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ сделано':'в работе')+'</div></div></div><div id="pk"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
       if(t.descr)h+='<div class="ds">'+linkify(esc(t.descr))+'</div>';
       if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+linkify(esc(c.text))+'</span></div>'}).join('');
       if(fl.length)h+='<div class="sl">Вложения</div>'+fl.map(function(f){return '<a class="fl" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a>'}).join('');
