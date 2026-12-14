@@ -265,6 +265,12 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 /* v2269: + вариант 4 — на просроченной вместо кружка дышит мягкий красный свет; наведение или нажатие — та же отметка «сделано» */
 .tc.late .ckb{border:0;width:24px;height:24px;right:9px;top:9px;background:radial-gradient(closest-side,rgba(242,114,127,.9),rgba(242,114,127,.38) 45%,rgba(242,114,127,0));animation:eyb 3.6s ease-in-out infinite}
 .tc.late .ckb:hover{animation:none;background:none;border:1px solid rgba(255,255,255,.6);width:18px;height:18px;right:12px;top:14px}
+/* v2270: статусы */
+.stl{display:inline-flex;align-items:center;gap:6px;color:var(--w)}.stl i,.sti{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block;box-shadow:0 0 8px currentColor}.sti{margin-right:8px;vertical-align:1px}
+/* v2270: окно «Добавить в ленту» и другие нижние окна — поверх всего; на компьютере и планшете — по центру */
+.sh{z-index:40}
+@media (min-width:700px){.pn{left:50%;right:auto;bottom:auto;top:50%;width:440px;max-width:calc(100vw - 32px);max-height:80vh;overflow:auto;border-radius:4px;border:1px solid var(--wl);padding:20px 20px 22px;transform:translate(-50%,-46%);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  .pn:before{display:none}.sh.on .pn{transform:translate(-50%,-50%);opacity:1}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -410,15 +416,18 @@ function dueTxt(due){if(!due)return '';var d=new Date(due),k=dkey(d),t=dkey(Date
 function lateDays(due){var a=new Date(dkey(due)),b=new Date(dkey(Date.now()));return Math.round((b-a)/864e5)}
 function who(t){return (t.assignees||[]).map(function(n){return String(PEOPLE[n]||n).split(' ')[0]}).join(', ')}
 /* v2268: просрочено — по точному времени срока, как считает панель */
-function isLate(t){return !t.archived&&!t.is_link&&t.due&&!t.done&&new Date(t.due)<new Date()}
+/* v2270: статусы — метки задачи */
+var STS=[['progress','В работе',''],['partial','Сделано частично','#E9C46A'],['client','Ждёт клиента','#8FB8DE'],['review','На проверке','#FFFFFF']];
+function stOf(t){var L=t.labels||[];for(var i=1;i<STS.length;i++)if(L.indexOf(STS[i][1])!==-1)return STS[i];return STS[0]}
+function isLate(t){return stOf(t)[0]!=='client'&&!t.archived&&!t.is_link&&t.due&&!t.done&&new Date(t.due)<new Date()}
 function tcH(t,showB){var late=isLate(t),tod=t.due&&dkey(t.due)===dkey(Date.now()),b=showB&&bById(t.board);
   var m=[];if(b)m.push('<span class="pjn">'+esc(bName(b))+'</span>');if(t.due)m.push(late?'<span class="dl">просрочено '+(function(n){return n<1?'сегодня, '+esc(dueTxt(t.due)).replace(/^сегодня, /,''):n===1?'с вчера':n+' '+pl(n,['день','дня','дней'])})(lateDays(t.due))+'</span>':'<span>'+esc(dueTxt(t.due))+'</span>');var w=who(t);if(w)m.push('<span>'+esc(w)+'</span>');
-  if(t.archived){tod=false;m.push('<span>в архиве</span>')}return '<div class="tc'+(late?' late':tod?' today':'')+(t.archived?' arc':'')+(CARD===t.id?' sel':'')+'" data-t="'+esc(t.id)+'"'+(t.done?' style="opacity:.55"':'')+'><div class="tt">'+esc(t.title)+'</div>'+(m.length?'<div class="m">'+m.join('')+'</div>':'')+(t.is_link?'':'<span class="ckb'+(t.done?' on':'')+'" data-c="'+esc(t.id)+'"></span>')+'</div>'}
+  if(t.archived){tod=false;m.push('<span>в архиве</span>')}var st9=stOf(t);if(st9[2]&&!t.done)m.unshift('<span class="stl"><i style="background:'+st9[2]+'"></i>'+st9[1]+'</span>');return '<div class="tc'+(late?' late':tod?' today':'')+(t.archived?' arc':'')+(CARD===t.id?' sel':'')+'" data-t="'+esc(t.id)+'"'+(t.done?' style="opacity:.55"':'')+'><div class="tt">'+esc(t.title)+'</div>'+(m.length?'<div class="m">'+m.join('')+'</div>':'')+(t.is_link?'':'<span class="ckb'+(t.done?' on':'')+'" data-c="'+esc(t.id)+'"></span>')+'</div>'}
 function bindTc(root){Array.prototype.forEach.call(root.querySelectorAll('.tc'),function(x){x.onclick=function(e){if(e.target.classList.contains('ckb'))return;openCard(x.getAttribute('data-t'))}});
   Array.prototype.forEach.call(root.querySelectorAll('.ckb'),function(c){c.onclick=function(e){e.stopPropagation();var id=c.getAttribute('data-c'),on=!c.classList.contains('on');c.classList.toggle('on',on);setDone(id,on)}})}
 function setDone(id,on){toast(on?'Закрываю…':'Возвращаю…',15000);run('taskDo',[TOK,on?'done':'undone',{id:id}],function(r){toast(on?'✓ '+(r&&r.msg?r.msg:'Готово'):'✓ Вернула в работу');if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();if(CARD===id)openCard(id)})}
 /* Мой день */
-function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link&archived=eq.false&done=eq.false&is_link=eq.false&order=due.asc.nullslast&limit=400';
+function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link,labels&archived=eq.false&done=eq.false&is_link=eq.false&order=due.asc.nullslast&limit=400';
   var tabs=SB.lead?'<div class="tabs2"><span class="tb2'+(DAYTAB==='me'?' on':'')+'" data-d="me">Мои</span><span class="tb2'+(DAYTAB==='team'?' on':'')+'" data-d="team">Команда</span></div>':'';
   var mine=!SB.lead||DAYTAB==='me';if(mine)q+='&assignees=cs.'+encodeURIComponent('{"'+SB.nick+'"}');else q+='&due=lt.'+encodeURIComponent(new Date(Date.now()+2*864e5).toISOString());
   sbq(q,function(ts){ts=(ts||[]).filter(function(t){return bById(t.board)});var t0=dkey(Date.now()),t1=dkey(Date.now()+864e5),G={late:[],tod:[],tom:[],later:[],nod:[]};
@@ -436,7 +445,7 @@ function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=
     $('tk').innerHTML=h;keepScreen();Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');store('nv:board',BOARD);sideList();showCached();tasksView()}});return}
   var b=bAny(BOARD),closedB=!bById(BOARD),all=closedB||SHOWA;$('mtitle').textContent=bName(b);sideList();
   sbq('lists?select=id,name,pos,archived'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=archived,pos',function(ls){
-    sbq('tasks?select=id,title,due,done,list_id,assignees,is_link,board,archived'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=pos&limit=2000',function(ts){
+    sbq('tasks?select=id,title,due,done,list_id,assignees,is_link,board,archived,labels'+(all?'':'&archived=eq.false')+'&board=eq.'+encodeURIComponent(BOARD)+'&order=pos&limit=2000',function(ts){
       var n=ts.filter(function(t){return !t.is_link&&!t.done}).length,od=ODUE[BOARD]||0;
       var h='<div class="vh"><div><h1>'+esc(bName(b))+'</h1><div class="sub">'+n+' '+pl(n,['задача','задачи','задач'])+(function(){var k=ts.filter(isLate).length;return k?', <span class="rdt">'+k+' '+pl(k,['просрочена','просрочены','просрочено'])+'</span>':''})()+'</div></div><div class="tabs2">'+(SB&&SB.lead&&!closedB?'<span class="tb2'+(SHOWA?' on':'')+'" id="arcb">Архив</span>':'')+'<span class="tb2" id="allb">'+(closedB?'Закрытые доски':'Все доски')+'</span></div></div>'+(closedB?'<div class="note2">Доска закрыта в Trello — всё сохранено, только для просмотра и поиска</div>':'')+'<div class="cols">';
       var lid={};ls.forEach(function(l){lid[l.id]=1});var orph=ts.filter(function(t){return !lid[t.list_id]});if(orph.length)ls=ls.concat([{id:'__',name:'Без колонки',archived:false}]);
@@ -467,6 +476,11 @@ function moveBox(t){var bx=$('mv');if(!bx)return;if(bx.innerHTML){bx.innerHTML='
 var PPLT=null;
 function pkClose(){if($('pk'))$('pk').innerHTML=''}
 function cardEdit(t){if(t.archived||t.is_link)return;
+  $('rst').onclick=function(){if($('pk').getAttribute('data-k')==='st'&&$('pk').innerHTML)return pkClose();$('pk').setAttribute('data-k','st');var cur=t.done?'done':stOf(t)[0];
+    $('pk').innerHTML='<div class="sl">Статус</div><div class="pkl">'+STS.concat([['done','Сделано','#5FD9AE']]).map(function(x){return '<span class="b'+(x[0]===cur?' on':'')+'" data-s="'+x[0]+'">'+(x[2]?'<i class="sti" style="background:'+x[2]+'"></i>':'')+x[1]+'</span>'}).join('')+'</div>';
+    Array.prototype.forEach.call($('pk').querySelectorAll('[data-s]'),function(x){x.onclick=function(){var k=x.getAttribute('data-s');if(k===cur)return pkClose();
+      if(k==='done')return setDone(t.id,true);if(t.done){setDone(t.id,false)}toast('Сохраняю…',15000);
+      run('taskDo',[TOK,'status',{id:t.id,st:k}],function(){toast('✓ Статус — '+x.textContent);if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}})};
   sbq('lists?select=id,name&board=eq.'+encodeURIComponent(t.board)+'&archived=eq.false&order=pos',function(ls){if(CARD!==t.id||!ls)return;var cur=ls.filter(function(l){return l.id===t.list_id})[0];
     if(cur&&$('cst')&&0)$('cst').textContent=cur.name;
     if(0)$('rst').onclick=function(){if($('pk').getAttribute('data-k')==='st'&&$('pk').innerHTML)return pkClose();$('pk').setAttribute('data-k','st');
@@ -497,7 +511,7 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
     sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
       if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bAny(t.board),dn=ck.filter(function(c){return c.done}).length;
       var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt'+(String(t.title||'').length>70?' long':'')+'">'+linkify(esc(t.title))+'</div><div class="rows">'+
-        '<div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="ras"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ сделано':'в работе')+'</div></div></div><div id="pk"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
+        '<div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="ras"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div><div class="rw"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'—')+'</div></div><div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ Сделано':(function(x){return (x[2]?'<i class="sti" style="background:'+x[2]+'"></i>':'')+x[1]})(stOf(t)))+'</div></div></div><div id="pk"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
       if(t.descr)h+='<div class="ds">'+linkify(esc(t.descr))+'</div>';
       if(ck.length)h+='<div class="sl">Чек-лист — '+dn+' из '+ck.length+'</div>'+ck.map(function(c){return '<div class="ci'+(c.done?' d':'')+'" data-k="'+esc(c.id)+'"><i></i><span>'+linkify(esc(c.text))+'</span></div>'}).join('');
       if(fl.length)h+='<div class="sl">Вложения</div>'+fl.map(function(f){return '<a class="fl" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a>'}).join('');
