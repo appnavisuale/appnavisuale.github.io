@@ -700,7 +700,7 @@ function setDone(id,on){var R=rowsOf(id);Array.prototype.forEach.call(R,function
   var nm9=(function(){var x=R[0]&&R[0].querySelector('.tt,.tdt2,span');return x?x.textContent.trim():''})();undoToast((on?'✓ Сделано':'✓ Вернула в работу')+(nm9?' — '+nm9:''),function(){setDone(id,!on)},6000);bgDo(on?'done':'undone',{id:id},function(){Array.prototype.forEach.call(R,function(x){x.style.display='';x.style.opacity=''})})}
 /* Мой день */
 /* v2271: «Сегодня» — свет Эйвы и фраза о дне, тихий список своих дел, газета дня (макет руководителя 14.12.2026) */
-var TDREF=0;var TODAY=null;try{TODAY=JSON.parse(localStorage.getItem('nv:today')||'null')}catch(e){}
+var TDREF=0,DAYDRAW=null;var TODAY=null;setInterval(function(){try{if(VIEW==='day'&&!document.hidden&&DAYDRAW&&!TDREF)DAYDRAW()}catch(e){}},180000);document.addEventListener('visibilitychange',function(){try{if(!document.hidden&&VIEW==='day'&&DAYDRAW)DAYDRAW()}catch(e){}});/* v2328: «Сегодня» само обновляется раз в 3 минуты и при возврате в приложение */try{TODAY=JSON.parse(localStorage.getItem('nv:today')||'null')}catch(e){}
 function greet(){var h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
 function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link,labels&archived=eq.false&done=eq.false&is_link=eq.false&order=due.asc.nullslast&limit=400';
   var mine=!SB.lead||DAYTAB==='me';if(mine)q+='&assignees=cs.'+encodeURIComponent('{"'+SB.nick+'"}');else q+='&due=lt.'+encodeURIComponent(new Date(Date.now()+2*864e5).toISOString());
@@ -727,7 +727,7 @@ function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link
     if($('tdref'))$('tdref').onclick=function(){if(TDREF)return;TDREF=1;$('tdref').textContent='Проверяю соцсети и чаты…';run('todayRefresh',[null],function(x){TDREF=0;got9(x);toast('✓ Обновила')},function(e){TDREF=0;draw();toast('❗ Не получилось — '+e,5000)})};
     if($('tdmore'))$('tdmore').onclick=function(){var r=$('tdrest');r.style.display=r.style.display==='none'?'':'none'}};
   sbq(q,function(ts){TS=(ts||[]).filter(function(t){return bById(t.board)});draw()});
-  var got9=function(x){if(!x||x.err)return;TODAY=x;try{localStorage.setItem('nv:today',JSON.stringify(x))}catch(e){}draw()};run('today',[null],function(x){got9(x);run('today',[null,1],got9,function(){})})}
+  var got9=function(x){if(!x||x.err)return;TODAY=x;try{localStorage.setItem('nv:today',JSON.stringify(x))}catch(e){}draw()};DAYDRAW=function(){run('today',[null,1],got9,function(){})};run('today',[null],function(x){got9(x);run('today',[null,1],got9,function(){})})}
 /* Доски */
 function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=b0}
   if(!BOARD||!bAny(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">'+BOARDS.length+' '+pl(BOARDS.length,['доска','доски','досок'])+(function(){var k=BOARDS.filter(function(b){return ODUE[b.id]}).length;return k?', на '+k+' есть просрочки':''})()+'</div></div></div><div class="bgrid ql">'+BOARDS.slice().sort(function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||(b.codes&&b.codes.length?1:0)-(a.codes&&a.codes.length?1:0)||bName(a).localeCompare(bName(b),'ru')}).map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span class="mu9">без просрочек</span>')+'</div>'}).join('')+'</div>';
@@ -918,7 +918,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2327';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2328';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
