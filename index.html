@@ -96,7 +96,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 .cpf{display:flex;gap:10px;padding:14px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}
 .empty{padding:50px 26px;text-align:center;color:var(--mu);font-size:14px;line-height:1.5}
 .lgn{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(45% 45% at 50% 42%,rgba(95,217,174,.22),transparent 70%)}.lgn h1{margin:0;font-size:52px;font-weight:800;letter-spacing:-.02em}.lgn p{color:var(--mu);margin:10px 0 30px;font-size:16px}.lgn small{color:var(--mu);margin-top:16px;font-size:12px}
-@media (min-width:1100px){body.cpo #tk{margin-right:420px}}
+@media (min-width:1100px){body.cpo #tk:has(.cols){margin-right:420px}}   /* v2297: место под карточку — только на доске; «Сегодня» и списки не сжимаются, карточка поверх */
 @media (max-width:699px){.vh{padding:10px 16px 8px}.vh h1{display:none}.grp{padding:14px 16px 8px}.tc{margin:0 12px 8px}.cols{padding:6px 14px 30px;gap:10px}.col{width:84vw}.bgrid{padding:6px 14px 30px;grid-template-columns:1fr 1fr}#cp{width:100%}}
 
 /* v2263: тонкий стиль Эйвы — лёгкие веса, моно-подписи, тонкие линии, углы 2–4 px, рассеянный свет без границ */
@@ -372,6 +372,37 @@ a.av.nav0{display:block;text-decoration:none}
 .odb.v1 .odi{border:0!important;padding:6px 0;background:none!important}.odb.v1 .odi:hover span{text-decoration:underline;text-decoration-color:rgba(209,73,91,.4)}.odb.v1 .odi span{font-size:14.5px;color:#fff}.odb.v1 .odi em{color:#d1495b}
 body.lt .odb.v1 .odi span{color:#0C2F29}
 @media (max-width:699px){.odb.v1{margin:0 16px 16px}}
+
+/* v2293: «Задачи», «Архив» и стартовая «Ленты» — тихий список (вариант 1 руководителя) */
+.bgrid.ql{display:block;max-width:780px;padding:0 26px 40px}
+.bgrid.ql .bc{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px;padding:13px 2px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:0;cursor:pointer}
+.bgrid.ql .bc .pi{width:28px!important;height:28px!important;margin:0!important;font-size:11px!important;flex:none}
+.bgrid.ql .bc b{flex:1;min-width:0;font-weight:300!important;font-size:16.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.bgrid.ql .bc span{flex:none;font-size:12.5px;margin:0!important}.bgrid.ql .bc .rd{color:#f2727f}.bgrid.ql .bc .mu9{color:rgba(255,255,255,.5)}
+.bgrid.ql .bc:hover b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:4px}
+body.lt .bgrid.ql .bc{border-bottom-color:rgba(12,47,41,.1)!important}body.lt .bgrid.ql .bc b{color:#0C2F29}body.lt .bgrid.ql .bc .mu9{color:rgba(12,47,41,.5)}body.lt .bgrid.ql .bc .rd{color:#d1495b}
+#app .vh.fh{padding:26px 26px 14px}#app .fql{max-width:780px}
+@media (max-width:699px){.bgrid.ql{padding:0 16px 30px}.bgrid.ql .bc b{font-size:15.5px!important}.bgrid.ql .bc span{max-width:46%;text-align:right;white-space:normal}#app .vh.fh{padding:14px 16px 6px}#app .vh.fh h1{display:none}}
+@media (min-width:700px){#app .vh.fh,#app .fql{max-width:780px;margin:0 auto}}
+
+.bgrid.ql .ygh{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:22px 0 4px}.bgrid.ql .ygh:first-child{margin-top:4px}body.lt .bgrid.ql .ygh{color:rgba(12,47,41,.5)}
+.bgrid.ql .ygh.rdh{color:#f2727f}
+
+/* v2295: Telegram и Vk — как канал */
+#app .tgl{display:flex;flex-direction:column;gap:12px;padding:0 0 40px}
+#app .tgm{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);border-radius:4px 14px 14px 14px;overflow:hidden;cursor:pointer;max-width:520px;transition:background .2s}#app .tgm:hover{background:rgba(255,255,255,.08)}
+#app .tgi{position:relative;aspect-ratio:4/3;background:#0C2F29 center/cover no-repeat}#app .tgi .ic{position:absolute;right:10px;top:8px}
+#app .tgt{padding:12px 14px 4px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.9);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+#app .tgf{display:flex;justify-content:space-between;gap:10px;padding:6px 14px 10px;font-size:11.5px;color:rgba(255,255,255,.45)}
+#app .ytg{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:0 0 40px}#app .ytc{cursor:pointer;min-width:0}
+#app .yti{position:relative;aspect-ratio:16/9;background:#0C2F29 center/cover no-repeat;border-radius:3px}#app .yti .ic{position:absolute;right:8px;top:6px}
+#app .ytt{font-size:13px;line-height:1.35;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#app .ytd{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px}
+@media (max-width:699px){#app .tgl{padding:0 12px 40px}#app .ytg{padding:0 12px 40px;grid-template-columns:1fr}}
+
+/* v2296: свой пост открывается 4:5 с заполнением кадра, как в Instagram */
+.big{aspect-ratio:4/5!important;max-height:none!important;height:min(62vh,calc((100vw - 48px) * 1.25))!important;max-width:100%;width:auto!important;margin-left:auto!important;margin-right:auto!important;background-size:cover!important;background-position:center!important}
+
+.dueov{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;-webkit-appearance:none;appearance:none;z-index:2}.dueov::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -400,6 +431,8 @@ function run(fn,args,ok){var body={a:fn,args:args.slice(1),init:INIT,sp:SP,t:T0}
 function render(){
   var a=$('app');
   if(D.err){a.innerHTML='<div class="err">'+esc(D.err)+'</div>';return}
+  if(FHOME&&VIEW==='feed'&&D.units)return feedHome();
+  if(VIEW==='feed'&&D.cur){try{localStorage.setItem('nv:fu',D.cur);localStorage.setItem('nv:fh','0')}catch(e){}}
   var two=twoMode(),sib=two?sibUnit():null;a.classList.toggle('two',!!sib);
   var me9=(D.units||[]).filter(function(u){return u.id===D.cur})[0],parts=(D.units||[]).filter(function(u){return gk(u)===gk(me9)});
   var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
@@ -438,15 +471,31 @@ function mPills(L){var m=$('mtitle');if(!m)return;if(VIEW!=='feed'||innerWidth>=
   m.innerHTML=L.map(function(u){var lb=L.length>1?u.label:(gName([u])||u.label);return '<span class="mp'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</span>'}).join('');
   Array.prototype.forEach.call(m.querySelectorAll('.mp'),function(x){x.onclick=function(){var id=x.getAttribute('data-u');if(id!==D.cur)load(id)}})}
 function netLoad(uid,el,label,showLb){var key=uid+'|'+NET,net=NET,draw=function(X){var e=$(el);if(!e||net!==NET)return;e.innerHTML=netHtml(X,label,showLb);
-    Array.prototype.forEach.call(e.querySelectorAll('.t.pub'),function(t){t.onclick=function(){pubOpen(Object.assign({label:label},X),X.posts[+t.getAttribute('data-p')])}});netDedupe()};
+    Array.prototype.forEach.call(e.querySelectorAll('.pub'),function(t){t.onclick=function(){pubOpen(Object.assign({label:label},X),X.posts[+t.getAttribute('data-p')])}});netDedupe()};
   var m=NETM[key];if(!m){try{m=JSON.parse(localStorage.getItem('net:'+key)||'null')}catch(e){}}if(m){NETM[key]=m;draw(m)}
   run('gridNet',[TOK,uid,net],function(r){if(!r||r.err&&!r.posts)return;NETM[key]=r;try{localStorage.setItem('net:'+key,JSON.stringify(r))}catch(e){}draw(r)})}
 function netDedupe(){var sb=twoMode()?sibUnit():null;if(!sb||!$('nf2'))return;var a=NETM[D.cur+'|'+NET],b=NETM[sb.id+'|'+NET];if(a&&b&&a.url&&a.url===b.url){$('nf2').style.display='none';$('app').classList.remove('two');var l=$('nf1').querySelector('.fdl');if(l)l.style.display='none'}}
 function netHtml(X,label,showLb){if(X.none)return (showLb?'<div class="fdl">'+esc(label)+'</div>':'')+'<div class="note">У этой части проекта нет '+esc(X.net||NET)+'</div>';
   var pf=X.prof||{},last=(X.posts||[])[0],h=(showLb?'<div class="fdl">'+esc(label)+'</div>':'')+'<div class="pf"><a class="av nav0" href="'+esc(X.url||'#')+'" target="_blank" style="'+(pf.pic?'background-image:url('+esc(pf.pic)+')':'')+'"></a><div class="st"><div><b>'+(pf.fol!=null?num(pf.fol):'—')+'</b>подписчики</div><div><b>'+(X.posts||[]).length+'</b>публикации</div><div><b>'+(last&&last.ts?new Date(last.ts).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit'}):'—')+'</b>последний пост</div></div></div>';
   if(X.err&&!(X.posts||[]).length)h+='<div class="note">❗ '+esc(X.net||NET)+' сейчас не ответил, попробую позже</div>';
-  h+='<div class="g">';(X.posts||[]).forEach(function(p,i){h+='<div class="t pub'+(p.img?'':' tx')+'" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'')+'">'+(p.img?'':'<span>'+esc(String(p.cap||(p.poll?'Опрос':'Пост')).slice(0,140))+'</span>')+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});return h+'</div>'}
-function feedPrefetch(){var L=(D.units||[]).filter(function(u){return !MEM[u.id]&&!memGet(u.id)});var nx=function(){var u=L.shift();if(!u)return;run('gridData',[TOK,u.id],function(r){if(r&&!r.err&&r.cur){MEM[r.cur]=r;try{localStorage.setItem(ck(r.cur),JSON.stringify(r))}catch(e){}}setTimeout(nx,300)})};nx()}
+  var PS=(X.posts||[]).filter(function(p){return !(!p.img&&/ pinned (a |an )?(photo|video|message|file|poll)|закрепил/i.test(p.cap||''))});X.posts=PS;
+  /* v2295: Telegram и Vk — лентой сообщений, как канал; YouTube и Rutube — обложками 16:9; не путается с Instagram */
+  if(X.net==='Telegram'||X.net==='Vk'){h+='<div class="tgl">';PS.forEach(function(p,i){var d=p.ts?new Date(p.ts):null;h+='<div class="tgm pub" data-p="'+i+'">'+(p.img?'<div class="tgi" style="background-image:url('+esc(p.img)+')">'+(p.vid?'<span class="ic">▶</span>':'')+'</div>':'')+(p.cap?'<div class="tgt">'+esc(String(p.cap).slice(0,600))+'</div>':'')+'<div class="tgf">'+(p.vw!=null&&p.vw!==''?'<span>'+esc(typeof p.vw==='number'?num(p.vw):p.vw)+' просмотров</span>':'<span></span>')+'<span>'+(d?esc(pubDate(p.ts)):'')+'</span></div></div>'});return h+'</div>'}
+  if(X.net==='YouTube'||X.net==='Rutube'){h+='<div class="ytg">';PS.forEach(function(p,i){h+='<div class="ytc pub" data-p="'+i+'"><div class="yti" style="background-image:url('+esc(p.img)+')"><span class="ic">▶</span></div><div class="ytt">'+esc(String(p.cap||'').slice(0,120))+'</div><div class="ytd">'+(p.ts?esc(pubDate(p.ts).split(',')[0]):'')+(p.vw?', '+esc(typeof p.vw==='number'?num(p.vw):p.vw)+' просмотров':'')+'</div></div>'});return h+'</div>'}
+  h+='<div class="g">';PS.forEach(function(p,i){h+='<div class="t pub'+(p.img?'':' tx')+'" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(p.img)+')':'')+'">'+(p.img?'':'<span>'+esc(String(p.cap||(p.poll?'Опрос':'Пост')).slice(0,140))+'</span>')+(p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic">❐</span>':'')+'</div>'});return h+'</div>'}
+/* v2293: стартовая страница «Ленты» — тихий список проектов (вариант 1 руководителя): когда был последний пост, давно нет — красным и сверху */
+var FHOME=(function(){try{return localStorage.getItem('nv:fh')==='0'?0:1}catch(e){return 1}})();   /* v2296: после «Обновить» в браузере — тот же экран и проект */
+function feedHome(){var a=$('app');try{localStorage.setItem('nv:fh','1')}catch(e){}a.classList.remove('two');var G={},GO=[];(D.units||[]).forEach(function(u){var k=gk(u);if(!G[k]){G[k]=[];GO.push(k)}G[k].push(u)});
+  var rows=GO.map(function(k,i){var L=G[k],ts=0,known=0;L.forEach(function(u){var X=MEM[u.id]||memGet(u.id);if(X){known=1;var t=((X.posts||[])[0]||{}).ts;if(t&&Date.parse(t)>ts)ts=Date.parse(t)}
+      ['Telegram','Vk','YouTube','Rutube'].forEach(function(n){var Y=NETM[u.id+'|'+n];if(!Y){try{Y=JSON.parse(localStorage.getItem('net:'+u.id+'|'+n)||'null')}catch(e){}}var t2=Y&&((Y.posts||[])[0]||{}).ts;if(t2&&Date.parse(t2)>ts)ts=Date.parse(t2)})});
+    var d=ts?Math.floor((Date.now()-ts)/864e5):null;return {u:L[0],nm:gName(L),ts:ts,d:d,known:known,i:i,bad:ts&&d>=3}});
+  rows.sort(function(x,y){return (y.bad?1:0)-(x.bad?1:0)||(y.bad?y.d-x.d:0)||x.i-y.i});
+  var nb=rows.filter(function(r){return r.bad}).length,ago=function(r){if(!r.ts)return r.known?'постов не видно':'…';var dd=r.d;return dd<1?'сегодня, '+new Date(r.ts).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}):dd<2?'вчера':dd+' '+pl(dd,['день','дня','дней'])+' назад'};
+  var h='<div class="vh fh"><div><h1>Лента</h1><div class="sub">'+rows.length+' '+pl(rows.length,['проект','проекта','проектов'])+(nb?', у '+nb+' давно не было поста':', везде посты по графику')+'</div></div></div><div class="bgrid ql fql">'+rows.map(function(r,j){var gh=(j===0&&r.bad?'<div class="ygh rdh">Давно нет поста</div>':'')+((!r.bad&&(j===0||rows[j-1].bad))?'<div class="ygh">Всё по графику</div>':'');return gh+'<div class="bc" data-u="'+esc(r.u.id)+'">'+icH(r.u.p,r.nm)+'<b>'+esc(r.nm)+'</b><span class="'+(r.bad?'rd':'mu9')+'">'+esc(ago(r))+'</span></div>'}).join('')+'</div>';
+  a.innerHTML=h;var m=$('mtitle');if(m){m.classList.remove('pills');m.textContent='Лента'}if(VIEW==='feed')sideList();
+  Array.prototype.forEach.call(a.querySelectorAll('.bc'),function(x){x.onclick=function(){FHOME=0;var id=x.getAttribute('data-u');if(id!==D.cur)load(id);else{render()}window.scrollTo(0,0)}});
+  if(!feedHome._pf){feedHome._pf=1;setTimeout(feedPrefetch,300)}}
+function feedPrefetch(){var L=(D.units||[]).filter(function(u){return !MEM[u.id]&&!memGet(u.id)});var nx=function(){var u=L.shift();if(!u)return;run('gridData',[TOK,u.id],function(r){if(r&&!r.err&&r.cur){MEM[r.cur]=r;try{localStorage.setItem(ck(r.cur),JSON.stringify(r))}catch(e){}if(FHOME&&VIEW==='feed')feedHome()}setTimeout(nx,300)})};nx()}
 var TGT=null;function TD(){return TGT&&MEM[TGT]?MEM[TGT]:D}
 function gk(u){return u?(u.g||u.p||u.id):''}
 function gName(L){var ps=[];L.forEach(function(u){if(u.p&&ps.indexOf(u.p)===-1)ps.push(u.p)});var nm=ps.map(function(c){return (IC.names||{})[c]}).filter(Boolean);return nm.length===ps.length&&nm.length?nm.join(' и '):String(L[0].label||'').replace(/ (Москва|Дубай|RU|ENG)$/,'')}
@@ -503,10 +552,10 @@ $('file').onchange=function(){
   (function next(){var f=fs.pop();if(!f){toast('✓ Добавила');return}shrink(f,function(u){var tmp={id:'tmp'+Math.random(),img:u};TD().mine.unshift(tmp);render();
     run('gridAdd',[TOK,TD().cur,u.split(',')[1]],function(r){tmp.id=r.id;tmp.img=r.img;next()})})})();
 };
-function load(uid){if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю ленту…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
+function load(uid){if(uid){try{localStorage.setItem('nv:fu',uid);localStorage.setItem('nv:fh','0')}catch(e){}}if(!MEM[uid]){var m0=memGet(uid);if(m0)MEM[uid]=m0}if(MEM[uid]){D=MEM[uid];render();window.scrollTo(0,0);fresh(uid);return}$('app').innerHTML='<div class="ld">Собираю ленту…</div>';run('gridData',[TOK,uid],function(r){D=r||{err:'Пусто'};if(!D.err){MEM[D.cur]=D;memSet(D)}render();window.scrollTo(0,0)})}
 function fresh(uid){run('gridData',[TOK,uid],function(r){if(!r||r.err)return;MEM[r.cur]=r;memSet(r);if(D.cur!==r.cur||BUSY||$('sh').classList.contains('on')||Date.now()-(window._dragEnd||0)<3000)return;var a=JSON.stringify([D.posts,D.mine,D.prof,D.units]),b=JSON.stringify([r.posts,r.mine,r.prof,r.units]);D=r;if(a!==b)render()})}
 window.onerror=function(m){var a=$('app');if(a&&/Собираю/.test(a.textContent))a.innerHTML='<div class="err">❗ '+esc(m)+'</div>'};
-var FEED0=0;function feedStart(){if(FEED0)return;FEED0=1;if(D.boot)load(SP&&/^p_/.test(SP)?'':'');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}}
+var FEED0=0;function feedStart(){if(FEED0)return;FEED0=1;if(SP&&/^p_/.test(SP))FHOME=0;else if(!FHOME){var fu='';try{fu=localStorage.getItem('nv:fu')||''}catch(e){}if(fu&&(D.boot||fu!==D.cur)){load(fu);return}}if(D.boot)load(SP&&/^p_/.test(SP)?'':'');else{render();MEM[D.cur]=D;fresh(SP?'':D.cur)}}
 /* v2261: каркас Navisuale — разделы, вход в браузере, задачи из базы */
 /* v2265: мгновенно — прошлый экран из памяти телефона сразу, свежий сверху через секунду */
 function hkey(){return 'nv:h:'+VIEW+':'+(VIEW==='day'?DAYTAB:VIEW==='arch'?'':(BOARD||stored('nv:board')||'all')+(SHOWA?':a':''))}
@@ -521,12 +570,12 @@ var TITLES={day:'Сегодня',tasks:'Задачи',feed:'Лента',eywa:'Э
 function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function nav(){$('nav').innerHTML=['day','tasks','feed','eywa'].map(function(v){return '<div class="nv'+(v===VIEW?' on':'')+'" data-v="'+v+'">'+ICO[v]+TITLES[v]+'</div>'}).join('');
-  Array.prototype.forEach.call($('nav').querySelectorAll('.nv'),function(n){n.onclick=function(){var v=n.getAttribute('data-v');if(v==='tasks'){BOARD=null;SHOWA=0;store('nv:board',null)}go(v)}})}   /* v2289: «Задачи» в меню — всегда общий список досок */
+  Array.prototype.forEach.call($('nav').querySelectorAll('.nv'),function(n){n.onclick=function(){var v=n.getAttribute('data-v');if(v==='tasks'){BOARD=null;SHOWA=0;store('nv:board',null)}if(v==='feed'){FHOME=1;try{localStorage.setItem('nv:fh','1')}catch(e){}}go(v);if(v==='feed'&&D&&D.units)render()}})}   /* v2289: «Задачи» в меню — всегда общий список досок */
 function drawer(o){$('side').classList.toggle('open',!!o);$('dbg').classList.toggle('open',!!o)}
 function meLine(){var n=TEST?TEST.name:(SB&&SB.name)||stored('nv:name')||'';$('me').innerHTML=n?(IC.me?'<img class="ava" src="'+IC.me+'" alt="">':'<span></span>')+esc(n):''}
 /* v2265: иконки проектов — фото рабочих чатов Telegram, моё фото; названия проектов от Эйвы; в памяти телефона на день */
 var IC={p:{},names:{},me:''};try{var ic0=JSON.parse(localStorage.getItem('nv:ic')||'null');if(ic0&&ic0.p)IC=ic0}catch(e){}
-function icLoad(){if(IC.t&&Date.now()-IC.t<(Object.keys(IC.ppl||{}).length>2?864e5:36e5)&&IC.v===2)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView()})}
+function icLoad(){if(IC.t&&Date.now()-IC.t<(Object.keys(IC.ppl||{}).length>2?864e5:36e5)&&IC.v===3)return;if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView();if(VIEW==='arch'&&ARCH)archView()})}
 function icH(code,lbl){var u=code&&IC.p[code];if(u)return '<img class="pi" src="'+u+'" alt="">';var t=String(lbl||code||'?').replace(/[^A-Za-zА-Яа-яЁё0-9]/g,'').charAt(0).toUpperCase();return '<i class="pi">'+esc(t)+'</i>'}
 function bCode(b){return (b&&b.codes&&b.codes[0])||''}
 function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch');drawer(0);closeCard();nav();$('mtitle').classList.remove('pills');$('mtitle').textContent=TITLES[v];
@@ -539,7 +588,7 @@ function go(v){VIEW=v;store('nv:view',v);document.body.classList.toggle('lt',v==
 function sideList(){var h='';
   if(VIEW==='feed'||(VIEW==='eywa'&&!BOARDS)){if(!D||!D.units)return;$('plh').textContent='ПРОЕКТЫ';var G={},GO=[];D.units.forEach(function(u){var k=gk(u);if(!G[k]){G[k]=[];GO.push(k)}G[k].push(u)});var cg=gk((D.units||[]).filter(function(u){return u.id===D.cur})[0]);
     h=GO.map(function(k){var L=G[k],u=L[0];return '<div class="pj'+(k===cg&&VIEW==='feed'?' on':'')+'" data-u="'+esc(u.id)+'">'+icH(u.p,u.label)+'<span class="pn9">'+esc(gName(L))+'</span></div>'}).join('');   /* v2282: одна строка на проект (части и проекты с общей доской вместе) */$('plist').innerHTML=h;
-    Array.prototype.forEach.call($('plist').querySelectorAll('.pj'),function(x){x.onclick=function(){drawer(0);var id=x.getAttribute('data-u');if(VIEW!=='feed'){var was=D.cur;go('feed');if(id!==was)load(id);return}if(id!==D.cur)load(id)}});return}
+    Array.prototype.forEach.call($('plist').querySelectorAll('.pj'),function(x){x.onclick=function(){drawer(0);var id=x.getAttribute('data-u'),hm=FHOME;FHOME=0;if(VIEW!=='feed'){var was=D.cur;go('feed');if(id!==was)load(id);return}if(id!==D.cur)load(id);else if(hm){render();window.scrollTo(0,0)}}});return}
   if(!BOARDS)return;$('plh').textContent='ПРОЕКТЫ';
   var row=function(b){return '<div class="pj'+(VIEW==='tasks'&&BOARD===b.id?' on':'')+'" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<span class="pn9">'+esc(bName(b))+'</span>'+(ODUE[b.id]?'<b>'+ODUE[b.id]+'</b>':'')+'</div>'},srt=function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||bName(a).localeCompare(bName(b),'ru')};
   var pr=BOARDS.filter(function(b){return b.codes&&b.codes.length}).sort(srt),ag=BOARDS.filter(function(b){return !(b.codes&&b.codes.length)}).sort(srt);
@@ -607,7 +656,7 @@ function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link
   run('today',[null],function(x){if(!x||x.err)return;TODAY=x;try{localStorage.setItem('nv:today',JSON.stringify(x))}catch(e){}draw()})}
 /* Доски */
 function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=b0}
-  if(!BOARD||!bAny(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">Выбери доску проекта</div></div></div><div class="bgrid">'+BOARDS.slice().sort(function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||(b.codes&&b.codes.length?1:0)-(a.codes&&a.codes.length?1:0)||bName(a).localeCompare(bName(b),'ru')}).map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span>без просрочек</span>')+'</div>'}).join('')+'</div>';
+  if(!BOARD||!bAny(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">'+BOARDS.length+' '+pl(BOARDS.length,['доска','доски','досок'])+(function(){var k=BOARDS.filter(function(b){return ODUE[b.id]}).length;return k?', на '+k+' есть просрочки':''})()+'</div></div></div><div class="bgrid ql">'+BOARDS.slice().sort(function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||(b.codes&&b.codes.length?1:0)-(a.codes&&a.codes.length?1:0)||bName(a).localeCompare(bName(b),'ru')}).map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span class="mu9">без просрочек</span>')+'</div>'}).join('')+'</div>';
     $('tk').innerHTML=h;keepScreen();Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');store('nv:board',BOARD);sideList();showCached();tasksView()}});return}
   var b=bAny(BOARD),closedB=!bById(BOARD),all=closedB||SHOWA;$('mtitle').textContent=bName(b);sideList();
   /* v2270: быстрая и чёткая смена доски — колонки и задачи грузятся одновременно, рисуется только последняя выбранная доска */
@@ -620,8 +669,11 @@ function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=
       ls.forEach(function(l){var lt=ts.filter(function(t){return l.id==='__'?!lid[t.list_id]:t.list_id===l.id});lt=lt.filter(isLate).concat(lt.filter(function(t){return !isLate(t)}));if(all&&!lt.length&&l.archived)return;h+='<div class="col'+(l.archived?' arcl':'')+'" data-l="'+esc(l.id)+'"><div class="colh"><b class="cn"'+(!closedB&&l.id!=='__'&&!l.archived?' title="Нажми, чтобы переименовать"':'')+'>'+esc(l.name)+'</b>'+(l.archived?' <em>архив</em>':'')+'<span>'+lt.length+'</span></div>'+lt.map(function(t){return tcH(t,false)}).join('')+'</div>'});
       $('tk').innerHTML=h+'</div>';bindTc($('tk'));Array.prototype.forEach.call($('tk').querySelectorAll('.odi'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}});keepScreen();if(!closedB)dragBoard();$('allb').onclick=function(){BOARD=null;SHOWA=0;store('nv:board',null);if(closedB)return go('arch');sideList();tasksView()};if($('arcb'))$('arcb').onclick=function(){SHOWA=SHOWA?0:1;showCached();tasksView()}};sbq(LQ,function(x){pls=x||[];go2()});sbq(TQ,function(x){pts=x||[];go2()})}
 /* v2267: архив руководителя — закрытые доски Trello целиком (колонки, задачи, чек-листы, вложения, комментарии) */
-function archView(){var A=(ARCH||[]).slice().sort(function(a,b){return bName(a).localeCompare(bName(b),'ru')});$('mtitle').textContent='Архив';
-  var h='<div class="vh"><div><h1>Архив</h1><div class="sub">Закрытые доски Trello — '+A.length+', всё перенесено</div></div></div><div class="bgrid">'+A.map(function(b){return '<div class="bc arcbc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b><span>закрыта</span></div>'}).join('')+'</div>';
+/* v2294: «Архив» по годам закрытия (вариант 2 руководителя), месяц справа */
+function archView(){var BC=IC.bclosed||{},dt=function(b){return BC[b.id]||BC[b.trello_id]||''},A=(ARCH||[]).slice().sort(function(a,b){return (dt(b)||'0').localeCompare(dt(a)||'0')||bName(a).localeCompare(bName(b),'ru')});$('mtitle').textContent='Архив';
+  var MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],cur=null,rows='';
+  A.forEach(function(b){var d=dt(b),y=d?d.slice(0,4):'Без даты';if(y!==cur){cur=y;rows+='<div class="ygh">'+y+'</div>'}rows+='<div class="bc arcbc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b><span class="mu9">'+(d?MN[+d.slice(5,7)-1]:'')+'</span></div>'});
+  var h='<div class="vh"><div><h1>Архив</h1><div class="sub">Закрытые доски Trello — '+A.length+', всё перенесено</div></div></div><div class="bgrid ql">'+rows+'</div>';
   if(!A.length)h+='<div class="empty">Закрытых досок нет</div>';$('tk').innerHTML=h;keepScreen();
   Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');SHOWA=0;store('nv:board',BOARD);VIEW='tasks';store('nv:view','tasks');nav();tasksView()}})}
 /* v2267: карточка — ссылки доски (таблица КП, сайт, соцсети) и перенос срока */
@@ -633,6 +685,9 @@ function cardLinks(t){var tx=String((t.title||'')+' '+(t.descr||'')).toLowerCase
     var k=/docs\.google\.com\/spreadsheets/.test(h)?'tab':/instagram\.com/.test(h)?'ig':/t\.me|vk\.com|youtube|tiktok|rutube|dzen|tenchat|facebook|max\.ru|trello\.com|docs\.google|drive\.google/.test(h)?'':'site';if(k&&want[k])u.push(h)});
   if(!u.length)return;$('cpl').innerHTML='<div class="sl">Ссылки</div><div class="lks">'+u.map(function(x){return lkH(esc(x))}).join('')+'</div>'},1)},1)}
 function mskDay(off){var d=new Date(Date.now()+off*864e5);return d.toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'})}
+function mskDayOf(iso){return new Date(iso).toLocaleDateString('sv-SE',{timeZone:'Europe/Moscow'})}
+function dueSet(t,day){if(!day)return;var hm=t.due?new Date(t.due).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}):'12:00',iso=new Date(day+'T'+hm+':00+03:00').toISOString();toast('Переношу…',15000);
+  run('taskDo',[TOK,'due',{id:t.id,due:iso}],function(r){toast('✓ Перенесла на '+dueTxt(iso));if(VIEW==='day')dayView();else if(VIEW==='tasks'&&BOARD)tasksView();openCard(t.id)})}
 function moveBox(t){var bx=$('mv');if(!bx)return;if(bx.innerHTML){bx.innerHTML='';return}
   var hm=t.due?new Date(t.due).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}):'12:00',wd=new Date(mskDay(0)+'T12:00:00+03:00').getDay(),fr=((5-wd+7)%7)||7;
   var opt=[['Завтра',1],['Послезавтра',2],['Пятница',fr],['Через неделю',7]];
@@ -684,8 +739,11 @@ var DRAGS=[],DRAGT=0;function dragBoard(){DRAGS.forEach(function(x){try{x.destro
 function closeCard(){CARD=null;$('cp').classList.remove('on');document.body.classList.remove('cpo');Array.prototype.forEach.call(document.querySelectorAll('.tc.sel'),function(x){x.classList.remove('sel')})}
 function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelectorAll('.tc'),function(x){x.classList.toggle('sel',x.getAttribute('data-t')===id)});
   $('cpb').innerHTML='<div class="ld">Открываю…</div>';$('cpf').innerHTML='';$('cp').classList.add('on');document.body.classList.add('cpo');
-  sbq('tasks?select=*&id=eq.'+id,function(r){var t=(r||[])[0];if(!t){$('cpb').innerHTML='<div class="empty">Задачу не нашла</div>';return}
-    sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(ck){sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(cm){sbq('files?select=name,url&task_id=eq.'+id,function(fl){
+  /* v2298: карточка открывается быстрее — четыре запроса к базе одновременно, а не по очереди; база ещё не готова — сначала вход */
+  var go4=function(){var R={},n=0,done=function(k,v){R[k]=v;if(++n<4)return;var r=R.t,ck=R.c,cm=R.m,fl=R.f;var t=(r||[])[0];if(!t){if(CARD===id)$('cpb').innerHTML='<div class="empty">Задачу не нашла</div>';return}cardDraw(t,ck,cm,fl)};
+    sbq('tasks?select=*&id=eq.'+id,function(v){done('t',v)},1);sbq('checks?select=id,text,done&task_id=eq.'+id+'&order=pos',function(v){done('c',v)},1);sbq('comments?select=author,text,created_at&task_id=eq.'+id+'&order=created_at',function(v){done('m',v)},1);sbq('files?select=name,url&task_id=eq.'+id,function(v){done('f',v)},1)};
+  if(SB)go4();else sbReady(go4);
+  function cardDraw(t,ck,cm,fl){{{
       if(CARD!==id)return;ck=ck||[];cm=cm||[];fl=fl||[];var b=bAny(t.board),dn=ck.filter(function(c){return c.done}).length;
       var h='<div class="sub" style="margin:0">'+esc(b?bName(b):'')+'</div><div class="cpt'+(String(t.title||'').length>70?' long':'')+'"'+(t.archived||/https?:\/\//.test(t.title||'')?'':' title="Нажми, чтобы переименовать"')+'>'+linkify(esc(t.title))+'</div><div class="rows">'+
         ''+(t.archived||t.is_link?'<div class="rw"><span>Исполнитель</span><div>'+esc(who(t)||'—')+'</div></div>':'')+'<div class="rw'+(t.archived||t.is_link||t.done?'':' ed')+'" id="rdue"><span>Срок</span><div>'+(t.due?esc(dueTxt(t.due)):'Поставить срок')+'</div></div><div class="rw'+(t.archived||t.is_link?'':' ed')+'" id="rst"><span>Статус</span><div id="cst">'+(t.done?'✓ Сделано':(function(x){return (x[2]?'<i class="sti" style="background:'+x[2]+'"></i>':'')+x[1]})(stOf(t)))+'</div></div></div><div id="pk"></div><div id="fcs"></div>'+(t.is_link||t.archived?'':'<div class="mv" id="mv"></div>')+'<div id="cpl"></div>';
@@ -696,11 +754,12 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
         '<div class="cin"><textarea id="cmt" placeholder="Написать комментарий"></textarea><span class="b p" id="cms">→</span></div>';
       $('cpb').innerHTML=h;cardLinks(t);cardEdit(t);
       $('cpf').innerHTML=(t.trello_id&&!/^app-/.test(t.trello_id)?'<a class="b" href="https://trello.com/c/'+esc(t.trello_id)+'" target="_blank" rel="noopener">Trello</a>':'')+(t.is_link?'':'<span class="b p" id="cdn">Сохранить</span>');
-      if($('rdue')&&/ ed/.test($('rdue').className))$('rdue').onclick=function(){moveBox(t)};
+      if($('rdue')&&/ ed/.test($('rdue').className)){var rd=$('rdue');rd.style.position='relative';rd.insertAdjacentHTML('beforeend','<input type="date" class="dueov" id="mvi" min="'+mskDay(0)+'"'+(t.due?' value="'+mskDayOf(t.due)+'"':'')+'>');$('mvi').onchange=function(){dueSet(t,this.value)};
+        if(!('ontouchstart' in window))rd.onclick=function(e){if(e.target.id==='mvi')return;try{$('mvi').showPicker()}catch(er){$('mvi').focus()}}}   /* v2299: «Срок» — сразу календарь, без блока «Новый срок» (руководитель 15.12.2026) */
       if($('cdn'))$('cdn').onclick=function(){var v=$('cmt')&&$('cmt').value.trim();if(v){toast('Сохраняю…',15000);run('taskDo',[TOK,'comment',{id:id,text:v}],function(){toast('✓ Сохранено');closeCard()});return}closeCard()};   /* v2273: «Сохранить» — правки уже сохранены, недописанный комментарий отправляется, карточка закрывается */
       Array.prototype.forEach.call($('cpb').querySelectorAll('.ci'),function(x){x.onclick=function(){x.classList.toggle('d');run('taskDo',[TOK,'check',{id:id,cid:x.getAttribute('data-k')}],function(r){if(r&&r.err)x.classList.toggle('d')})}});
       $('cms').onclick=function(){var v=$('cmt').value.trim();if(!v)return;$('cmt').value='';toast('Отправляю…',15000);run('taskDo',[TOK,'comment',{id:id,text:v}],function(){toast('✓ Комментарий добавила');openCard(id)})}
-    },1)},1)},1)})}
+    }}}}
 function linkify(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--li)">$1</a>')}
 /* вход в браузере */
 function loginScreen(){document.body.innerHTML='<div class="lgn"><div class="orb"></div><h1>Navisuale</h1><p>Вся работа в одном пространстве</p><button class="lgb" id="lgb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9 14l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9 14Z"/></svg>Войти через Telegram</button><div class="lgs" id="lgs"></div><div class="lgalt" id="lgalt">Войти по номеру телефона</div><div id="tgw"></div></div>';
@@ -751,7 +810,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2292';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2299';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
