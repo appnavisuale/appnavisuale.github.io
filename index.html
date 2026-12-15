@@ -569,7 +569,7 @@ body.lt .tc a.lk2,body.lt .tc a.lk2 .lkt b{color:#0C2F29!important}body.lt .tc a
 .lg2 #tgw{text-align:center;margin-top:12px}
 
 /* v2366 (руководитель 15.12.2026): на телефоне без верхней шапки — фон сливается с шапкой Telegram; внизу тёмная панель (вариант 1), колокольчик справа вверху */
-#bnav,#tbar,#tava{display:none}.sti i.pi{background:#0C2F29;color:#fff}
+#bnav,#tbar,#tava,#ttop{display:none}.sti i.pi{background:#0C2F29;color:#fff}
 @media (max-width:699px){#mtop{display:none!important}
 #bnav{display:flex;position:fixed;z-index:20;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:56px;border-radius:28px;background:rgba(12,47,41,.95);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 24px rgba(0,0,0,.28);align-items:center;justify-content:space-between;padding:0 8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #bnav div{height:42px;min-width:44px;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:7px;color:rgba(255,255,255,.55);font-size:13.5px;cursor:pointer;transition:background .2s,color .2s}#bnav div.on{background:rgba(255,255,255,.12);color:#fff;padding:0 15px}
@@ -578,7 +578,7 @@ body:has(#cp.on) #bnav,body:has(#sh.on) #bnav,body:has(#side.open) #bnav{display
 #tbar{display:flex;gap:8px;position:fixed;z-index:19;top:10px;right:14px}#tbar span{position:relative;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.75);background:rgba(255,255,255,.07)}
 #tbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#tbar i{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#e05a6a}
 body.lt #tbar span{color:#0C2F29;background:rgba(12,47,41,.06)}body:has(#cp.on) #tbar{display:none}
-#tk .fbar{display:none!important}#app,#tk{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#main{padding-top:52px}#main .vh{padding:4px 16px 8px}#tava{display:flex;position:fixed;z-index:19;top:10px;left:14px;width:38px;height:38px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;background:#e8743b;color:#fff;font-weight:700;font-size:14px;cursor:pointer}#tava img{width:100%;height:100%;object-fit:cover}body:has(#cp.on) #tava{display:none}#main .vh h1{display:block!important;font-size:26px}#app .chips{top:0!important}}
+#tk .fbar{display:none!important}#app,#tk{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#main{padding-top:58px}#ttop{display:block;position:fixed;z-index:18;left:0;right:0;top:0;height:58px;background:var(--sp)}body.lt #ttop{background:#EEF4F1}body:has(#cp.on) #ttop{display:none}#main .vh{padding:4px 16px 8px}#tava{display:flex;position:fixed;z-index:19;top:10px;left:14px;width:38px;height:38px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;background:#e8743b;color:#fff;font-weight:700;font-size:14px;cursor:pointer}#tava img{width:100%;height:100%;object-fit:cover}body:has(#cp.on) #tava{display:none}#main .vh h1{display:block!important;font-size:26px}#app .chips{top:0!important}}
 .toast.pl9.fb9.bn9{background:#0C2F29!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}
 
 /* v2367 (руководитель 15.12.2026, вариант E «рассвет»): свет Эйвы — широкий мягкий свет поднимается снизу из-за панели и медленно дышит */
@@ -614,7 +614,7 @@ body:has(#cp.on) #eglow,body:has(#side.open) #eglow{display:none}}
 .fbar{left:calc(50% + 142px)!important}}
 </style></head>
 <body>
-<div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="tava"></div><div id="rail"></div>
+<div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
 <main id="main"><div id="mtop"><span id="burger" aria-label="Меню"><i></i><i></i><i></i></span><span class="mtw"><span id="mtitle">Navisuale</span><span id="msub"></span></span></div><div id="app"><div class="ld">Собираю ленту…</div></div><div id="tk" style="display:none"></div></main></div>
 <div id="cp"><div class="cpx" id="cpx">✕</div><div id="cpb"></div><div class="cpf" id="cpf"></div></div>
 <div class="toast" id="toast"></div>
@@ -1311,7 +1311,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2371';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2372';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
