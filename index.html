@@ -473,7 +473,8 @@ body.lt .tc.late{background:#fff4f5!important;box-shadow:inset 3px 0 #d1495b,0 1
 body.lt .tc.sel{box-shadow:inset 3px 0 #5FD9AE,0 0 0 1.5px #2f9e6f!important}
 body.lt .tc .tdots{top:6px!important;bottom:auto!important;right:8px!important;color:#9db5ae!important;opacity:1!important}body.lt .tc .tdots:hover{background:rgba(12,47,41,.06)!important;color:#0C2F29!important}
 body.lt .tc .ckb{top:auto!important;bottom:11px!important;right:13px!important;width:20px!important;height:20px!important;border:1.5px solid #b5c6c0!important;background:none!important;animation:none}body.lt .tc .ckb.on{background:#2f9e6f!important;border-color:#2f9e6f!important}
-body.lt .tc.late .ckb{border:0!important;width:12px!important;height:12px!important;right:17px!important;bottom:15px!important;background:#e05468!important;box-shadow:0 0 10px 4px rgba(209,73,91,.3);animation:eyb 3.6s ease-in-out infinite}
+body.lt .tc.late .ckb{border:0!important;width:22px!important;height:22px!important;right:12px!important;bottom:10px!important;background:radial-gradient(closest-side,rgba(222,98,114,.9),rgba(222,98,114,.38) 48%,rgba(226,110,124,0))!important;box-shadow:none;animation:eybs 5.5s ease-in-out infinite}
+@keyframes eybs{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.05);opacity:1}}   /* v2340: мягче — светлее, без яркой середины, медленнее */
 body.lt .tc.late .ckb:hover{animation:none;background:none!important;border:1.5px solid #d1495b!important;width:20px!important;height:20px!important;right:13px!important;bottom:11px!important;box-shadow:none}
 .fbar{position:fixed;z-index:8;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid rgba(12,47,41,.1);border-radius:30px;padding:6px 12px;box-shadow:0 6px 20px rgba(12,47,41,.15)}
 .fbar span{min-width:64px;display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:#55706a;gap:2px;cursor:pointer;padding:2px 4px}.fbar span b{font-size:17px;font-weight:400;color:#0C2F29;line-height:1}.fbar span.on b,.fbar span.on{color:#2f9e6f}
@@ -954,7 +955,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2339';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2340';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
