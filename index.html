@@ -511,6 +511,21 @@ body.lt .tc.late .ckb:hover{animation:none;background:none!important;border:1.5p
 .sp .r9{padding:11px 0;border-top:1px solid rgba(12,47,41,.08);font-size:14px;line-height:1.4;cursor:pointer;display:flex;gap:10px}.sp .r9:first-of-type{border-top:0}.sp .r9 em{font-style:normal;color:#9db5ae;font-size:12px;white-space:nowrap;margin-left:auto}.sp .r9 small{display:block;color:#7a918b;font-size:12px;margin-top:2px}.sp .r9.nw:before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#2f9e6f;margin-top:7px}.sp .r9.ld{color:#b13a4b}
 .sp .o9{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid rgba(12,47,41,.08);font-size:14px;cursor:pointer}.sp .o9 i{font-style:normal;color:#2f9e6f}.sp .lb9{font-size:11px;letter-spacing:.04em;color:#7a918b;margin:16px 0 4px;text-transform:uppercase}.sp .mb9{display:flex;flex-wrap:wrap;gap:6px}.sp .mb9 span{background:#EEF4F1;border-radius:3px;padding:5px 10px;font-size:13px}
 .sp a.bt9{display:block;text-align:center;margin-top:18px;padding:11px;border-radius:3px;background:#b8e07a;color:#0C2F29;text-decoration:none;font-size:14px}
+/* v2351: вход — «Тихий минимал», стекло с огоньком Эйвы (руководитель 15.12.2026) */
+.lgn.lg2{display:block;text-align:left;padding:0;background:#0a201c}
+.lg2 .lgl{position:absolute;width:130vmin;height:130vmin;max-width:900px;max-height:900px;left:-28vmin;top:-38vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(95,217,174,.30),rgba(95,217,174,.12) 45%,rgba(95,217,174,0));filter:blur(30px);pointer-events:none;animation:lgbr 9s ease-in-out infinite}
+@keyframes lgbr{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.lg2 .lgw{position:absolute;left:0;right:0;bottom:0;padding:0 28px calc(40px + env(safe-area-inset-bottom));max-width:460px}
+@media (min-width:700px){.lg2 .lgw{left:50%;transform:translateX(-50%);padding-bottom:14vh}}
+.lg2 h1{font-size:clamp(46px,11vw,64px)!important;font-weight:200!important;letter-spacing:-.01em!important;line-height:1;margin:0;color:#fff}
+.lg2 p{color:rgba(255,255,255,.6)!important;font-size:15px!important;line-height:1.5;margin:14px 0 46px!important;font-weight:300}
+.lg2 .lgb{display:flex;width:100%;justify-content:space-between;align-items:center;padding:17px 20px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:3px;color:#fff;font-weight:300;font-size:15px;box-shadow:none;letter-spacing:.01em}
+.lg2 .lgb:hover,.lg2 .lgb:active{background:rgba(255,255,255,.11);box-shadow:none}
+.lg2 .lgf{width:14px;height:14px;border-radius:50%;flex:none;background:radial-gradient(closest-side,#5FD9AE,rgba(95,217,174,.35) 60%,rgba(95,217,174,0));box-shadow:0 0 18px rgba(95,217,174,.7);animation:lgfo 3.5s ease-in-out infinite}
+@keyframes lgfo{0%,100%{opacity:.75}50%{opacity:1}}
+.lg2 .lgs{color:rgba(255,255,255,.7);font-size:13px;margin-top:12px;min-height:0;text-align:center}.lg2 .lgs a{color:#5FD9AE}
+.lg2 .lgalt{color:rgba(255,255,255,.5);font-size:13px;text-align:center;margin-top:16px;cursor:pointer;text-transform:none;letter-spacing:0}
+.lg2 #tgw{text-align:center;margin-top:12px}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div>
@@ -1015,7 +1030,7 @@ function openCard(id){CARD=id;Array.prototype.forEach.call(document.querySelecto
     }}}}
 function linkify(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--li)">$1</a>')}
 /* вход в браузере */
-function loginScreen(){document.body.innerHTML='<div class="lgn"><div class="orb"></div><h1>Navisuale</h1><p>Вся работа в одном пространстве</p><button class="lgb" id="lgb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9 14l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9 14Z"/></svg>Войти через Telegram</button><div class="lgs" id="lgs"></div><div class="lgalt" id="lgalt">Войти по номеру телефона</div><div id="tgw"></div></div>';
+function loginScreen(){document.body.innerHTML='<div class="lgn lg2"><div class="lgl"></div><div class="lgw"><h1>Navisuale</h1><p>Задачи, лента и Эйва — вся работа агентства в одном месте</p><button class="lgb" id="lgb"><span>Войти через Telegram</span><i class="lgf"></i></button><div class="lgs" id="lgs"></div><div class="lgalt" id="lgalt">Войти по номеру телефона</div><div id="tgw"></div></div></div>';
   $('lgb').onclick=webGo;$('lgalt').onclick=function(){$('lgalt').style.display='none';var sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';sc.setAttribute('data-telegram-login','navisuale_tasks_bot');sc.setAttribute('data-size','large');sc.setAttribute('data-radius','3');sc.setAttribute('data-onauth','onTgAuth(user)');sc.setAttribute('data-request-access','write');$('tgw').appendChild(sc)}}
 function onTgAuth(u){fetch(API+'?api=grid',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'webLogin',args:[u]})}).then(function(r){return r.json()}).then(function(x){if(!x||x.err){alert((x&&x.err)||'Не получилось войти');return}webIn(x)}).catch(function(){alert('Нет связи, попробуй ещё раз')})}
 function webIn(x){store('nv:t',x.t);store('nv:name',x.name||'');location.replace(location.pathname)}
@@ -1066,7 +1081,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2350';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2351';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
