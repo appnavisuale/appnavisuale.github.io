@@ -495,7 +495,8 @@ body.lt .tc a.lk2,body.lt .tc a.lk2 .lkt b{color:#0C2F29!important}body.lt .tc a
 .toast.pl9.dk{background:#0C2F29!important;color:#fff!important}.toast.pl9.li{background:#fff!important;color:#0C2F29!important}
 .toast.pl9 .pk9{color:#5FD9AE;font-size:13px}.toast.pl9.li .pk9{color:#2f9e6f}.toast.pl9.bad .pk9{color:#e07a8a}.toast.pl9 .pt9{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.pl9 .undo{margin-left:6px!important;font-size:13.5px}.toast.pl9.li .undo{color:#2f9e6f!important}
-.toast.pl9.up9{bottom:calc(94px + env(safe-area-inset-bottom))!important}.bd9{background:#dff3ea!important;border-color:#dff3ea!important;color:#2f9e6f!important}
+.toast.pl9.up9{bottom:calc(94px + env(safe-area-inset-bottom))!important}.toast.pl9.fb9{bottom:auto!important;transform:none!important;justify-content:center;background:#fff!important;color:#0C2F29!important;border:1px solid rgba(12,47,41,.1)!important;border-radius:30px!important;box-shadow:0 6px 20px rgba(12,47,41,.15)!important;max-width:none!important;padding:0 18px!important;box-sizing:border-box;font-size:14px!important}.toast.pl9.fb9.on{transform:none!important}.toast.pl9.fb9 .pk9{color:#2f9e6f}.toast.pl9.fb9.bad .pk9{color:#d1495b}.toast.pl9.fb9 .undo{color:#2f9e6f!important}
+.bd9{background:#dff3ea!important;border-color:#dff3ea!important;color:#2f9e6f!important}
 /* v2357: главный экран руководителя */
 .ds9{max-width:640px;padding:18px 22px 120px;color:#fff}.ds9 .dsd{font-size:13px;color:rgba(255,255,255,.5)}
 .ds9 .dsg{font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.45);font-weight:600;margin:24px 0 9px;text-transform:uppercase;display:flex;justify-content:space-between}.ds9 .dsg b{font-weight:600;color:rgba(255,255,255,.8);letter-spacing:.04em}
@@ -582,8 +583,11 @@ function pl(n,f){n=Math.abs(n)%100;var a=n%10;return n>10&&n<20?f[2]:a>1&&a<5?f[
 function num(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
 /* v2315: уведомление — крупная плашка снизу со светом Эйвы и полосой времени (вариант 3 руководителя) */
 function toastDraw(t,ms,undo){var e=$('toast'),bad=/^❗/.test(t);t=String(t).replace(/^[✓❗]\s*/,'');   /* v2358: пилюля внизу (вариант 1 руководителя) — без полоски, тает сама; на светлых экранах тёмная, на тёмных светлая */
-  e.className='toast pl9'+(document.querySelector('#tk .fbar')&&$('tk').style.display!=='none'?' up9':'')+(bad?' bad':'')+(document.body.classList.contains('lt')&&!($('cp')&&$('cp').classList.contains('on'))?' dk':' li');e.innerHTML='<span class="pk9">'+(bad?'❗':'✓')+'</span><span class="pt9">'+esc(t)+'</span>'+(undo?'<span class="undo">Вернуть</span>':'');
-  void e.offsetWidth;e.classList.add('on');if(undo)e.querySelector('.undo').onclick=function(){undo();e.classList.remove('on')};clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},Math.min(ms||2200,undo?6000:bad?5000:2400))}
+  var fb=document.querySelector('#tk .fbar'),onFb=fb&&$('tk').style.display!=='none'&&fb.getClientRects().length>0&&!($('cp')&&$('cp').classList.contains('on'));   /* v2359 (руководитель 15.12.2026): где есть нижняя панель — сообщение ровно на её месте и её размера, панель на это время прячется */
+  e.className='toast pl9'+(onFb?' fb9':'')+(bad?' bad':'')+(!onFb&&document.body.classList.contains('lt')&&!($('cp')&&$('cp').classList.contains('on'))?' dk':onFb?'':' li');
+  ['left','top','width','height'].forEach(function(k){e.style.removeProperty(k)});if(onFb){var r=fb.getBoundingClientRect();['left','top','width','height'].forEach(function(k){e.style.setProperty(k,r[k]+'px','important')});fb.style.transition='opacity .2s';fb.style.opacity='0'}
+  e.innerHTML='<span class="pk9">'+(bad?'❗':'✓')+'</span><span class="pt9">'+esc(t)+'</span>'+(undo?'<span class="undo">Вернуть</span>':'');
+  void e.offsetWidth;e.classList.add('on');var hide=function(){e.classList.remove('on');var f=document.querySelector('#tk .fbar');if(f)f.style.opacity=''};if(undo)e.querySelector('.undo').onclick=function(){undo();hide()};clearTimeout(e._t);e._t=setTimeout(hide,Math.min(ms||2200,undo?6000:bad?5000:2400))}
 /* v2358: ответ прямо на кнопке (вариант 3 руководителя) — «Сохраняю…», «✓ Сохранено» на 2 секунды, потом снова как было */
 function btnDone(el,txt){if(!el)return;var o=el.getAttribute('data-o')||el.textContent;el.setAttribute('data-o',o);el.textContent='✓ '+(txt||'Готово');el.classList.add('bd9');clearTimeout(el._t);el._t=setTimeout(function(){el.textContent=o;el.classList.remove('bd9')},2000)}
 function toast(t,ms){toastDraw(t,ms||3200)}
@@ -1157,7 +1161,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2358';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2359';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
