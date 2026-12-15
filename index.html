@@ -577,6 +577,12 @@ body.lt .tc a.lk2,body.lt .tc a.lk2 .lkt b{color:#0C2F29!important}body.lt .tc a
 #bnav{display:flex;position:fixed;z-index:20;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:56px;border-radius:28px;background:rgba(12,47,41,.95);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 24px rgba(0,0,0,.28);align-items:center;justify-content:space-between;padding:0 8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #bnav div{height:42px;min-width:44px;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:7px;color:rgba(255,255,255,.55);font-size:13.5px;cursor:pointer;transition:background .2s,color .2s}#bnav div.on{background:rgba(255,255,255,.12);color:#fff}
 /* 2386 (руководитель 15.12.2026): в панели только иконки, кнопки одной ширины — при переключении ничего не сдвигается */
+/* 2462 (руководитель 15.12.2026, «внизу всё наезжает друг на друга»): при открытом листе, календаре или карточке сообщение — сверху, ничего не перекрывает */
+.toast.pl9.tp9{bottom:auto!important;top:calc(14px + env(safe-area-inset-top))!important;transform:translate(-50%,-14px)!important;z-index:60!important}.toast.pl9.tp9.on{transform:translate(-50%,0)!important}
+body:has(.sh9) #bnav,body:has(#npop.nsheet) #bnav{opacity:0;pointer-events:none}
+#bnav{transition:opacity .2s}
+.sh9 .sp{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+@media (min-width:700px){.toast{bottom:24px!important}}
 #bnav{justify-content:space-around}input,textarea,select{font-size:16px!important}body.kbo #bnav,body.kbo #eglow{display:none!important}#bnav div{width:52px;min-width:52px;flex:none;padding:0}
 #bnav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 body:has(#cp.on) #bnav,body:has(#sh.on) #bnav,body:has(#side.open) #bnav{display:none}
@@ -701,8 +707,8 @@ function pl(n,f){n=Math.abs(n)%100;var a=n%10;return n>10&&n<20?f[2]:a>1&&a<5?f[
 function num(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
 /* v2315: уведомление — крупная плашка снизу со светом Эйвы и полосой времени (вариант 3 руководителя) */
 function toastDraw(t,ms,undo){var e=$('toast'),bad=/^❗/.test(t);t=String(t).replace(/^[✓❗]\s*/,'');t=t.replace(/\s*💎/g,'');   /* v2358: пилюля внизу (вариант 1 руководителя) — без полоски, тает сама; на светлых экранах тёмная, на тёмных светлая */
-  var bn9=$('bnav'),bnOn=bn9&&getComputedStyle(bn9).display!=='none',fb=bnOn?bn9:document.querySelector('#tk .fbar'),onFb=fb&&(bnOn||$('tk').style.display!=='none')&&fb.getClientRects().length>0&&!($('cp')&&$('cp').classList.contains('on'));   /* v2359 (руководитель 15.12.2026): где есть нижняя панель — сообщение ровно на её месте и её размера, панель на это время прячется */
-  e.className='toast pl9'+(onFb?' fb9'+(bnOn?' bn9':''):'')+(bad?' bad':'')+(!onFb&&document.body.classList.contains('lt')&&!($('cp')&&$('cp').classList.contains('on'))?' dk':onFb?'':' li');
+  var bn9=$('bnav'),bnOn=bn9&&getComputedStyle(bn9).display!=='none',fb=bnOn?bn9:document.querySelector('#tk .fbar'),onFb=fb&&(bnOn||$('tk').style.display!=='none')&&fb.getClientRects().length>0&&!($('cp')&&$('cp').classList.contains('on'));var top9=!!document.querySelector('.sh9,#npop')||!!($('cp')&&$('cp').classList.contains('on'));if(top9)onFb=false;   /* v2359 (руководитель 15.12.2026): где есть нижняя панель — сообщение ровно на её месте и её размера, панель на это время прячется */
+  e.className='toast pl9'+(top9?' tp9':'')+(onFb?' fb9'+(bnOn?' bn9':''):'')+(bad?' bad':'')+(!onFb&&document.body.classList.contains('lt')&&!($('cp')&&$('cp').classList.contains('on'))?' dk':onFb?'':' li');
   ['left','top','width','height'].forEach(function(k){e.style.removeProperty(k)});if(onFb){var r=fb.getBoundingClientRect();['left','top','width','height'].forEach(function(k){e.style.setProperty(k,r[k]+'px','important')});fb.style.transition='opacity .2s';fb.style.opacity='0'}
   e.innerHTML='<span class="pk9">'+(bad?'❗':'✓')+'</span><span class="pt9">'+esc(t)+'</span>'+(undo?'<span class="undo">Вернуть</span>':'');
   void e.offsetWidth;e.classList.add('on');var hide=function(){e.classList.remove('on');[document.querySelector('#tk .fbar'),$('bnav')].forEach(function(f){if(f)f.style.opacity=''})};if(undo)e.querySelector('.undo').onclick=function(){undo();hide()};clearTimeout(e._t);e._t=setTimeout(hide,Math.min(ms||2200,undo?6000:bad?5000:2400))}
@@ -1638,7 +1644,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2461';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2462';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
