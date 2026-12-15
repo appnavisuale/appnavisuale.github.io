@@ -478,6 +478,8 @@ body.lt .tc.late .ckb{border:0!important;width:22px!important;height:22px!import
 body.lt .tc.late .ckb:hover{animation:none;background:none!important;border:1.5px solid #d1495b!important;width:20px!important;height:20px!important;right:13px!important;bottom:11px!important;box-shadow:none}
 .fbar{position:fixed;z-index:8;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid rgba(12,47,41,.1);border-radius:30px;padding:6px 12px;box-shadow:0 6px 20px rgba(12,47,41,.15)}
 .fbar span{min-width:64px;display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:#55706a;gap:2px;cursor:pointer;padding:2px 4px}.fbar span b{font-size:17px;font-weight:400;color:#0C2F29;line-height:1}.fbar span.on b,.fbar span.on{color:#2f9e6f}
+.arl .ntc{display:flex;gap:6px;margin:0 0 8px}.arl .ntc span{border:1px solid rgba(12,47,41,.14);border-radius:3px;padding:6px 12px;font-size:13px;cursor:pointer;background:#fff;color:#0C2F29}.arl .ntc span.on{background:#0C2F29;color:#fff;border-color:#0C2F29}
+.arl .nt9 .at9 b{font-weight:400}.arl .nt9 em{flex:none;align-self:flex-start;font-style:normal;color:#9db5ae;font-size:12px;white-space:nowrap;padding-top:2px}.arl .nt9.nw:before{content:'';flex:none;align-self:flex-start;margin-top:8px;width:6px;height:6px;border-radius:50%;background:#2f9e6f}.arl .nt9:not([data-t]){cursor:default}
 /* v2347: настройки доски */
 .bst .bsn{display:flex;gap:10px;align-items:center;padding:6px 0 4px}.bst .bsn input{flex:1;min-width:0;font:inherit;font-size:15px;color:#0C2F29;background:#fff;border:1px solid rgba(12,47,41,.14);border-radius:3px;padding:9px 12px;outline:none}.bst .bsn input:focus{border-color:#2f9e6f}
 .bst a.ar9{text-decoration:none}.bst .bsg{color:#7a918b;font-size:18px}.bst .bsp{cursor:default}.bst .fca{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#E1EBE6;display:flex;align-items:center;justify-content:center;color:#0C2F29}.bst .fca img{width:100%;height:100%;object-fit:cover}.bst .fca{border:0!important}.bst .fca b{font-weight:500;color:#0C2F29!important;font-size:15px}
@@ -805,14 +807,17 @@ function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);if(m<60)return 
 function fbarBind(b){if($('fltb'))$('fltb').onclick=filtSheet;if($('ntfb'))$('ntfb').onclick=ntfSheet;if($('bstb'))$('bstb').onclick=function(){SHOWA=3;tasksView()};if($('fltx'))$('fltx').onclick=function(){FILT='all';store('nv:filt',null);tasksView()}}
 function filtSheet(){var o=sheet('<h3>Фильтр<b class="shx">✕</b></h3><div class="s9">Показывать на доске</div>'+['all','me','late','today','nodue'].map(function(k){return '<div class="o9" data-f="'+k+'">'+FLN[k]+(k==='me'?' задачи':'')+(FILT===k?'<i>✓</i>':'')+'</div>'}).join(''));
   Array.prototype.forEach.call(o.querySelectorAll('[data-f]'),function(x){x.onclick=function(){FILT=x.getAttribute('data-f');store('nv:filt',FILT==='all'?null:FILT);o.remove();tasksView()}})}
-function ntfSheet(){var sn=ntfSeen(),o=sheet('<h3>Уведомления<b class="shx">✕</b></h3><div class="s9">Что изменилось на досках за 3 дня</div><div class="ch9"><span data-n="all">Все</span><span data-n="me">Мне</span><span data-n="new">Новые</span></div><div id="ntl"><div class="s9">Собираю…</div></div>');
-  var draw=function(){Array.prototype.forEach.call(o.querySelectorAll('[data-n]'),function(x){x.classList.toggle('on',x.getAttribute('data-n')===NTFTAB)});
+function ntfSheet(){SHOWA=4;tasksView()}
+/* v2348: уведомления — во весь экран */
+function ntfView(){var sn=ntfSeen();$('mtitle').textContent='Уведомления';
+  $('tk').innerHTML='<div class="vh"><div><h1>Уведомления</h1><div class="sub">Что изменилось на досках за 3 дня</div></div></div><div class="arl"><span class="bk9" id="ntbk">← Назад</span><div class="ch9 ntc"><span data-n="all">Все</span><span data-n="me">Мне</span><span data-n="new">Новые</span></div><div id="ntl"><div class="am9">Собираю…</div></div></div>';$('tk').setAttribute('data-b','');
+  $('ntbk').onclick=function(){SHOWA=0;tasksView()};
+  var draw=function(){if(SHOWA!==4||!$('ntl'))return;Array.prototype.forEach.call(document.querySelectorAll('.ntc [data-n]'),function(x){x.classList.toggle('on',x.getAttribute('data-n')===NTFTAB)});
     var L=(NTF||[]).filter(function(i){return NTFTAB==='me'?(i.m||i.at):NTFTAB==='new'?(!i.by&&new Date(i.t).getTime()>sn):true});
-    var h=L.map(function(i){var nw=!i.by&&new Date(i.t).getTime()>sn;return '<div class="r9'+(nw?' nw':'')+'"'+(i.id?' data-t="'+esc(i.id)+'"':'')+'><div>'+esc(i.x)+'<small>'+esc(bById(i.b)?bName(bById(i.b)):i.bn)+'</small></div><em>'+ago(i.t)+'</em></div>'}).join('');
-    $('ntl').innerHTML=h||'<div class="s9">'+(NTF?'Пока ничего нового':'Собираю…')+'</div>';
-    Array.prototype.forEach.call(o.querySelectorAll('.r9[data-t]'),function(x){x.onclick=function(){o.remove();openCard(x.getAttribute('data-t'))}})};
-  Array.prototype.forEach.call(o.querySelectorAll('[data-n]'),function(x){x.onclick=function(){NTFTAB=x.getAttribute('data-n');draw()}});
-  draw();ntfLoad(function(){draw();store('nv:ntfseen',String(Date.now()));NTFNEW=0;var d=document.querySelector('#ntfb .nd');if(d)d.remove()})}
+    $('ntl').innerHTML=L.map(function(i){var nw=!i.by&&new Date(i.t).getTime()>sn;return '<div class="ar9 nt9'+(nw?' nw':'')+'"'+(i.id?' data-t="'+esc(i.id)+'"':'')+'><div class="at9"><b>'+esc(i.x)+'</b><small>'+esc(bById(i.b)?bName(bById(i.b)):i.bn)+'</small></div><em>'+ago(i.t)+'</em></div>'}).join('')||'<div class="am9">'+(NTF?(NTFTAB==='me'?'Тебя пока никто не упоминал':'Пока ничего нового'):'Собираю…')+'</div>';
+    Array.prototype.forEach.call($('ntl').querySelectorAll('.ar9[data-t]'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}})};
+  Array.prototype.forEach.call(document.querySelectorAll('.ntc [data-n]'),function(x){x.onclick=function(){NTFTAB=x.getAttribute('data-n');draw()}});
+  draw();ntfLoad(function(){draw();store('nv:ntfseen',String(Date.now()));NTFNEW=0})}
 function boardSheet(b){if(!b)return;var mem=(b.members||[]).map(function(n){return '<span>'+esc((PEOPLE[n]||n).split(' ')[0])+'</span>'}).join('');
   var o=sheet('<h3>'+esc(bName(b))+'<b class="shx">✕</b></h3><div class="s9">Настройки доски</div>'+(SB&&SB.lead?'<div class="o9" id="bs_rn">Переименовать доску<i>›</i></div><div class="o9" id="bs_ar">Архив доски<i>›</i></div>':'')+'<div class="lb9">Участники</div><div class="mb9">'+(mem||'<span>пока никого</span>')+'</div><a class="bt9" target="_blank" href="https://trello.com/b/'+esc(b.trello_id||b.id)+'">Открыть в Trello</a>');
   if($('bs_ar'))$('bs_ar').onclick=function(){SHOWA=2;o.remove();tasksView()};
@@ -864,7 +869,7 @@ function passBind(root,bid){Array.prototype.forEach.call(root.querySelectorAll('
 function passFill(bid){var el=document.querySelector('#tk .pslot');if(!el||BOARD!==bid)return;el.innerHTML=passH(bid);passBind(el,bid)}
 function passLoad(bid){run('projPass',[null,bid],function(x){if(!x||!x.list)return;PASS[bid]=x.list;try{localStorage.setItem('nv:pass',JSON.stringify(PASS))}catch(e){}passFill(bid)},function(){if(!PASS[bid]){PASS[bid]=[];passFill(bid)}})}
 /* Доски */
-function tasksView(){if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=b0}
+function tasksView(){if(SHOWA===4)return ntfView();if(!BOARD){var b0=stored('nv:board');if(b0&&bAny(b0))BOARD=b0}
   if(!BOARD||!bAny(BOARD)){$('mtitle').textContent='Задачи';var h='<div class="vh"><div><h1>Задачи</h1><div class="sub">'+BOARDS.length+' '+pl(BOARDS.length,['доска','доски','досок'])+(function(){var k=BOARDS.filter(function(b){return ODUE[b.id]}).length;return k?', на '+k+' есть просрочки':''})()+'</div></div></div><div class="bgrid ql">'+BOARDS.slice().sort(function(a,b){return (ODUE[b.id]||0)-(ODUE[a.id]||0)||(b.codes&&b.codes.length?1:0)-(a.codes&&a.codes.length?1:0)||bName(a).localeCompare(bName(b),'ru')}).map(function(b){return '<div class="bc" data-b="'+esc(b.id)+'">'+icH(bCode(b),bName(b))+'<b>'+esc(bName(b))+'</b>'+(ODUE[b.id]?'<span class="rd">просрочено '+ODUE[b.id]+'</span>':'<span class="mu9">без просрочек</span>')+'</div>'}).join('')+'</div><div class="fbar">'+ntfBtn()+'</div>';
     $('tk').innerHTML=h;keepScreen();Array.prototype.forEach.call($('tk').querySelectorAll('.bc'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');store('nv:board',BOARD);sideList();showCached();tasksView()}});fbarBind(null);ntfLoad();return}
   var b=bAny(BOARD),closedB=!bById(BOARD);if(SHOWA===2&&!closedB)return archList(b);if(SHOWA===3&&!closedB)return boardSet(b);var all=closedB||SHOWA;$('mtitle').textContent=bName(b);sideList();
@@ -1054,7 +1059,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2347';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2348';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
