@@ -492,6 +492,9 @@ body.lt .tc a.lk2,body.lt .tc a.lk2 .lkt b{color:#0C2F29!important}body.lt .tc a
 /* v2349: под названием доски вверху — «13 задач, 1 просрочена» (макет C руководителя) */
 .mtw{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}.mtw #mtitle{flex:none}#msub{display:none;font-size:13px;color:#55706a!important;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:0;text-transform:none}#msub .rdt{color:#d1495b!important}#msub *{color:inherit}#msub u{cursor:pointer}
 @media (max-width:699px){#msub.on{display:block}body.lt #tk .vh.sbm .sub{display:none}body.lt #tk .vh.sbm{padding:0;min-height:0}}
+/* v2355: уведомления, вариант 1 */
+.arl .nt1{display:flex;gap:10px;align-items:baseline;background:#fff;border-radius:3px;padding:11px 12px 11px 15px;margin-bottom:6px;box-shadow:inset 3px 0 0 var(--k),0 1px 2px rgba(12,47,41,.05);cursor:pointer}.arl .nt1:not([data-t]){cursor:default}
+.arl .nt1t{flex:1;min-width:0}.arl .nt1t b{display:block;font-weight:400;font-size:14.5px;color:#0C2F29;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arl .nt1t small{display:block;font-size:12.5px;color:#7a918b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;text-transform:none}.arl .nt1t i{font-style:normal;color:var(--kt)}.arl .nt1 em{flex:none;font-style:normal;font-size:12px;color:#9db5ae}
 /* v2347: настройки доски */
 .bst .bsn{display:flex;gap:10px;align-items:center;padding:6px 0 4px}.bst .bsn input{flex:1;min-width:0;font:inherit;font-size:15px;color:#0C2F29;background:#fff;border:1px solid rgba(12,47,41,.14);border-radius:3px;padding:9px 12px;outline:none}.bst .bsn input:focus{border-color:#2f9e6f}
 .bst a.ar9{text-decoration:none}.bst .bsg{color:#7a918b;font-size:18px}.bst .bsp{cursor:default}.bst .fca{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#E1EBE6;display:flex;align-items:center;justify-content:center;color:#0C2F29}.bst .fca img{width:100%;height:100%;object-fit:cover}.bst .fca{border:0!important}.bst .fca b{font-weight:500;color:#0C2F29!important;font-size:15px}
@@ -824,8 +827,7 @@ function dayView(){var q='tasks?select=id,title,due,done,board,assignees,is_link
 /* v2342: «Фильтр», «Уведомления», «Доска» в нижней панели задач */
 var FILT='all';store('nv:filt',null),FLN={all:'Все',me:'Мои',late:'Просрочено',today:'Сегодня',nodue:'Без срока'},NTF=null,NTFT=0,NTFNEW=0,NTFTAB='all';
 var FIC={g:'<b><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></b>',f:'<b><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></b>',n:'<b><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></b>',b:'<b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></b>'};
-function mskDay(d){return new Date(new Date(d).getTime()+3*3600e3).toISOString().slice(0,10)}
-function fOk(t){if(t.is_link)return false;if(FILT==='me')return (t.assignees||[]).indexOf(SB&&SB.nick)!==-1;if(FILT==='late')return isLate(t);if(FILT==='today')return !t.done&&t.due&&mskDay(t.due)===mskDay(Date.now());if(FILT==='nodue')return !t.done&&!t.due;return true}
+function fOk(t){if(t.is_link)return false;if(FILT==='me')return (t.assignees||[]).indexOf(SB&&SB.nick)!==-1;if(FILT==='late')return isLate(t);if(FILT==='today')return !t.done&&t.due&&mskDayOf(t.due)===mskDay(0);if(FILT==='nodue')return !t.done&&!t.due;return true}
 function ntfBtn(){return '<span id="ntfb">'+FIC.n+'Уведомления'+(NTFNEW?'<i class="nd"></i>':'')+'</span>'}
 function ntfSeen(){return Number(stored('nv:ntfseen')||0)}
 function ntfLoad(cb){if(NTF&&Date.now()-NTFT<120000){cb&&cb();return}run('taskFeed',[null],function(x){NTF=(x&&x.list)||[];NTFT=Date.now();var sn=ntfSeen();NTFNEW=NTF.filter(function(i){return !i.by&&new Date(i.t).getTime()>sn}).length;var e=$('ntfb');if(e&&NTFNEW&&!e.querySelector('.nd'))e.insertAdjacentHTML('beforeend','<i class="nd"></i>');cb&&cb()},function(){NTF=NTF||[];cb&&cb()})}
@@ -835,16 +837,22 @@ function fbarBind(b){if($('fltb'))$('fltb').onclick=filtSheet;if($('ntfb'))$('nt
 function filtSheet(){var o=sheet('<h3>Фильтр<b class="shx">✕</b></h3><div class="s9">Показывать на доске</div>'+['all','me','late','today','nodue'].map(function(k){return '<div class="o9" data-f="'+k+'">'+FLN[k]+(k==='me'?' задачи':'')+(FILT===k?'<i>✓</i>':'')+'</div>'}).join(''));
   Array.prototype.forEach.call(o.querySelectorAll('[data-f]'),function(x){x.onclick=function(){FILT=x.getAttribute('data-f');store('nv:filt',FILT==='all'?null:FILT);o.remove();tasksView()}})}
 function ntfSheet(){SHOWA=4;tasksView()}
-/* v2348: уведомления — во весь экран */
+/* v2355: уведомления — вариант 1 руководителя: белая карточка, полоска цвета действия, задача и проект сверху, кто и что снизу, время справа; по времени, каждое отдельно */
+var NTK={due:['#d99a2b','#c08419'],done:['#2f9e6f','#2f9e6f'],undone:['#9db5ae','#7a918b'],comment:['#3a6fb0','#3a6fb0'],member:['#6b4fa0','#6b4fa0'],new:['#45818e','#45818e'],archive:['#9db5ae','#7a918b'],move:['#9db5ae','#7a918b']};
+function ntWhat(i){var d=i.dt||'';return i.k==='due'?(d==='без срока'?'убрала срок':'срок '+d):i.k==='done'?'сделано':i.k==='undone'?'вернула в работу':i.k==='comment'?'«'+d+'»':i.k==='member'?(d==='тебя'?'добавила тебя':'добавила '+d):i.k==='new'?'новая задача':i.k==='archive'?'в архив':i.k==='move'?'в «'+d+'»':''}
+function ntTitle(i){var c=i.c||'';var m=c.match(/^https?:\/\/\S+$/);if(m){var f=LINF[c];c=f&&f.t?f.t:prettyLink(c)}return c}
 function ntfView(){var sn=ntfSeen();$('mtitle').textContent='Уведомления';
-  $('tk').innerHTML='<div class="vh"><div><h1>Уведомления</h1><div class="sub">Что изменилось на досках за 3 дня</div></div></div><div class="arl"><span class="bk9" id="ntbk">← Назад</span><div class="ch9 ntc"><span data-n="all">Все</span><span data-n="me">Мне</span><span data-n="new">Новые</span></div><div id="ntl"><div class="am9">Собираю…</div></div></div>';$('tk').setAttribute('data-b','');
+  $('tk').innerHTML='<div class="vh"><div><h1>Уведомления</h1><div class="sub" id="ntsub">за 3 дня</div></div></div><div class="arl"><span class="bk9" id="ntbk">← Назад</span><div id="ntl"><div class="am9">Собираю…</div></div></div>';$('tk').setAttribute('data-b','');
   $('ntbk').onclick=function(){SHOWA=0;tasksView()};
-  var draw=function(){if(SHOWA!==4||!$('ntl'))return;Array.prototype.forEach.call(document.querySelectorAll('.ntc [data-n]'),function(x){x.classList.toggle('on',x.getAttribute('data-n')===NTFTAB)});
-    var L=(NTF||[]).filter(function(i){return NTFTAB==='me'?(i.m||i.at):NTFTAB==='new'?(!i.by&&new Date(i.t).getTime()>sn):true});
-    $('ntl').innerHTML=L.map(function(i){var nw=!i.by&&new Date(i.t).getTime()>sn;return '<div class="ar9 nt9'+(nw?' nw':'')+'"'+(i.id?' data-t="'+esc(i.id)+'"':'')+'><div class="at9"><b>'+esc(i.x)+'</b><small>'+esc(bById(i.b)?bName(bById(i.b)):i.bn)+'</small></div><em>'+ago(i.t)+'</em></div>'}).join('')||'<div class="am9">'+(NTF?(NTFTAB==='me'?'Тебя пока никто не упоминал':'Пока ничего нового'):'Собираю…')+'</div>';
-    Array.prototype.forEach.call($('ntl').querySelectorAll('.ar9[data-t]'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}})};
-  Array.prototype.forEach.call(document.querySelectorAll('.ntc [data-n]'),function(x){x.onclick=function(){NTFTAB=x.getAttribute('data-n');draw()}});
-  draw();ntfLoad(function(){draw();store('nv:ntfseen',String(Date.now()));NTFNEW=0})}
+  var draw=function(){if(SHOWA!==4||!$('ntl'))return;var L=(NTF||[]).filter(function(i){return i.c!=null}),nw=L.filter(function(i){return new Date(i.t).getTime()>sn}).length;
+    $('ntsub').textContent=NTF?(nw?nw+' '+pl(nw,['новое','новых','новых']):'новых нет'):'за 3 дня';
+    var t0=mskDay(0),t1=mskDay(-1),cur=null,h='';
+    L.forEach(function(i){var dk=new Date(new Date(i.t).getTime()+3*3600e3).toISOString().slice(0,10),g=dk===t0?'Сегодня':dk===t1?'Вчера':(function(){var a=dk.split('-');return Number(a[2])+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][Number(a[1])-1]})();
+      if(g!==cur){cur=g;h+='<div class="ag9">'+g+'</div>'}var col=NTK[i.k]||NTK.move,b=bById(i.b),pn=b?bName(b):i.bn,tm=new Date(new Date(i.t).getTime()+3*3600e3).toISOString().slice(11,16);
+      h+='<div class="nt1" style="--k:'+col[0]+';--kt:'+col[1]+'"'+(i.id?' data-t="'+esc(i.id)+'"':'')+'><div class="nt1t"><b>'+esc(ntTitle(i))+(pn?', '+esc(pn):'')+'</b><small>'+esc(i.w)+', <i>'+esc(ntWhat(i))+'</i></small></div><em>'+tm+'</em></div>'});
+    $('ntl').innerHTML=h||'<div class="am9">'+(NTF?'За 3 дня ничего не изменилось':'Собираю…')+'</div>';
+    Array.prototype.forEach.call($('ntl').querySelectorAll('.nt1[data-t]'),function(x){x.onclick=function(){openCard(x.getAttribute('data-t'))}})};
+  draw();NTF=null;NTFT=0;ntfLoad(function(){draw();store('nv:ntfseen',String(Date.now()));NTFNEW=0})}
 function boardSheet(b){if(!b)return;var mem=(b.members||[]).map(function(n){return '<span>'+esc((PEOPLE[n]||n).split(' ')[0])+'</span>'}).join('');
   var o=sheet('<h3>'+esc(bName(b))+'<b class="shx">✕</b></h3><div class="s9">Настройки доски</div>'+(SB&&SB.lead?'<div class="o9" id="bs_rn">Переименовать доску<i>›</i></div><div class="o9" id="bs_ar">Архив доски<i>›</i></div>':'')+'<div class="lb9">Участники</div><div class="mb9">'+(mem||'<span>пока никого</span>')+'</div><a class="bt9" target="_blank" href="https://trello.com/b/'+esc(b.trello_id||b.id)+'">Открыть в Trello</a>');
   if($('bs_ar'))$('bs_ar').onclick=function(){SHOWA=2;o.remove();tasksView()};
@@ -1101,7 +1109,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2354';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2355';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
