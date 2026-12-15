@@ -480,6 +480,8 @@ body.lt .tc.late .ckb:hover{animation:none;background:none!important;border:1.5p
 .fbar span{min-width:64px;display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:#55706a;gap:2px;cursor:pointer;padding:2px 4px}.fbar span b{font-size:17px;font-weight:400;color:#0C2F29;line-height:1}.fbar span.on b,.fbar span.on{color:#2f9e6f}
 .arl .ntc{display:flex;gap:6px;margin:0 0 8px}.arl .ntc span{border:1px solid rgba(12,47,41,.14);border-radius:3px;padding:6px 12px;font-size:13px;cursor:pointer;background:#fff;color:#0C2F29}.arl .ntc span.on{background:#0C2F29;color:#fff;border-color:#0C2F29}
 .arl .nt9 .at9 b{font-weight:400}.arl .nt9 em{flex:none;align-self:flex-start;font-style:normal;color:#9db5ae;font-size:12px;white-space:nowrap;padding-top:2px}.arl .nt9.nw:before{content:'';flex:none;align-self:flex-start;margin-top:8px;width:6px;height:6px;border-radius:50%;background:#2f9e6f}.arl .nt9:not([data-t]){cursor:default}
+/* v2354: в Telegram «Назад» — в шапке Telegram, строка «← Назад» на экране не нужна */
+body.intg #arbk,body.intg #bsbk,body.intg #ntbk{display:none}
 /* v2353: превью ссылок */
 a.lk2{display:flex;align-items:center;gap:10px;max-width:100%;padding:9px 11px;margin:6px 0;border-radius:3px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:#fff;text-decoration:none;box-sizing:border-box}
 a.lk2:hover{background:rgba(255,255,255,.09)}a.lk2 .lkt{min-width:0;flex:1;display:flex;flex-direction:column}a.lk2 .lkt b{font-weight:400;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}a.lk2 .lkt small{color:rgba(255,255,255,.55);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;text-transform:none}
@@ -894,7 +896,7 @@ function passBind(root,bid){Array.prototype.forEach.call(root.querySelectorAll('
 function passFill(bid){var el=document.querySelector('#tk .pslot');if(!el||BOARD!==bid)return;el.innerHTML=passH(bid);passBind(el,bid)}
 function passLoad(bid){run('projPass',[null,bid],function(x){if(!x||!x.list)return;PASS[bid]=x.list;try{localStorage.setItem('nv:pass',JSON.stringify(PASS))}catch(e){}passFill(bid)},function(){if(!PASS[bid]){PASS[bid]=[];passFill(bid)}})}
 /* v2349: подпись под названием вверху на телефоне */
-function syncSub(){var m=$('msub');if(!m)return;var v=document.querySelector('#tk .vh'),sb=v&&v.querySelector('.sub');var on=VIEW==='tasks'&&sb&&$('tk').style.display!=='none'&&sb.textContent.trim()&&!/Открываю|Собираю/.test(sb.textContent);m.innerHTML=on?sb.innerHTML.replace(/ id="[^"]*"/g,''):'';m.classList.toggle('on',!!on);if(v)v.classList.toggle('sbm',!!on)}
+function syncSub(){try{window.bbSync&&window.bbSync()}catch(e){}var m=$('msub');if(!m)return;var v=document.querySelector('#tk .vh'),sb=v&&v.querySelector('.sub');var on=VIEW==='tasks'&&sb&&$('tk').style.display!=='none'&&sb.textContent.trim()&&!/Открываю|Собираю/.test(sb.textContent);m.innerHTML=on?sb.innerHTML.replace(/ id="[^"]*"/g,''):'';m.classList.toggle('on',!!on);if(v)v.classList.toggle('sbm',!!on)}
 try{new MutationObserver(function(){syncSub()}).observe(document.getElementById('tk'),{childList:true,subtree:true,characterData:true})}catch(e){}
 document.addEventListener('click',function(e){if(e.target&&e.target.tagName==='U'&&e.target.closest&&e.target.closest('#msub')){FILT='all';store('nv:filt',null);tasksView()}});
 /* Доски */
@@ -1071,8 +1073,10 @@ function lkFetch(){if(LINT)return;LINT=setTimeout(function(){LINT=0;var us=Objec
 linkify=function(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,function(u){return lkH(u)})};
 var tcH0=tcH;tcH=function(t,showB){var h=tcH0(t,showB);if(/https?:\/\//.test(t.title||''))h=h.replace(/<div class="tt">([^<]*)<\/div>/,function(m,a){return '<div class="tt">'+linkify(a)+'</div>'});return h};
 /* v2263: Telegram — «Назад» закрывает карточку, меню и окно; свайп вниз не сворачивает приложение */
-try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var bbSync=function(){var o=$('cp').classList.contains('on')||$('side').classList.contains('open')||$('sh').classList.contains('on');o?TG.BackButton.show():TG.BackButton.hide()};
-  TG.BackButton.onClick(function(){if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else drawer(0);bbSync()});
+try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var HDC='';var bbSync=window.bbSync=function(){var cpo=$('cp').classList.contains('on'),o=cpo||$('side').classList.contains('open')||$('sh').classList.contains('on')||(VIEW==='tasks'&&(SHOWA>=2||!!BOARD));o?TG.BackButton.show():TG.BackButton.hide();
+    /* v2354: шапка Telegram в цвет экрана — светлые экраны мятные, тёмные и открытая задача тёмные (вариант 2 руководителя) */
+    var c=document.body.classList.contains('lt')&&!(cpo&&window.innerWidth<700)?'#EEF4F1':'#08221E';if(c!==HDC){HDC=c;try{TG.setHeaderColor&&TG.setHeaderColor(c);TG.setBackgroundColor&&TG.setBackgroundColor(c)}catch(e){}}};
+  TG.BackButton.onClick(function(){if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else if($('side').classList.contains('open'))drawer(0);else if(VIEW==='tasks'&&SHOWA>=2){SHOWA=0;tasksView()}else if(VIEW==='tasks'&&BOARD){BOARD=null;SHOWA=0;store('nv:board',null);sideList();tasksView()}bbSync()});document.body.classList.add('intg');
   new MutationObserver(bbSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})}}}catch(e){}
 /* v2272: кнопки экрана работают всегда, и в показанной из памяти копии — одним обработчиком на весь экран */
 /* v2302: экран из памяти показан раньше свежих данных — задачи и «⋯» нажимаются сразу, не дожидаясь загрузки */
@@ -1097,7 +1101,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2353';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2354';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
