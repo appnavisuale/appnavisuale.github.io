@@ -946,8 +946,8 @@ function cabWkH(P){var y=P.pay,w=y.wk,mn=['января','февраля','ма�
   /* 2414: проверка перед оплатой — только сверху (vd9), здесь не повторяем */
   h+='<div class="wkp">';
   if(!w.total)h+='<div class="cbn" style="margin:0 0 4px">к выплате за неделю</div><div class="wkb9 g9">✓ Оплачено</div><div class="cbn">'+(w.paidW?'за проекты '+num(w.paidW)+', ':'')+(w.left?'остаток месяца '+num(w.left)+' — в следующий понедельник':'месяц закрыт')+'</div>';
-  else{h+='<div class="cbn" style="margin:0 0 2px">к выплате за неделю</div><div class="wkb9">'+num(w.total)+' ₽</div>'+(w.total>w.raw?'<div class="cbn">округлила с '+num(w.raw)+'</div>':'');
-    h+='<div class="wkrw"><span>Фикс за проекты'+(w.paidW?'<small>уже оплачено на неделе '+num(w.paidW)+'</small>':'')+'</span><b>'+num(w.share)+'</b></div>'+(w.dia?'<div class="wkrw"><span>Алмазы'+(w.cr>0?'<small>запас '+num(w.cr)+' учтён</small>':'')+'</span><b>'+num(w.dNet)+'</b></div>':'');
+  else{var nx9=w.payOn&&w.payOn>w.mon;h+='<div class="cbn" style="margin:0 0 2px">'+(nx9?'следующая выплата':'к выплате за неделю')+'</div><div class="wkb9">'+num(w.total)+' ₽</div><div class="cbn">'+(nx9?'оплата '+dl(w.payOn)+(w.paidW?', эта неделя оплачена — '+num(w.paidW):''):'')+(w.total>w.raw?(nx9?', ':'')+'округлила с '+num(w.raw):'')+'</div>';
+    h+='<div class="wkrw"><span>Фикс за проекты'+(w.paidW&&!(w.payOn>w.mon)?'<small>уже оплачено на неделе '+num(w.paidW)+'</small>':'')+'</span><b>'+num(w.share)+'</b></div>'+(w.dia?'<div class="wkrw"><span>Алмазы'+(w.cr>0?'<small>запас '+num(w.cr)+' учтён</small>':'')+'</span><b>'+num(w.dNet)+'</b></div>':'');
     /* 2414: Club early birds — только в своём блоке выше */
     h+='<button class="cbbtn" id="wkpay">Оплатить '+num(w.total)+' ₽</button>'}
   h+='<label class="cbrc"><input type="file" accept="image/*" data-k="week" hidden>Прикрепить чек — уйдёт в личку</label></div>';
@@ -1564,7 +1564,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2428';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2429';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
