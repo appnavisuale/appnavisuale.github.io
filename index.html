@@ -580,9 +580,17 @@ body:has(#cp.on) #bnav,body:has(#sh.on) #bnav,body:has(#side.open) #bnav{display
 body.lt #tbar span{color:#0C2F29;background:rgba(12,47,41,.06)}body:has(#cp.on) #tbar{display:none}
 #tk .fbar{display:none!important}#app,#tk{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#main .vh{padding:14px 100px 8px 16px}#main .vh h1{display:block!important;font-size:26px}#app .chips{top:0!important}}
 .toast.pl9.fb9.bn9{background:#0C2F29!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}
+
+/* v2367 (руководитель 15.12.2026, вариант E «рассвет»): свет Эйвы — широкий мягкий свет поднимается снизу из-за панели и медленно дышит */
+#eglow{display:none}
+@media (max-width:699px){#eglow{display:block;position:fixed;z-index:18;pointer-events:none;left:-30%;right:-30%;bottom:-130px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,230,195,.30),rgba(95,217,174,.13) 45%,rgba(95,217,174,0) 100%);filter:blur(20px);animation:eglow 7s ease-in-out infinite}
+body.lt #eglow{background:radial-gradient(closest-side,rgba(47,158,111,.22),rgba(95,217,174,.12) 45%,rgba(95,217,174,0) 100%)}
+body:has(#cp.on) #eglow,body:has(#side.open) #eglow{display:none}}
+@keyframes eglow{0%,100%{transform:translateY(10px) scaleX(.96);opacity:.8}50%{transform:translateY(-12px) scaleX(1.04);opacity:1}}
+@media (prefers-reduced-motion:reduce){#eglow{animation:none}}
 </style></head>
 <body>
-<div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="bnav"></div><div id="tbar"></div>
+<div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div>
 <main id="main"><div id="mtop"><span id="burger" aria-label="Меню"><i></i><i></i><i></i></span><span class="mtw"><span id="mtitle">Navisuale</span><span id="msub"></span></span></div><div id="app"><div class="ld">Собираю ленту…</div></div><div id="tk" style="display:none"></div></main></div>
 <div id="cp"><div class="cpx" id="cpx">✕</div><div id="cpb"></div><div class="cpf" id="cpf"></div></div>
 <div class="toast" id="toast"></div>
@@ -1219,7 +1227,7 @@ var tcH0=tcH;tcH=function(t,showB){var h=tcH0(t,showB);if(/https?:\/\//.test(t.t
 /* v2263: Telegram — «Назад» закрывает карточку, меню и окно; свайп вниз не сворачивает приложение */
 try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var HDC='';var bbSync=window.bbSync=function(){var cpo=$('cp').classList.contains('on'),o=cpo||$('side').classList.contains('open')||$('sh').classList.contains('on')||(VIEW==='tasks'&&(SHOWA>=2||!!BOARD))||(VIEW&&VIEW!=='day');o?TG.BackButton.show():TG.BackButton.hide();
     /* v2354: шапка Telegram в цвет экрана — светлые экраны мятные, тёмные и открытая задача тёмные (вариант 2 руководителя) */
-    var c=document.body.classList.contains('lt')&&!(cpo&&window.innerWidth<700)?'#EEF4F1':'#08221E';if(c!==HDC){HDC=c;try{TG.setHeaderColor&&TG.setHeaderColor(c);TG.setBackgroundColor&&TG.setBackgroundColor(c)}catch(e){}}};
+    var c=document.body.classList.contains('lt')&&!(cpo&&window.innerWidth<700)?'#EEF4F1':'#08221E';if(c!==HDC){HDC=c;try{TG.setHeaderColor&&TG.setHeaderColor(c);TG.setBackgroundColor&&TG.setBackgroundColor(c);TG.setBottomBarColor&&TG.setBottomBarColor(c)}catch(e){}}};
   TG.BackButton.onClick(function(){if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else if($('side').classList.contains('open'))drawer(0);else if(VIEW==='tasks'&&SHOWA===5){SHOWA=3;tasksView()}else if(VIEW==='tasks'&&SHOWA>=2){SHOWA=0;tasksView()}else if(VIEW==='tasks'&&BOARD){BOARD=null;SHOWA=0;store('nv:board',null);sideList();tasksView()}else if(VIEW!=='day'){go(PREVV&&PREVV!==VIEW?PREVV:'day');PREVV=''}bbSync()});document.body.classList.add('intg');
   new MutationObserver(bbSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})}}}catch(e){}
 /* v2272: кнопки экрана работают всегда, и в показанной из памяти копии — одним обработчиком на весь экран */
@@ -1245,7 +1253,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2366';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2367';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
