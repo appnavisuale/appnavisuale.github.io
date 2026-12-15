@@ -895,7 +895,7 @@ function cabView(){var lead=SB&&SB.lead,nm=(TEST?TEST.name:(SB&&SB.name)||stored
     else if(CAB.me)h+=cabPersonH(CAB.me,true)}
   $('tk').innerHTML=h+'</div>';$('tk').setAttribute('data-b','');
   cabPayBind();
-  if($('cbbk'))$('cbbk').onclick=function(){CABP=null;CABT=null;cabView();window.scrollTo(0,0)};
+  if($('cbbk'))$('cbbk').onclick=function(){if(navBack())return;CABP=null;CABT=null;cabView();window.scrollTo(0,0)};
   Array.prototype.forEach.call(document.querySelectorAll('.cbp'),function(x){x.onclick=function(){CABP=x.getAttribute('data-tg');CABT=null;cabView();window.scrollTo(0,0);var t9=CABP;run('cabinet',[null,t9],function(r){if(CABP!==t9||VIEW!=='me')return;if(r&&r.person){CABT=r.person;cabView()}},function(m){toast('❗ '+m,4000)})}});
   Array.prototype.forEach.call(document.querySelectorAll('.cbb'),function(x){x.onclick=function(){BOARD=x.getAttribute('data-b');SHOWA=0;store('nv:board',BOARD);go('tasks')}});   /* 2388: служебные доски прямо в кабинете, без всплывающего листа */
 if($('cbar'))$('cbar').onclick=function(){go('arch')};
@@ -917,7 +917,17 @@ function icBad(){if(icBad.d)return;icBad.d=1;IC.t=0;setTimeout(function(){icLoad
 function icLoad(){if(IC.t&&Date.now()-IC.t<3*36e5&&IC.v===4)return;   /* v2375: иконки (аватары Instagram) обновляются каждые 3 часа, показываются сразу из памяти */if(icLoad.on)return;icLoad.on=1;run('appIcons',[null],function(x){if(!x||!x.p)return;x.t=Date.now();if(!Object.keys(x.p).length&&IC.p&&Object.keys(IC.p).length)x.p=IC.p;IC=x;try{localStorage.setItem('nv:ic',JSON.stringify(x))}catch(e){}meLine();sideList();try{bnav()}catch(e){}if(VIEW==='feed'){var st9=document.querySelector('.fst');if(st9){var t9=document.createElement('div');t9.innerHTML=fStrip();if(t9.firstChild){t9.firstChild.scrollLeft=st9.scrollLeft;st9.replaceWith(t9.firstChild);bindStrip($('app'))}}}if(VIEW==='tasks'&&!BOARD&&BOARDS)tasksView();if(VIEW==='arch'&&ARCH)archView()})}
 function icH(code,lbl){var u=code&&IC.p[code],t=String(lbl||code||'?').replace(/[^A-Za-zА-Яа-яЁё0-9]/g,'').charAt(0).toUpperCase();if(u)return '<img class="pi" src="'+u+'" alt="" referrerpolicy="no-referrer" onerror="icBad();this.outerHTML=\'<i class=pi>'+esc(t)+'</i>\'">';return '<i class="pi">'+esc(t)+'</i>'}   /* v2343: устаревшая ссылка на аватар — буква, без пустого круга */
 function bCode(b){return (b&&b.codes&&b.codes[0])||''}
-var PREVV='',GOV=0;function go(v){if(GOV&&VIEW!==v)PREVV=VIEW;GOV=1;VIEW=v;document.body.classList.toggle('vfeed',v==='feed');document.body.classList.toggle('vntf',v==='ntf');if(v!=='ntf'&&SHOWA===4)SHOWA=0;setTimeout(function(){try{syncSub()}catch(e){}},0);store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch'||v==='ntf');drawer(0);closeCard();nav();$('mtitle').classList.remove('pills');$('mtitle').textContent=TITLES[v];
+/* 2396 (руководитель 15.12.2026): «Назад» по шагам — Эйва помнит каждый экран (раздел, доска, настройки, человек в кабинете) и возвращает ровно на шаг назад */
+var NAVS=[],NAVR=0;function navSnap(){return {v:VIEW,b:(VIEW==='tasks'?BOARD:'')||'',a:(VIEW==='tasks'?SHOWA:0)||0,p:(VIEW==='me'?CABP:'')||''}}
+function navKey(x){return x.v+'|'+x.b+'|'+x.a+'|'+x.p}
+function navTrack(){if(NAVR)return;var x=navSnap(),t=NAVS[NAVS.length-1];if(t&&navKey(t)===navKey(x))return;NAVS.push(x);if(NAVS.length>60)NAVS.shift();try{bbSync()}catch(e){}}
+function navBack(){if(NAVS.length<2)return false;NAVS.pop();var x=NAVS[NAVS.length-1];NAVR=1;try{
+  if(x.v!==VIEW){if(x.v==='tasks'){BOARD=x.b||null;SHOWA=x.a||0;store('nv:board',BOARD)}go(x.v)}
+  if(x.v==='tasks'){BOARD=x.b||null;SHOWA=x.a||0;store('nv:board',BOARD);sideList();if(!showCached()){}tasksView()}
+  else if(x.v==='me'){CABP=x.p||null;CABT=null;cabView();if(CABP){var t9=CABP;run('cabinet',[null,t9],function(r){if(CABP!==t9||VIEW!=='me')return;if(r&&r.person){CABT=r.person;cabView()}},function(){})}}
+  window.scrollTo(0,0)}finally{NAVR=0}NAVS[NAVS.length-1]=navSnap();try{bbSync()}catch(e){}return true}
+document.addEventListener('click',function(){setTimeout(navTrack,0)},true);
+var PREVV='',GOV=0;function go(v){setTimeout(navTrack,0);if(GOV&&VIEW!==v)PREVV=VIEW;GOV=1;VIEW=v;document.body.classList.toggle('vfeed',v==='feed');document.body.classList.toggle('vntf',v==='ntf');if(v!=='ntf'&&SHOWA===4)SHOWA=0;setTimeout(function(){try{syncSub()}catch(e){}},0);store('nv:view',v);document.body.classList.toggle('lt',v==='tasks'||v==='arch'||v==='ntf');drawer(0);closeCard();nav();$('mtitle').classList.remove('pills');$('mtitle').textContent=TITLES[v];
   $('app').style.display=v==='feed'?'':'none';$('tk').style.display=v==='feed'?'none':'';window.scrollTo(0,0);
   if(v==='feed'){$('plh').textContent='ПРОЕКТЫ';feedStart();sideList();return}
   if(v==='ntf'){SHOWA=4;sideList();ntfView();return}
@@ -1076,7 +1086,7 @@ function ntWhat(i){var d=i.dt||'';return i.k==='due'?(d==='без срока'?'�
 function ntTitle(i){var c=i.c||'';var m=c.match(/^https?:\/\/\S+$/);if(m){var f=LINF[c];c=f&&f.t?f.t:prettyLink(c)}return c}
 function ntfView(){var sn=ntfSeen();$('mtitle').textContent='Уведомления';
   $('tk').innerHTML='<div class="vh"><div><h1>Новое</h1><div class="sub" id="ntsub">за 3 дня</div></div></div><div class="arl"><span class="bk9" id="ntbk">← Назад</span><div id="ntnd"></div><div class="ntc" id="ntc"></div><div id="ntl"><div class="am9">Собираю…</div></div></div>';$('tk').setAttribute('data-b','');
-  $('ntbk').onclick=function(){SHOWA=0;if(VIEW==='ntf'){go(PREVV&&PREVV!=='ntf'?PREVV:'day');return}tasksView()};
+  $('ntbk').onclick=function(){if(navBack())return;SHOWA=0;if(VIEW==='ntf'){go(PREVV&&PREVV!=='ntf'?PREVV:'day');return}tasksView()};
   var draw=function(){if(SHOWA!==4&&VIEW!=='ntf'||!$('ntl'))return;var L0=(NTF||[]).filter(function(i){return i.c!=null}).map(function(i){i.cat='task';return i}).concat(((NX&&NX.ev)||[]).map(function(e){return {t:e.t,k:e.k,cat:e.c,x9:e.x,s9:e.s}})).sort(function(a,b){return String(b.t).localeCompare(String(a.t))}),L=L0.filter(function(i){return NTCAT==='all'||i.cat===NTCAT}),nw=L0.filter(function(i){return new Date(i.t).getTime()>sn}).length;
     ntNeed();var cats=[['all','Всё'],['task','Задачи'],['pub','Публикации']].concat(SB&&SB.lead?[['team','Команда']]:[]);$('ntc').innerHTML=cats.map(function(c){return '<span data-c="'+c[0]+'"'+(c[0]===NTCAT?' class="on"':'')+'>'+c[1]+'</span>'}).join('');Array.prototype.forEach.call($('ntc').querySelectorAll('span'),function(x){x.onclick=function(){NTCAT=x.getAttribute('data-c');draw()}});
     $('ntsub').textContent=NTF?(nw?nw+' '+pl(nw,['новое','новых','новых']):'новых нет'):'за 3 дня';
@@ -1093,7 +1103,7 @@ function boardSheet(b){if(!b)return;var mem=(b.members||[]).map(function(n){retu
   if($('bs_rn'))$('bs_rn').onclick=function(){o.remove();var n=document.querySelector('#tk .bnm');if(n)renameAt(n)}}
 function archList(b){var bid=b.id;$('mtitle').textContent='Архив — '+bName(b);var MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   var head='<div class="vh"><div><h1>Архив — '+esc(bName(b))+'</h1><div class="sub" id="arsub">Открываю…</div></div></div><div class="arl"><span class="bk9" id="arbk">← Назад к доске</span><div id="arls"></div></div>';
-  $('tk').innerHTML=head;$('tk').setAttribute('data-b','');$('arbk').onclick=function(){SHOWA=0;tasksView()};
+  $('tk').innerHTML=head;$('tk').setAttribute('data-b','');$('arbk').onclick=function(){if(navBack())return;SHOWA=0;tasksView()};
   run('taskArch',[null,bid],function(x){if(BOARD!==bid||SHOWA!==2)return;var L=(x&&x.list)||[],ms=function(d){return new Date(new Date(d).getTime()+3*3600e3)},now=ms(Date.now()),t0=now.toISOString().slice(0,10),wd=(now.getUTCDay()+6)%7,w0=new Date(now.getTime()-wd*864e5).toISOString().slice(0,10);
     $('arsub').textContent=(x.n||0)+' '+pl(x.n||0,['задача','задачи','задач'])+' в архиве';
     var cur=null,h='';L.forEach(function(t){var g='Раньше',dl='';if(t.d){var d=ms(t.d),k=d.toISOString().slice(0,10);dl=d.getUTCDate()+' '+MN[d.getUTCMonth()];g=k===t0?'Сегодня':k>=w0?'На этой неделе':MS[d.getUTCMonth()]+(d.getUTCFullYear()!==now.getUTCFullYear()?' '+d.getUTCFullYear():'')}
@@ -1144,7 +1154,7 @@ function boardSet(b){var bid=b.id,lead=SB&&SB.lead,X=PSET[bid],P=psCur(bid),ed=!
     el.innerHTML='<div class="pas9" data-p="'+esc(P.code)+'">'+hh+'</div>';passBind(el,bid)};
   if(PASS[bid])lk();else run('projPass',[null,bid],function(x){if(!x||!x.list)return;PASS[bid]=x.list;store('nv:pass',JSON.stringify(PASS));if(BOARD===bid&&SHOWA===3)lk()},function(){});
   if(!X||!X._f){psLoad(bid,b);if(X)X._f=1}}
-function psBind(b,P,bid){$('bsbk').onclick=function(){SHOWA=0;tasksView()};
+function psBind(b,P,bid){$('bsbk').onclick=function(){if(navBack())return;SHOWA=0;tasksView()};
   Array.prototype.forEach.call(document.querySelectorAll('.ps9t:not(.ps9t2) span'),function(s){s.onclick=function(){PSC[bid]=s.getAttribute('data-c');boardSet(b)}});
   Array.prototype.forEach.call(document.querySelectorAll('.ps9t2 span'),function(s){s.onclick=function(){PSP[bid+'|'+P.code]=Number(s.getAttribute('data-p'));boardSet(b);window.scrollTo(0,0)}});
   Array.prototype.forEach.call(document.querySelectorAll('.ps9r[data-f]'),function(r){r.onclick=function(){PSE={c:P.code,f:r.getAttribute('data-f')};SHOWA=5;tasksView()}});
@@ -1403,10 +1413,10 @@ function lkFetch(){if(LINT)return;LINT=setTimeout(function(){LINT=0;var us=Objec
 linkify=function(s){return String(s).replace(/(https?:\/\/[^\s<]+)/g,function(u){return lkH(u)})};
 var tcH0=tcH;tcH=function(t,showB){var h=tcH0(t,showB);if(/https?:\/\//.test(t.title||''))h=h.replace(/<div class="tt">([^<]*)<\/div>/,function(m,a){return '<div class="tt">'+linkify(a)+'</div>'});return h};
 /* v2263: Telegram — «Назад» закрывает карточку, меню и окно; свайп вниз не сворачивает приложение */
-try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var HDC='';var bbSync=window.bbSync=function(){var cpo=$('cp').classList.contains('on'),o=cpo||!!document.querySelector('.sh9')||$('side').classList.contains('open')||$('sh').classList.contains('on')||(VIEW==='tasks'&&(SHOWA>=2||!!BOARD))||(VIEW&&VIEW!=='day');o?TG.BackButton.show():TG.BackButton.hide();
+try{if(TG){TG.disableVerticalSwipes&&TG.disableVerticalSwipes();if(TG.BackButton){var HDC='';var bbSync=window.bbSync=function(){var cpo=$('cp').classList.contains('on'),o=cpo||NAVS.length>1||!!document.querySelector('.sh9')||$('side').classList.contains('open')||$('sh').classList.contains('on')||(VIEW==='tasks'&&(SHOWA>=2||!!BOARD))||(VIEW&&VIEW!=='day');o?TG.BackButton.show():TG.BackButton.hide();
     /* v2354: шапка Telegram в цвет экрана — светлые экраны мятные, тёмные и открытая задача тёмные (вариант 2 руководителя) */
     var c=document.body.classList.contains('lt')&&!(cpo&&window.innerWidth<700)?'#EEF4F1':'#08221E';if(c!==HDC){HDC=c;try{TG.setHeaderColor&&TG.setHeaderColor(c);TG.setBackgroundColor&&TG.setBackgroundColor(c);TG.setBottomBarColor&&TG.setBottomBarColor(c)}catch(e){}}};
-  TG.BackButton.onClick(function(){var s9=document.querySelectorAll('.sh9');if(s9.length){s9[s9.length-1].remove();bbSync();return}if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else if($('side').classList.contains('open'))drawer(0);else if(VIEW==='tasks'&&SHOWA===5){SHOWA=3;tasksView()}else if(VIEW==='tasks'&&SHOWA>=2){SHOWA=0;tasksView()}else if(VIEW==='tasks'&&BOARD){BOARD=null;SHOWA=0;store('nv:board',null);sideList();tasksView()}else if(VIEW!=='day'){go(PREVV&&PREVV!==VIEW?PREVV:'day');PREVV=''}bbSync()});document.body.classList.add('intg');
+  TG.BackButton.onClick(function(){var s9=document.querySelectorAll('.sh9');if(s9.length){s9[s9.length-1].remove();bbSync();return}if($('sh').classList.contains('on'))$('sh').classList.remove('on');else if($('cp').classList.contains('on'))closeCard();else if($('side').classList.contains('open'))drawer(0);else if(navBack()){}else if(VIEW==='tasks'&&SHOWA===5){SHOWA=3;tasksView()}else if(VIEW==='tasks'&&SHOWA>=2){SHOWA=0;tasksView()}else if(VIEW==='tasks'&&BOARD){BOARD=null;SHOWA=0;store('nv:board',null);sideList();tasksView()}else if(VIEW!=='day'){go(PREVV&&PREVV!==VIEW?PREVV:'day');PREVV=''}bbSync()});document.body.classList.add('intg');
   new MutationObserver(bbSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})}}}catch(e){}
 /* v2272: кнопки экрана работают всегда, и в показанной из памяти копии — одним обработчиком на весь экран */
 /* v2302: экран из памяти показан раньше свежих данных — задачи и «⋯» нажимаются сразу, не дожидаясь загрузки */
@@ -1431,7 +1441,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2395';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2396';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
