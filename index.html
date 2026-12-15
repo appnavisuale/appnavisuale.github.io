@@ -364,7 +364,7 @@ body.tst #shell{padding-top:44px}body.tst #side{top:44px;height:calc(100vh - 44p
 a.av.nav0{display:block;text-decoration:none}
 #mtitle.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;font-size:13px}#mtitle.pills::-webkit-scrollbar{display:none}
 #mtitle .mp{flex:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);font-weight:500;font-size:13px;cursor:pointer}#mtitle .mp.on{background:#fff;color:#08221E;border-color:#fff}
-@media (max-width:699px){#app .chips.parts{display:none!important}#app .ntabs{margin:2px 16px 12px}}
+@media (max-width:699px){#app .chips.parts{display:flex!important;position:static!important;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 16px 12px!important;overflow-x:auto;flex-wrap:nowrap}#app .ntabs{margin:2px 16px 12px}}   /* v2383: шапки нет — части проекта (Index RU / ENG) таблетками прямо в экране */
 
 /* v2292: «Просрочено» — без фона, тонкая красная линия слева (вариант 1 руководителя) */
 .odb.v1{background:none!important;border:0!important;border-left:2px solid #d1495b!important;border-radius:0!important;box-shadow:none!important;margin:0 26px 20px;padding:2px 0 2px 16px}
@@ -718,7 +718,7 @@ function fStrip(){if(!D||!D.units)return '';var G={},GO=[];D.units.forEach(funct
 function bindStrip(a){Array.prototype.forEach.call(a.querySelectorAll('.fst .stc'),function(x){x.onclick=function(){var id=x.getAttribute('data-u');FHOME=0;if(id!==D.cur)load(id);else{render();window.scrollTo(0,0)}}});var on=a.querySelector('.fst .stc.on');if(on)try{on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-40)}catch(e){}}
 function bindFeedTop(a){Array.prototype.forEach.call([0],function(){try{bindStrip(a)}catch(e){}});Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
   Array.prototype.forEach.call(a.querySelectorAll('.ntabs span'),function(t){t.onclick=function(){NET=t.getAttribute('data-n');try{localStorage.setItem('nv:net',NET)}catch(e){}render();window.scrollTo(0,0)}})}
-function mPills(L){var m=$('mtitle');if(!m)return;if(VIEW!=='feed'||innerWidth>=700||!L.length){m.classList.remove('pills');return}m.classList.add('pills');
+function mPills(L){var m=$('mtitle');if(!m)return;if(true||VIEW!=='feed'||innerWidth>=700||!L.length){m.classList.remove('pills');return}m.classList.add('pills');
   m.innerHTML=L.map(function(u){var lb=L.length>1?u.label:(gName([u])||u.label);return '<span class="mp'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</span>'}).join('');
   Array.prototype.forEach.call(m.querySelectorAll('.mp'),function(x){x.onclick=function(){var id=x.getAttribute('data-u');if(id!==D.cur)load(id)}})}
 var NETV='Instagram';function netLoad(uid,el,label,showLb){var key=uid+'|'+NETV,net=NETV,draw=function(X){var e=$(el);if(!e||net!==NETV)return;e.innerHTML=netHtml(X,label,showLb);
@@ -1393,7 +1393,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2382';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2383';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
