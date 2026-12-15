@@ -612,6 +612,9 @@ body:has(#cp.on) #eglow,body:has(#side.open) #eglow{display:none}}
 #rail .rsp{flex:1}#rail .rav{width:36px;height:36px;border-radius:50%;overflow:hidden;background:#e8743b;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}#rail .rav img{width:100%;height:100%;object-fit:cover}
 #shell{padding-left:64px}#side{width:220px}#side .logo,#side #nav,#side .me{display:none!important}#side{padding-top:18px}
 .fbar{left:calc(50% + 142px)!important}}
+
+/* v2374: кружки проектов в «Ленте» на тёмном фоне */
+.fst{padding:4px 16px 12px}@media (min-width:700px){.fst{display:none}}.fst .sti{box-shadow:0 0 0 1.5px rgba(255,255,255,.18)}.fst .stc.gr .sti{box-shadow:0 0 0 2px #5FD9AE}.fst .stc.rd .sti{box-shadow:0 0 0 2px #e05a6a}.fst .stc.on .stn{color:#fff}.fst .stn{color:rgba(255,255,255,.55)}.fst .stc.on .sti{transform:scale(1.06)}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -649,11 +652,11 @@ function run(fn,args,ok,fail){var body={a:fn,args:args.slice(1),init:INIT,sp:SP,
 function render(){
   var a=$('app');
   if(D.err){a.innerHTML='<div class="err">'+esc(D.err)+'</div>';return}
-  if(FHOME&&VIEW==='feed'&&D.units)return feedHome();a.classList.remove('ftw');
+  if(FHOME&&VIEW==='feed'&&D.units&&!D.cur)return feedHome();   /* v2374: «Лента» сразу с сеткой проекта и кружками сверху */a.classList.remove('ftw');
   if(VIEW==='feed'&&D.cur){try{localStorage.setItem('nv:fu',D.cur);localStorage.setItem('nv:fh','0')}catch(e){}}
   var two=twoMode(),sib=two?sibUnit():null;a.classList.toggle('two',!!sib);
   var me9=(D.units||[]).filter(function(u){return u.id===D.cur})[0],parts=(D.units||[]).filter(function(u){return gk(u)===gk(me9)});
-  var h='<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
+  var h=(VIEW==='feed'?fStrip():'')+'<div class="chips'+(parts.length>1&&!sib?' parts':'')+'">'+(parts.length>1&&!sib?parts:[]).map(function(u){var lb=u.label;return '<div class="chip'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</div>'}).join('')+'</div>';
   /* v2284: вкладки соцсетей (вариант А руководителя) — Instagram, Telegram, YouTube, Vk, Rutube; на телефоне части проекта — «таблетками» в шапке */
   var nets=(D.nets||['Instagram']).slice();if(sib){var s9=MEM[sib.id]||memGet(sib.id);((s9&&s9.nets)||[]).forEach(function(n){if(nets.indexOf(n)===-1)nets.push(n)})}
   var NETC=nets.indexOf(NET)!==-1?NET:(nets.indexOf('Instagram')!==-1?'Instagram':nets[0]||'Instagram');   /* v2308: нет Instagram (Bimmep, Sovavto) — сразу Telegram */if(nets.length>1)h+='<div class="ntabs">'+nets.map(function(n){return '<span class="'+(n===NETC?'on':'')+'" data-n="'+n+'">'+n+'</span>'}).join('')+'</div>';
@@ -683,7 +686,13 @@ function render(){
 /* v2278: вышедший пост — на компьютере крупно по центру, как в Instagram (вариант В руководителя); на телефоне — карточка снизу; на планшете — только лента (открывает Instagram) */
 /* v2281: ленты всех проектов загружаются заранее, по одной в фоне — переключение мгновенное */
 var NET=(function(){try{return localStorage.getItem('nv:net')||'Instagram'}catch(e){return 'Instagram'}})(),NETM={};
-function bindFeedTop(a){Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
+
+/* v2374 (руководитель 15.12.2026, вариант D): «Лента» — сверху проекты кружками (зелёное кольцо — пост сегодня, красное — давно), ниже сетка выбранного проекта */
+function feedTs(L){var ts=0;L.forEach(function(u){var X=MEM[u.id]||memGet(u.id);if(X){var t=((X.posts||[])[0]||{}).ts;if(t&&Date.parse(t)>ts)ts=Date.parse(t)}['Telegram','Vk','YouTube','Rutube'].forEach(function(n){var Y=NETM[u.id+'|'+n];if(!Y){try{Y=JSON.parse(localStorage.getItem('net:'+u.id+'|'+n)||'null')}catch(e){}}var t2=Y&&((Y.posts||[])[0]||{}).ts;if(t2&&Date.parse(t2)>ts)ts=Date.parse(t2)});var x=(FTBL.rows||{})[u.p];if(x&&x.last>ts)ts=x.last});return ts}
+function fStrip(){if(!D||!D.units)return '';var G={},GO=[];D.units.forEach(function(u){var k=gk(u);if(!G[k]){G[k]=[];GO.push(k)}G[k].push(u)});var me9=(D.units||[]).filter(function(u){return u.id===D.cur})[0],cg=me9?gk(me9):'';
+  return '<div class="stb fst">'+GO.map(function(k){var L=G[k],u=L[0],ts=feedTs(L),d=ts?Math.round((Date.parse(mskDay(0))-Date.parse(mskDayOf(new Date(ts).toISOString())))/864e5):null,c=d===0?' gr':d!=null&&d>=3?' rd':'',nm=gName(L);return '<div class="stc'+c+(k===cg?' on':'')+'" data-u="'+esc(u.id)+'"><span class="sti">'+icH(u.p,nm)+'</span><span class="stn">'+esc(nm.split(/\s+/)[0])+'</span></div>'}).join('')+'</div>'}
+function bindStrip(a){Array.prototype.forEach.call(a.querySelectorAll('.fst .stc'),function(x){x.onclick=function(){var id=x.getAttribute('data-u');FHOME=0;if(id!==D.cur)load(id);else{render();window.scrollTo(0,0)}}});var on=a.querySelector('.fst .stc.on');if(on)try{on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-40)}catch(e){}}
+function bindFeedTop(a){Array.prototype.forEach.call([0],function(){try{bindStrip(a)}catch(e){}});Array.prototype.forEach.call(a.querySelectorAll('.chip'),function(c){c.onclick=function(){var id=c.getAttribute('data-u');if(id!==D.cur)load(id)}});
   Array.prototype.forEach.call(a.querySelectorAll('.ntabs span'),function(t){t.onclick=function(){NET=t.getAttribute('data-n');try{localStorage.setItem('nv:net',NET)}catch(e){}render();window.scrollTo(0,0)}})}
 function mPills(L){var m=$('mtitle');if(!m)return;if(VIEW!=='feed'||innerWidth>=700||!L.length){m.classList.remove('pills');return}m.classList.add('pills');
   m.innerHTML=L.map(function(u){var lb=L.length>1?u.label:(gName([u])||u.label);return '<span class="mp'+(u.id===D.cur?' on':'')+'" data-u="'+esc(u.id)+'">'+esc(lb)+'</span>'}).join('');
@@ -1311,7 +1320,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2373';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2374';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
