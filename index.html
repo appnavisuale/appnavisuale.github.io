@@ -6,7 +6,7 @@
 /* v2231: стиль Эйвы — тёмное пространство, зелёный свет (#08221E, #0C2F29, #5FD9AE, #EEF6F3, Manrope) */
 :root{--sp:#08221E;--dp:#0C2F29;--li:#5FD9AE;--tx:#EEF6F3;--mu:rgba(238,246,243,.55);--ln:rgba(95,217,174,.16);--gl:rgba(95,217,174,.35);--ac:#5FD9AE;--or:#5FD9AE;--rd:#ff7a7a;--soft:rgba(238,246,243,.06)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--sp)}
+html,body{background:var(--sp)}html,body{overscroll-behavior-y:none}
 body{margin:0;color:var(--tx);font-family:Manrope,-apple-system,sans-serif;font-size:13px;-webkit-user-select:none;user-select:none;min-height:100vh;
   background:radial-gradient(120% 60% at 80% -10%,rgba(95,217,174,.22),transparent 60%),radial-gradient(90% 50% at -10% 10%,rgba(95,217,174,.10),transparent 60%),var(--sp)}
 .chips{display:flex;gap:8px;padding:14px 14px 6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:6;background:linear-gradient(var(--sp) 70%,rgba(8,34,30,0));backdrop-filter:blur(8px)}
@@ -1225,7 +1225,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2364';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2365';(function(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}})();
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
