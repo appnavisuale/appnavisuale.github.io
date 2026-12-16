@@ -716,6 +716,12 @@ body.lt #app .chips.parts .chip.on{color:#1d2b27!important;border-bottom-color:#
 body.lt #app .chips.parts{background:rgba(245,242,236,.96)!important;border-bottom:1px solid rgba(29,43,39,.08)!important}
 body.th-white.lt #app .chips.parts{background:rgba(255,255,255,.96)!important}body.th-white.lt #app .chips.parts .chip.on{border-bottom-color:#45818e!important}
 body.th-white.lt #app,body.th-white.lt #main{background:#fff}
+
+/* 2483: светлые темы — заголовки «Нужно внимание / В норме», полоски здоровья, «и ещё», шапка при прокрутке, без мятного света снизу */
+body.lt .hlg{color:rgba(29,43,39,.45)!important}body.lt .hlb{background:rgba(29,43,39,.08)!important}body.lt #hlall span{color:rgba(29,43,39,.55)!important}
+body.lt .cbh em{filter:brightness(.72) saturate(1.3)}body.lt .hlb u{filter:brightness(.85)}
+body.th-paper.lt #ttop{background:#F5F2EC!important}body.th-white.lt #ttop{background:#fff!important}body.th-graph #ttop{background:#141617!important}body.th-night #ttop{background:#06140F!important}
+body.th-paper.lt #eglow,body.th-white.lt #eglow{display:none!important}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -1714,7 +1720,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2482';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2483';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
