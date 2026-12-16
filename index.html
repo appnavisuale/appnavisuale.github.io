@@ -748,6 +748,11 @@ body.th-cloud.lt #main .tb2.on,body.th-cloud.lt .ds9 .dstg span.on{background:#1
 body.th-cloud.lt #tbar span{background:#fff!important;color:#1A1A1A!important;box-shadow:0 2px 10px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.05)}
 body.th-cloud #bnav{background:#FFFFFF!important;border-top:1px solid rgba(0,0,0,.06)!important;box-shadow:0 -6px 24px rgba(0,0,0,.05)!important}body.th-cloud #bnav div{color:rgba(26,26,26,.55)!important}body.th-cloud #bnav div.on{background:#F0F0EF!important;color:#1A1A1A!important}
 body.th-cloud.lt .cbav.bg{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C9D8F2!important}body.th-cloud.lt #app .chips.parts{background:rgba(255,255,255,.96)!important}body.th-cloud.lt #app .chips.parts .chip.on{border-bottom-color:#1A1A1A!important}
+
+/* 2488: «Мои / Команда» в цвет темы */
+body.th-sand .tkt span.on{background:#3b2f22}body.th-fog .tkt span.on{background:#243142}body.th-white .tkt span.on{background:#45818e}body.th-cloud .tkt span.on{background:#1A1A1A;border-radius:20px}body.th-cloud .tkt span{border-radius:20px}
+body.th-graph .tkt span.on,body.th-mid .tkt span.on,body.th-obs .tkt span.on,body.th-ame .tkt span.on{background:rgba(255,255,255,.14)}body.th-graph .tkt span,body.th-mid .tkt span,body.th-obs .tkt span,body.th-ame .tkt span{color:rgba(255,255,255,.55)}
+body.th-graph .stb .stn,body.th-mid .stb .stn,body.th-obs .stb .stn,body.th-ame .stb .stn{color:rgba(255,255,255,.6)}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -1753,7 +1758,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2487';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2488';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
