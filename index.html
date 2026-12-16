@@ -645,7 +645,7 @@ body:has(#cp.on) #eglow,body:has(#side.open) #eglow{display:none}}
 .ntn{cursor:default}.ntb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ntb span{font-size:12.5px;padding:6px 11px;border-radius:3px;background:#0C2F29;color:#fff;cursor:pointer}.ntb span.w{background:#EEF4F1;color:#0C2F29}.ntb .ntd{font-style:normal;color:#2f9e6f;font-size:13px}
 
 /* v2382: личный кабинет */
-.cab{max-width:640px;padding:6px 20px 130px;color:#fff}.cab .bk9{color:#5FD9AE;font-size:14px;cursor:pointer;display:inline-block;margin:4px 0 6px}
+body.intg .bk9{display:none!important}.cab{max-width:640px;padding:6px 20px 130px;color:#fff}.cab .bk9{color:#5FD9AE;font-size:14px;cursor:pointer;display:inline-block;margin:4px 0 6px}
 .cbhd{display:flex;align-items:center;gap:14px;padding:10px 0 12px}.cbhd b{display:block;font-weight:300;font-size:26px}.cbhd small{color:rgba(255,255,255,.55);font-size:13px}
 .cbav{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;background:#e8743b;color:#fff;font-weight:700;font-size:13px}.cbav.bg{width:62px;height:62px;font-size:22px;box-shadow:0 0 0 2px #08221E,0 0 0 3.5px rgba(95,217,174,.6)}.cbav img{width:100%;height:100%;object-fit:cover}
 .cbpj{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.cbpj .pi{width:28px!important;height:28px!important;margin:0!important;border-radius:50%}
@@ -2048,7 +2048,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2548';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2549';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
