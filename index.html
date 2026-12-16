@@ -894,6 +894,18 @@ body.thl .nfi{background:rgba(255,255,255,.85)!important;box-shadow:0 12px 30px 
 
 /* 2532: белые листы в тёмных темах — подписи и крестик тёмно-серые, читаются */
 .sh9 .sp{--mu:rgba(29,33,36,.55);--wm:rgba(29,33,36,.6);--tx:#1d2124;color:#1d2124}.sh9 .sp .s9,html body .sh9 .sp .s9,html body .sh9 .sp div.s9,.sh9 .sp .tht small,.sh9 .sp small,.sh9 .sp .shx{color:rgba(29,33,36,.5)!important}.sh9 .sp .tht span,.sh9 .sp h3{color:#1d2124!important}
+
+/* 2533: в веере аватар проекта во весь круг; много сетей — шире дуга, без наслоений */
+.nfc .sti,.nfc>*{width:100%!important;height:100%!important;margin:0!important;position:static!important}.nfc .sti .pi,.nfc .sti img.pi,.nfc .pi,.nfc img{width:100%!important;height:100%!important;margin:0!important;border-radius:50%;object-fit:cover;max-width:none!important}
+
+.nfw.many .nfi{width:50px!important;height:50px!important;margin:-25px 0 0 -25px!important}.nfw.many .nfi>b{width:34px!important;height:34px!important}.nfw.many .nfi>b svg{width:19px!important;height:19px!important}
+
+/* 2534 (руководитель 16.12.2026): логотипы сетей во весь круг, аватар проекта во весь круг, много сетей — шире радиус */
+.nfi{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important;overflow:hidden}
+.nfi>b{width:100%!important;height:100%!important;border-radius:50%!important}.nfi>b svg{width:28px!important;height:28px!important}
+.nfi.on{box-shadow:0 0 0 3px var(--sp,#08221E),0 0 0 5px #fff,0 10px 28px rgba(0,0,0,.45)!important;overflow:visible}.nfi.on>b{border-radius:50%!important}
+.nfw.many .nfi{width:56px!important;height:56px!important;margin:-28px 0 0 -28px!important}.nfw.many .nfi>b{width:100%!important;height:100%!important}.nfw.many .nfi>b svg{width:25px!important;height:25px!important}
+body.thl .nfi{background:none!important}body.thl .nfi.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--a),0 10px 28px rgba(0,0,0,.2)!important}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -1004,9 +1016,9 @@ function bindFeedTop(a){Array.prototype.forEach.call([0],function(){try{bindStri
   var sw=a.querySelector('#nrsw');if(sw)sw.onclick=function(){netSheet(String(sw.getAttribute('data-nets')||'').split('|').filter(Boolean),NETV)}}
 /* 2505 (руководитель 16.12.2026, вариант B): выбор сети — карточка выпадает прямо от «Instagram ⌄»: логотип, подписчики, ✓ у выбранной */
 /* 2526 (руководитель 16.12.2026, вариант B на пробу): сети веером вокруг кружка проекта; вернуть A — NETUI='card' */
-var NETUI='fan';
-function netFan(nets,cur,anc){var r=anc.querySelector('.sti').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2+58,o=document.createElement('div');o.className='nfw';
-  var n=nets.length,span=n<=2?62:n===3?96:126,lf=cx<innerWidth/2,a0=lf?-10:190-span,a1=a0+span,NN=(D&&D.netsN)||{};if(!lf){var t9=a0;a0=a1;a1=t9}
+var NETUI='fan';function n9a(n){var sp=n<=2?62:n===3?96:Math.min(90,34*(n-1));return n>1?64*(n-1)/(sp*Math.PI/180):0}   /* радиус, чтобы логотипы не наслаивались */
+function netFan(nets,cur,anc){var r=anc.querySelector('.sti').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=Math.max(r.width/2+58,n9a(nets.length)),o=document.createElement('div');o.className='nfw'+(nets.length>4?' many':'');
+  var n=nets.length,span=n<=2?62:n===3?96:Math.min(90,34*(n-1)),lf=cx<innerWidth/2,a0=lf?(n>4?2:-10):(n>4?178:190)-span,a1=a0+span,NN=(D&&D.netsN)||{};if(!lf){var t9=a0;a0=a1;a1=t9}
   var sti9=anc.querySelector('.sti'),cl9=sti9.cloneNode(true);Array.prototype.forEach.call(cl9.querySelectorAll('.stnet'),function(z){z.remove()});
   o.innerHTML='<div class="nfb"></div><div class="nfo" style="left:'+(r.left-4)+'px;top:'+(r.top-4)+'px;width:'+(r.width+8)+'px;height:'+(r.height+8)+'px"><div class="nfc"></div></div>'+nets.map(function(nt,i){var ang=(a0+(n>1?(a1-a0)*i/(n-1):0))*Math.PI/180,x=Math.max(34,Math.min(innerWidth-34,cx+R*Math.cos(ang))),y=cy+R*Math.sin(ang),v=NN[nt];
     return '<div class="nfi'+(nt===cur?' on':'')+'" data-n="'+esc(nt)+'" style="left:'+x+'px;top:'+y+'px;--dx:'+(cx-x)+'px;--dy:'+(cy-y)+'px;transition-delay:'+(i*35)+'ms">'+netIco(nt)+'</div>'}).join('');
@@ -1949,7 +1961,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2532';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2535';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
