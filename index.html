@@ -872,6 +872,9 @@ body.thl .nfi{background:rgba(255,255,255,.96);box-shadow:0 10px 26px rgba(0,0,0
 /* 2527 (руководитель 16.12.2026, «фон всегда единый, во всех темах, абсолютно»): верх экрана плавно сходится в цвет шапки Telegram — свет темы не делает полосу под шапкой */
 #hdfade{position:fixed;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(var(--hdc,#08221E) 0%,var(--hdc,#08221E) 18%,rgba(0,0,0,0) 100%);background:linear-gradient(var(--hdc,#08221E) 0%,var(--hdc,#08221E) 18%,color-mix(in srgb,var(--hdc,#08221E) 0%,transparent) 100%)}
 html,body{background-color:var(--hdc,var(--sp))}body.tha,body{background-image:none!important}
+
+/* 2528: в веере кружок проекта остаётся чётким поверх размытия */
+.nfc{position:absolute;inset:4px;border-radius:50%;overflow:hidden}.nfc>*{display:block;border-radius:50%}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -985,9 +988,10 @@ function bindFeedTop(a){Array.prototype.forEach.call([0],function(){try{bindStri
 var NETUI='fan';
 function netFan(nets,cur,anc){var r=anc.querySelector('.sti').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2+76,o=document.createElement('div');o.className='nfw';
   var n=nets.length,span=n<=2?55:n===3?85:115,lf=cx<innerWidth/2,a0=lf?-10:190-span,a1=a0+span,NN=(D&&D.netsN)||{};if(!lf){var t9=a0;a0=a1;a1=t9}
-  o.innerHTML='<div class="nfb"></div><div class="nfo" style="left:'+(r.left-4)+'px;top:'+(r.top-4)+'px;width:'+(r.width+8)+'px;height:'+(r.height+8)+'px"></div>'+nets.map(function(nt,i){var ang=(a0+(n>1?(a1-a0)*i/(n-1):0))*Math.PI/180,x=Math.max(34,Math.min(innerWidth-34,cx+R*Math.cos(ang))),y=cy+R*Math.sin(ang),v=NN[nt];
+  var sti9=anc.querySelector('.sti'),cl9=sti9.cloneNode(true);Array.prototype.forEach.call(cl9.querySelectorAll('.stnet'),function(z){z.remove()});
+  o.innerHTML='<div class="nfb"></div><div class="nfo" style="left:'+(r.left-4)+'px;top:'+(r.top-4)+'px;width:'+(r.width+8)+'px;height:'+(r.height+8)+'px"><div class="nfc"></div></div>'+nets.map(function(nt,i){var ang=(a0+(n>1?(a1-a0)*i/(n-1):0))*Math.PI/180,x=Math.max(34,Math.min(innerWidth-34,cx+R*Math.cos(ang))),y=cy+R*Math.sin(ang),v=NN[nt];
     return '<div class="nfi'+(nt===cur?' on':'')+'" data-n="'+esc(nt)+'" style="left:'+x+'px;top:'+y+'px;--dx:'+(cx-x)+'px;--dy:'+(cy-y)+'px;transition-delay:'+(i*35)+'ms">'+netIco(nt)+'<small>'+(v?num(v):esc(nt))+'</small></div>'}).join('');
-  document.body.appendChild(o);requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('op')})});try{TG&&TG.HapticFeedback&&TG.HapticFeedback.impactOccurred('light')}catch(e){}
+  document.body.appendChild(o);try{var nc=o.querySelector('.nfc');cl9.style.cssText+=';width:'+r.width+'px;height:'+r.height+'px;margin:0;opacity:1;box-shadow:none';nc.appendChild(cl9)}catch(e){}requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('op')})});try{TG&&TG.HapticFeedback&&TG.HapticFeedback.impactOccurred('light')}catch(e){}
   var cl=function(){o.classList.remove('op');setTimeout(function(){o.remove()},260)};o.querySelector('.nfb').onclick=cl;o.querySelector('.nfo').onclick=cl;
   Array.prototype.forEach.call(o.querySelectorAll('.nfi'),function(t){t.onclick=function(){var nt=t.getAttribute('data-n');try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged()}catch(e){}cl();if(nt===cur)return;NET=nt;try{localStorage.setItem('nv:net',NET)}catch(e){}render();window.scrollTo(0,0)}})}
 function netSheet(nets,cur,anc){var sw=anc||$('nrsw'),NN=(D&&D.netsN)||{},pf=function(v){var a=v%10,b=v%100;return a===1&&b!==11?'подписчик':a>=2&&a<=4&&(b<12||b>14)?'подписчика':'подписчиков'};if(!sw)return netSheetOld(nets,cur);
@@ -1926,7 +1930,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2527';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2528';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
