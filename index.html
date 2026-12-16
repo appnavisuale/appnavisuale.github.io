@@ -1544,7 +1544,7 @@ function bAny(id){var b=bById(id);if(b)return b;for(var i=0;i<(ARCH||[]).length;
 var MSK={timeZone:'Europe/Moscow'};
 function dkey(d){return new Date(d).toLocaleDateString('en-CA',MSK)}
 function dueTxt(due){if(!due)return '';var d=new Date(due),k=dkey(d),t=dkey(Date.now()),y=dkey(Date.now()-864e5),m=dkey(Date.now()+864e5),hm=d.toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});
-  var dd=k===t?'сегодня':k===m?'завтра':k===y?'вчера':d.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'});return dd+(hm&&hm!=='00:00'&&hm!=='12:00'?', '+hm+' мск':'')}
+  var dd=k===t?'сегодня':k===m?'завтра':k===y?'вчера':d.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'});return dd+(hm&&hm!=='00:00'?', '+hm+' мск':'')}
 function lateDays(due){var a=new Date(dkey(due)),b=new Date(dkey(Date.now()));return Math.round((b-a)/864e5)}
 function who(t){return (t.assignees||[]).map(function(n){return String(PEOPLE[n]||n).split(' ')[0]}).join(', ')}
 /* v2268: просрочено — по точному времени срока, как считает панель */
@@ -2074,7 +2074,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2559';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2560';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
