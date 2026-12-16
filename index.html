@@ -775,12 +775,24 @@ body.lt #app .av .bd{box-shadow:0 0 0 3px rgba(255,255,255,.9)!important;color:#
 .ey9h{font-weight:200;font-size:40px;line-height:1.1;color:var(--tx)}.ey9p{font-size:15px;line-height:1.5;color:var(--mu);margin:12px 0 26px;max-width:320px}
 .ey9 .b.p{display:inline-block;padding:14px 26px;flex:none!important;height:auto!important;width:auto!important;min-height:0!important}.ey9g{width:170px;height:170px}
 body.lt .ey9h{color:#1d2b27}body.lt .ey9p{color:rgba(29,43,39,.6)}body.lt .ey9g{background:radial-gradient(closest-side,rgba(47,158,111,.38),rgba(95,217,174,.18) 45%,rgba(95,217,174,0))}body.lt .ey9g i{background:radial-gradient(closest-side,#fff,rgba(150,240,205,.7) 60%,rgba(95,217,174,0))}
-body.th-mid .ey9g{filter:hue-rotate(70deg)}body.th-ame .ey9g{filter:hue-rotate(110deg)}body.th-obs .ey9g,body.th-graph .ey9g{filter:grayscale(1) brightness(1.2)}
+
 @media (prefers-reduced-motion:reduce){.ey9g{animation:none}}
 
 /* 2494 (руководитель 16.12.2026, «прижата к низу — как в Claude»): панель выше, значки подняты, снизу запас под полоску iPhone */
 #bnav{height:calc(86px + env(safe-area-inset-bottom))!important;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;padding-top:2px!important}
 #app,#tk{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+
+/* 2495 (руководитель 16.12.2026, «образ Эйвы — очень мягкий, нежный, рассеивающийся, градиенты под цвета темы»): свет без яркой середины и без границ — два крупных размытых облака цвета темы, медленно дышат и плывут */
+body{--eg:95,217,174}body.th-mid{--eg:120,160,255}body.th-ame{--eg:185,140,255}body.th-obs,body.th-graph{--eg:215,222,228}body.th-sand{--eg:214,170,118}body.th-fog{--eg:130,168,210}body.th-cloud{--eg:150,186,240}body.th-white{--eg:69,160,170}body.th-paper{--eg:120,200,160}
+.ey9g{width:300px!important;height:300px!important;margin:-30px 0 -4px!important;background:none!important;animation:none!important;filter:none!important;position:relative}
+.ey9g i{display:none!important}
+.ey9g:before,.ey9g:after{content:'';position:absolute;border-radius:50%;filter:blur(44px)}
+.ey9g:before{inset:0;background:radial-gradient(closest-side,rgba(var(--eg),0.4200) 0%,rgba(var(--eg),0.3468) 8%,rgba(var(--eg),0.2812) 16%,rgba(var(--eg),0.2230) 25%,rgba(var(--eg),0.1721) 33%,rgba(var(--eg),0.1283) 41%,rgba(var(--eg),0.0914) 50%,rgba(var(--eg),0.0612) 58%,rgba(var(--eg),0.0375) 66%,rgba(var(--eg),0.0199) 75%,rgba(var(--eg),0.0082) 83%,rgba(var(--eg),0.0018) 91%,rgba(var(--eg),0.0000) 100%);animation:ey9a 9s ease-in-out infinite}
+.ey9g:after{inset:16% 10% 4% 22%;background:radial-gradient(closest-side,rgba(var(--eg),0.3000) 0%,rgba(var(--eg),0.2477) 8%,rgba(var(--eg),0.2009) 16%,rgba(var(--eg),0.1593) 25%,rgba(var(--eg),0.1229) 33%,rgba(var(--eg),0.0917) 41%,rgba(var(--eg),0.0653) 50%,rgba(var(--eg),0.0437) 58%,rgba(var(--eg),0.0268) 66%,rgba(var(--eg),0.0142) 75%,rgba(var(--eg),0.0058) 83%,rgba(var(--eg),0.0013) 91%,rgba(var(--eg),0.0000) 100%);animation:ey9c 13s ease-in-out infinite}
+body.lt .ey9g:before{background:radial-gradient(closest-side,rgba(var(--eg),0.5440) 0%,rgba(var(--eg),0.4493) 8%,rgba(var(--eg),0.3643) 16%,rgba(var(--eg),0.2890) 25%,rgba(var(--eg),0.2229) 33%,rgba(var(--eg),0.1662) 41%,rgba(var(--eg),0.1184) 50%,rgba(var(--eg),0.0792) 58%,rgba(var(--eg),0.0485) 66%,rgba(var(--eg),0.0258) 75%,rgba(var(--eg),0.0106) 83%,rgba(var(--eg),0.0022) 91%,rgba(var(--eg),0.0000) 100%)}body.lt .ey9g:after{background:radial-gradient(closest-side,rgba(var(--eg),0.3840) 0%,rgba(var(--eg),0.3171) 8%,rgba(var(--eg),0.2571) 16%,rgba(var(--eg),0.2040) 25%,rgba(var(--eg),0.1574) 33%,rgba(var(--eg),0.1173) 41%,rgba(var(--eg),0.0835) 50%,rgba(var(--eg),0.0560) 58%,rgba(var(--eg),0.0342) 66%,rgba(var(--eg),0.0182) 75%,rgba(var(--eg),0.0075) 83%,rgba(var(--eg),0.0016) 91%,rgba(var(--eg),0.0000) 100%)}
+@keyframes ey9a{0%,100%{transform:scale(.94) translate(0,0);opacity:.85}50%{transform:scale(1.05) translate(-4%,3%);opacity:1}}
+@keyframes ey9c{0%,100%{transform:translate(0,0) scale(1);opacity:.7}50%{transform:translate(6%,-5%) scale(1.08);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ey9g:before,.ey9g:after{animation:none}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -1786,7 +1798,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2494';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2496';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
