@@ -766,6 +766,17 @@ body.th-sand.lt .tki b,body.th-sand.lt #main .vh h1,body.th-sand.lt .ds9 .dsgh,b
 
 /* 2492: «+» на аватаре ленты в светлых темах — светлая обводка, белый плюс */
 body.lt #app .av .bd{box-shadow:0 0 0 3px rgba(255,255,255,.9)!important;color:#fff!important;background:#2f9e6f!important}
+
+/* 2493: экран «Эйва» */
+.ey9{min-height:calc(100vh - 210px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px}
+.ey9g{width:150px;height:150px;border-radius:50%;position:relative;margin-bottom:26px;background:radial-gradient(closest-side,rgba(95,217,174,.55),rgba(95,217,174,.22) 45%,rgba(95,217,174,0));animation:ey9b 5s ease-in-out infinite}
+.ey9g i{position:absolute;inset:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(230,255,245,.95),rgba(150,240,205,.6) 60%,rgba(95,217,174,0))}
+@keyframes ey9b{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+.ey9h{font-weight:200;font-size:40px;line-height:1.1;color:var(--tx)}.ey9p{font-size:15px;line-height:1.5;color:var(--mu);margin:12px 0 26px;max-width:320px}
+.ey9 .b.p{display:inline-block;padding:14px 26px;flex:none!important;height:auto!important;width:auto!important;min-height:0!important}.ey9g{width:170px;height:170px}
+body.lt .ey9h{color:#1d2b27}body.lt .ey9p{color:rgba(29,43,39,.6)}body.lt .ey9g{background:radial-gradient(closest-side,rgba(47,158,111,.38),rgba(95,217,174,.18) 45%,rgba(95,217,174,0))}body.lt .ey9g i{background:radial-gradient(closest-side,#fff,rgba(150,240,205,.7) 60%,rgba(95,217,174,0))}
+body.th-mid .ey9g{filter:hue-rotate(70deg)}body.th-ame .ey9g{filter:hue-rotate(110deg)}body.th-obs .ey9g,body.th-graph .ey9g{filter:grayscale(1) brightness(1.2)}
+@media (prefers-reduced-motion:reduce){.ey9g{animation:none}}
 </style></head>
 <body>
 <div id="shell"><aside id="side"><div class="logo"><i></i>Navisuale</div><div id="nav"></div><div class="shd" id="plh">ПРОЕКТЫ</div><div id="plist"></div><div class="me" id="me"></div></aside><div id="dbg"></div><div id="eglow"></div><div id="bnav"></div><div id="tbar"></div><div id="ttop"></div><div id="tava"></div><div id="rail"></div>
@@ -1217,7 +1228,7 @@ var PREVV='',GOV=0;function go(v){if(v!=='tasks'&&v!=='ntf'&&SHOWA&&SHOWA!==4)SH
   if(v==='feed'){$('plh').textContent='ПРОЕКТЫ';feedStart();sideList();return}
   if(v==='ntf'){SHOWA=4;sideList();ntfView();return}
   if(v==='me'){CABP=null;CABT=null;sideList();cabView();return}   /* v2377: уведомления — свой экран поверх текущего раздела, «Назад» — туда, где был */
-  if(v==='eywa'){sideList();$('tk').innerHTML='<div class="vh"><div><h1>Эйва</h1><div class="sub">Разговор с Эйвой скоро будет прямо здесь</div></div></div><div class="empty">Пока пиши Эйве в чат — голосом или текстом, как обычно<br><br><span class="b p" id="toE" style="display:inline-block;padding:13px 22px">Открыть чат с Эйвой</span></div>';
+  if(v==='eywa'){sideList();$('tk').innerHTML='<div class="ey9"><div class="ey9g"><i></i></div><div class="ey9h">Эйва</div><div class="ey9p">Разговор с Эйвой скоро будет прямо здесь. Пока пиши ей в чат — голосом или текстом, как обычно</div><span class="b p" id="toE">Открыть чат с Эйвой</span></div>';   /* 2493: экран «Эйва» — по центру, мягкий дышащий свет, одна фраза и кнопка */
     $('toE').onclick=function(){var u='https://t.me/navisuale_tasks_bot';if(TG&&TG.initData){try{TG.openTelegramLink(u)}catch(e){}setTimeout(function(){try{TG.close()}catch(e){}},250)}else{location.href='tg://resolve?domain=navisuale_tasks_bot';setTimeout(function(){window.open(u,'_blank')},1200)}};return}
   $('plh').textContent='ПРОЕКТЫ';if(!showCached())$('tk').innerHTML='<div class="ld">Открываю задачи…</div>';
   sbReady(function(){loadBoards(function(){sideList();if(VIEW==='day')dayView();else if(VIEW==='arch')archView();else tasksView()})})}
@@ -1771,7 +1782,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
     run('taskDo',[TOK,'lrename',{list:lid,name:nw}],function(){toast('✓ Колонка — «'+nw+'»');keepScreen()})};
   n.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){done(false)}};n.onblur=function(){done(true)}}
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
-var APPV='2492';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+var APPV='2493';var APPCK=0;function appCheck(){if(Date.now()-APPCK<60000)return;APPCK=Date.now();try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV='(\d+)'/);if(!m||m[1]===APPV)return;var k='nv:rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}).catch(function(){})}catch(e){}}appCheck();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')appCheck()});window.addEventListener('scroll',function(){var on=window.scrollY>6;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});   /* v2376: полоса под кнопками сверху — только когда экран прокручен */   /* v2373: новая версия — и при возвращении в приложение, не только при запуске */
 /* v2279: режим «глазами человека» — руководитель видит приложение как любой человек команды, только просмотр */
 function appClear(){try{Object.keys(localStorage).forEach(function(k){if(/^nv:(h:|bd|today|ic)|^grid:/.test(k))localStorage.removeItem(k)})}catch(e){}}
