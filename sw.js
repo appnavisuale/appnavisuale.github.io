@@ -1,6 +1,7 @@
 /* 2932 Navisuale — открывается сразу: сохранённая копия страницы мгновенно, свежая скачивается в фоне (новую версию приложение подхватит само, appCheck). Нет копии — сеть */
-var C='nv-app-2';
+var C='nv-app-3';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(K){return Promise.all(K.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||r.mode!=='navigate')return;var u=new URL(r.url);if(u.origin!==location.origin)return;var key=u.origin+u.pathname;
-  e.respondWith(caches.open(C).then(function(c){var net=fetch(r).then(function(x){if(x&&x.ok)c.put(key,x.clone());return x});return c.match(key).then(function(m){if(m){net.catch(function(){});return m}return net})}))});
+  /* 3085 (руководитель 17.12.2026, «всё время что-то старое»): сначала сеть — до 2,5 секунды; не успела или нет связи — сохранённая копия. Раньше копия всегда отдавалась первой, и после каждой выкладки на телефоне была позапрошлая версия */
+  e.respondWith(caches.open(C).then(function(c){var net=fetch(r,{cache:'no-store'}).then(function(x){if(x&&x.ok)c.put(key,x.clone());return x});return new Promise(function(res){var done=false,fb=function(){c.match(key).then(function(m){if(done)return;if(m){done=true;res(m)}})};var t=setTimeout(fb,2500);net.then(function(x){if(done)return;done=true;clearTimeout(t);res(x)},function(){clearTimeout(t);c.match(key).then(function(m){if(done)return;done=true;res(m||Response.error())})})})}))});
