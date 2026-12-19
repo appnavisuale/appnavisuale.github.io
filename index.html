@@ -258,7 +258,7 @@ body:before{filter:none;background:radial-gradient(closest-side,rgba(95,217,174,
 
 /* v2269: перетаскивание */
 .colh{cursor:grab}.col .tc{touch-action:manipulation}
-.dg-ghost{opacity:.25}.dg-chosen{box-shadow:0 0 0 1px rgba(255,255,255,.5)}.dg-drag{transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:.95}
+.dg-ghost{opacity:.25}#g .dg-lift9{transform:scale(1.04);box-shadow:0 14px 32px rgba(0,0,0,.35);z-index:3;transition:transform .15s,box-shadow .15s}.dg-chosen{box-shadow:0 0 0 1px rgba(255,255,255,.5)}.dg-drag{transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:.95}
 /* v2269: просрочка — карточка мягко светится красным (вариант 2, руководитель 14.12.2026) */
 .tc.late{border-color:rgba(255,94,4,.35);background:linear-gradient(90deg,rgba(255,94,4,.13),rgba(12,47,41,.55) 70%);box-shadow:0 0 22px rgba(255,94,4,.12)}
 .rdt{color:var(--rd)}.col{min-height:60px}
@@ -2765,14 +2765,18 @@ function render(){if(D&&!D.err){if(unitsOk(D.units))unitsSet(D.units);else if(UN
   D.posts.forEach(function(p,i){var q=nm+i,bc=!stair?'':i===0?(q%3?' btl':' bt'):(q-3<nm?' bt':'');h+='<div class="t pub'+bc+'" data-p="'+i+'" style="'+(p.img?'background-image:url('+esc(iu(p.img))+')':'background:#0C2F29')+'">'+(p.pin?'<span class="ic pin9"><svg viewBox="0 0 24 24" width="17" height="17" fill="#fff"><path d="M14.5 3.5l6 6-2.2.6-3.6 3.6.4 4.1-1.6 1.6-3.7-3.7L5 20.5l-1.5-1.5 4.8-4.8-3.7-3.7 1.6-1.6 4.1.4 3.6-3.6z"/></svg></span>':p.vid?'<span class="ic">▶</span>':p.car?'<span class="ic car9">❐</span>':'')+(stair&&i===0?'<span class="lb">ВЫШЛО</span>':'')+tm9(p.ts)+'</div>'});
   h+='</div></div>'+(sib?'<div class="fd2" id="fd2"><div class="ld">Собираю ленту…</div></div>':'');
   a.innerHTML=h;if(VIEW==='feed')sideList();bindFeedTop(a);
-  Array.prototype.forEach.call(a.querySelectorAll('.fd1 .t.pub'),function(t){t.onclick=function(){pubOpen(D,D.posts[+t.getAttribute('data-p')])}});
+  Array.prototype.forEach.call(a.querySelectorAll('.fd1 .t.pub'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;pubOpen(D,D.posts[+t.getAttribute('data-p')])}});
   feed2();if(!render._pf){render._pf=1;setTimeout(feedPrefetch,1500)}
   Array.prototype.forEach.call(a.querySelectorAll('.t.plan'),function(t){t.onclick=function(){if(Date.now()-(window._dragEnd||0)<300)return;openPost(+t.getAttribute('data-i'))}});
   fabAdd();if($('avp'))$('avp').onclick=function(){TGT=null;addMenu()};
   if(SORT){try{SORT.destroy()}catch(e){}SORT=null}
-  if(window.Sortable&&$('g'))SORT=Sortable.create($('g'),{animation:160,delay:260,delayOnTouchOnly:true,touchStartThreshold:6,draggable:'.plan',
-    onMove:function(e){return e.related.classList.contains('plan')},
-    onStart:function(){BUSY=1},onEnd:function(e){BUSY=0;window._dragEnd=Date.now();if(e.oldIndex===e.newIndex)return;var nw=[];Array.prototype.forEach.call($('g').querySelectorAll('.t.plan'),function(x){nw.push(D.mine[+x.getAttribute('data-i')])});D.mine=nw;render();run('gridOrder',[TOK,D.cur,nw.map(function(x){return x.id})],function(){toast('✓ Порядок сохранила')})}});
+  /* 3327 (руководитель 19.12.2026): вышедшие посты тоже перетаскиваются — порядок как в сетке Instagram, для всех, новые встают наверх */
+  if(window.Sortable&&$('g'))SORT=Sortable.create($('g'),{animation:180,delay:300,delayOnTouchOnly:true,touchStartThreshold:6,draggable:'.plan,.pub',ghostClass:'dg-ghost',chosenClass:'dg-lift9',
+    onMove:function(e){return e.related.classList.contains('plan')===e.dragged.classList.contains('plan')},
+    onChoose:function(){try{TG.HapticFeedback.impactOccurred('medium')}catch(z){}},
+    onStart:function(){BUSY=1},onEnd:function(e){BUSY=0;window._dragEnd=Date.now();if(e.oldIndex===e.newIndex)return;
+    if(e.item.classList.contains('pub')){var np=[];Array.prototype.forEach.call($('g').querySelectorAll('.t.pub'),function(x){np.push(D.posts[+x.getAttribute('data-p')])});D.posts=np;MEM[D.cur]=D;try{memSet(D)}catch(z){}render();run('gridOrderPub',[TOK,D.cur,np.map(function(x){return x.id})],function(r){if(r&&r.err)toast(r.err);else toast('✓ Порядок сохранила, у всех так же')},function(m){toast('Порядок не сохранился — '+m)});return}
+    var nw=[];Array.prototype.forEach.call($('g').querySelectorAll('.t.plan'),function(x){nw.push(D.mine[+x.getAttribute('data-i')])});D.mine=nw;render();run('gridOrder',[TOK,D.cur,nw.map(function(x){return x.id})],function(){toast('✓ Порядок сохранила')})}});
   var ch=a.querySelector('.chip.on');if(ch)ch.scrollIntoView({inline:'center',block:'nearest'});
 }
 /* v2278: вышедший пост — на компьютере крупно по центру, как в Instagram (вариант В руководителя); на телефоне — карточка снизу; на планшете — только лента (открывает Instagram) */
@@ -5826,7 +5830,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
 /* 2611 (руководитель 16.12.2026, «выкинуло из карточки в Мои задачи»): новая версия не перезагружает приложение, пока открыта карточка, окно или идёт ввод — ждёт спокойного момента */
 var APPNEW=0;function appBusy(){try{var a=document.activeElement;/* 2809 (руководитель 16.12.2026, «закрыл Студию — трек перестал, должен играть всегда»): пока играет музыка, новая версия не перезагружает приложение — подхватится, когда музыка остановится */if(window.EYS&&VIEW==='eywa'&&/rec|think|speak/.test(String(EYS.st)))return true;return ($('cp')&&$('cp').classList.contains('on'))||!!$('npop')||(function(){var L=document.querySelectorAll('.sh9,.nsh');for(var j=0;j<L.length;j++){if(!L[j].querySelector('#stu9'))return true}return false})()||($('sh')&&$('sh').classList.contains('on'))||!!(a&&/INPUT|TEXTAREA/.test(a.tagName))||!!(a&&a.isContentEditable)}catch(e){return true}}setInterval(function(){if(APPNEW&&!appBusy()&&document.visibilityState==='visible'){APPNEW=0;APPCK=0;appCheck()}},15000);
-var APPV='3327';var APPNOTE='Выходные у менеджера — «Закрываем неделю», Club early birds и свои проекты в общей сетке';   /* 3055 (руководитель 17.12.2026): после выкладки один раз тихо сверху «Обновила — …»; APPNOTE менять с каждой версией */
+var APPV='3328';var APPNOTE='Лента — вышедшие посты можно переставить как в сетке Instagram, долгим нажатием';   /* 3055 (руководитель 17.12.2026): после выкладки один раз тихо сверху «Обновила — …»; APPNOTE менять с каждой версией */
 /* 3090 (руководитель 17.12.2026, «подпись обновления ломает страницу, она прыгает»): строку «Обновила — …» не показываем нигде; APPNOTE остаётся только в коде */(function(){var sv=null;try{sv=localStorage.getItem('nv:seenv');localStorage.setItem('nv:seenv',APPV)}catch(z){}if(0&&sv&&sv!==APPV&&APPNOTE){var sh=function(){var dd=document.querySelector('.ds9 .dsd');if(VIEW==='day'&&dd){var o9=dd.innerHTML,sw9=function(f){dd.style.transition='opacity .5s ease';dd.style.opacity='0';setTimeout(function(){f();dd.style.opacity='1'},500)};sw9(function(){dd.classList.add('upd9d');dd.textContent='Обновила — '+APPNOTE});setTimeout(function(){sw9(function(){dd.classList.remove('upd9d');dd.innerHTML=o9})},5000);return}   /* 3071: дата и строка обновления сменяются плавным растворением */   /* 3067 (скрин руководителя): на «Сегодня» строка обновления встаёт вместо даты и ничего не перекрывает */var d=document.createElement('div');d.id='upd9';d.textContent='Обновила — '+APPNOTE;document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});setTimeout(function(){d.classList.remove('on');setTimeout(function(){d.remove()},600)},4200)};setTimeout(function(){if(document.body)sh();else document.addEventListener('DOMContentLoaded',sh)},3200)}})();
 /* 3055: потянул «Сегодня» вниз — проверка новой версии и свежие данные, без закрытия */
 /* 3057 (руководитель 17.12.2026, «да, хорошо»): потянул вниз на любом экране — экран обновляет свои данные; индикатор — свет Эйвы: разгорается по мере потягивания, при отпускании дышит, пока идёт обновление */
