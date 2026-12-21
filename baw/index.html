@@ -343,6 +343,10 @@ html,body{overscroll-behavior:none;touch-action:pan-y}
 .shs .pr{margin-top:10px;font-size:14px}.shs .pr b{color:var(--lime)}
 .shd{display:flex;gap:5px;padding:12px 18px 0}.shd i{width:6px;height:4px;border-radius:4px;background:#3a423c;transition:all .3s}.shd i.on{width:18px;background:var(--lime)}
 html:not(.rdy) .scr{visibility:hidden}
+.cin{border-top:0!important}
+.vwv em{position:absolute;left:30px;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;pointer-events:none}
+.vwv em:not(:empty)+*,.vwv:has(em:not(:empty)) span{opacity:.18}
+.cin button.rec{background:var(--lime)!important;color:#0b0d0c!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 9%,rgba(11,13,12,0.984) 11.9%,rgba(11,13,12,0.938) 14.8%,rgba(11,13,12,0.865) 17.8%,rgba(11,13,12,0.770) 20.7%,rgba(11,13,12,0.659) 23.6%,rgba(11,13,12,0.540) 26.5%,rgba(11,13,12,0.421) 29.4%,rgba(11,13,12,0.310) 32.3%,rgba(11,13,12,0.215) 35.2%,rgba(11,13,12,0.142) 38.2%,rgba(11,13,12,0.096) 41.1%,rgba(11,13,12,0.080) 44.0%,rgba(11,13,12,0.105) 46.8%,rgba(11,13,12,0.177) 49.5%,rgba(11,13,12,0.284) 52.2%,rgba(11,13,12,0.410) 55.0%,rgba(11,13,12,0.536) 57.8%,rgba(11,13,12,0.643) 60.5%,rgba(11,13,12,0.715) 63.2%,rgba(11,13,12,0.740) 66.0%,rgba(11,13,12,.8) 100%)!important}
@@ -701,13 +705,20 @@ function ask(q,key){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').val
  if(k){CX.asked.add(k);CX.topic=k}
  if(ASKED===3&&!CX.phone&&!/номер/.test(a))a+='<br><br>Хотите, менеджер перезвонит и ответит на всё сразу? Напишите номер';bot(a);$('qch').innerHTML=''}
 let VWT=null,VWA=null;
-function vwOn(){const w=$('vWv'),sp=w.querySelector('span');const n=Math.max(18,Math.floor((w.offsetWidth||220)/6));sp.innerHTML='<i></i>'.repeat(n);w.classList.add('on');const bars=[...sp.children];
+function vwOn(){const w=$('vWv'),sp=w.querySelector('span');const n=Math.max(12,Math.floor((w.offsetWidth||220)/9));sp.innerHTML='<i></i>'.repeat(n);let em=w.querySelector('em');if(!em){em=document.createElement('em');w.appendChild(em)}em.textContent='';w.classList.add('on');const bars=[...sp.children];
  let lvl=()=>.35+Math.random()*.5;
- try{navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const C=new (window.AudioContext||window.webkitAudioContext)(),src=C.createMediaStreamSource(st),an=C.createAnalyser();an.fftSize=256;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);VWA={st,C};lvl=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));return Math.min(1,m/40+.08)}}).catch(()=>{})}catch(e){}
  let t=0;clearInterval(VWT);VWT=setInterval(()=>{t+=.35;const L=lvl();bars.forEach((b,i)=>{const h=4+L*24*(.45+.55*Math.abs(Math.sin(t+i*.55)))*(.6+Math.random()*.4);b.style.height=h.toFixed(1)+'px'})},90)}
 function vwOff(){clearInterval(VWT);$('vWv').classList.remove('on');if(VWA){try{VWA.st.getTracks().forEach(x=>x.stop());VWA.C.close()}catch(e){}VWA=null}}
-let REC=null;function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Голос в этом браузере недоступен — напишите текстом');if(REC){REC.stop();return}
- REC=new SR();REC.lang='ru-RU';REC.interimResults=false;$('mic').classList.add('rec');vwOn();REC.onresult=e=>{VOICE=1;ask(e.results[0][0].transcript)};REC.onend=()=>{$('mic').classList.remove('rec');vwOff();REC=null};REC.onerror=()=>{vwOff();toast('Не расслышал — попробуйте ещё раз')};REC.start();hap('medium')}
+let REC=null,RTX='',RSEND=0;
+const MIC_SVG='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',STOP_SVG='<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor" stroke="none"/></svg>';
+function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Голос в этом браузере недоступен — напишите текстом');
+ if(REC){RSEND=1;try{REC.stop()}catch(e){}return}
+ RTX='';RSEND=0;REC=new SR();REC.lang='ru-RU';REC.interimResults=true;REC.continuous=true;
+ $('mic').classList.add('rec');$('mic').innerHTML=STOP_SVG;vwOn();hap('medium');
+ REC.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;RTX=t.trim();const sp=$('vWv').querySelector('em');if(sp)sp.textContent=RTX}
+ REC.onerror=e=>{const c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed')toast('Разрешите доступ к микрофону в настройках браузера');else if(c==='no-speech'&&!RTX)toast('Не расслышал — попробуйте ещё раз')};
+ REC.onend=()=>{$('mic').classList.remove('rec');$('mic').innerHTML=MIC_SVG;vwOff();REC=null;if(RTX){VOICE=1;ask(RTX);RTX=''}};
+ try{REC.start()}catch(e){REC=null;vwOff();$('mic').innerHTML=MIC_SVG;$('mic').classList.remove('rec');toast('Не получилось включить микрофон')}}
 calc();blks[0].classList.add('vis');
 
 /* v3: главная — сторис, кино, модели, подбор, экран подстраивается */
