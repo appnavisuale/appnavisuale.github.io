@@ -325,7 +325,7 @@ html,body{overscroll-behavior:none;touch-action:pan-y}
 .rings,.pdw,.mq,.drw,.chips,.pc{touch-action:pan-x pan-y}
 .tivh{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.tivh .lime{color:var(--lime);font-size:18px;font-weight:900}
 .tiv input{margin-top:6px}.tisv{font-size:12.5px;color:var(--mut);margin-top:2px}.tisv b{color:var(--lime)}
-.tiu{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.tiu{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 #s-credit.ti .save{display:none!important}
 .ql9{display:flex;align-items:center;gap:6px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
 .hq9.rd .ql9{opacity:1;transform:none}.hq9{margin-bottom:10px}
@@ -406,6 +406,10 @@ html:not(.rdy) .scr{visibility:hidden}
 .srow{display:flex;gap:8px;padding:2px 16px 8px}.srow div{flex:1;min-width:0;background:rgba(20,24,22,.7);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.srow b{display:block;color:var(--lime);font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow span{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}
 #studio .stage{height:clamp(190px,32vh,300px)!important}
 #sCar{width:86%!important;margin-bottom:-4%}
+.crt{display:flex;gap:10px}.crt button{flex:1;text-align:left;padding:11px 13px;border-radius:16px;background:var(--c1);border:1px solid rgba(205,239,62,.35);transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.crt b{display:block;font-size:15px;font-weight:800}.crt span{display:block;font-size:11px;font-weight:700;color:var(--lime);margin-top:2px}
+.crt button.on{background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c;border-color:transparent;transform:translateY(-1px);box-shadow:0 8px 20px rgba(205,239,62,.18)}.crt button.on span{color:#0b0d0c;opacity:.8}
+#s-credit.ti #tiBox .note{display:none}#s-credit.ti label.l{margin-top:6px}#s-credit.ti .crp{padding:10px 14px}#s-credit.ti .crp .big{font-size:36px}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 9%,rgba(11,13,12,0.984) 11.9%,rgba(11,13,12,0.938) 14.8%,rgba(11,13,12,0.865) 17.8%,rgba(11,13,12,0.770) 20.7%,rgba(11,13,12,0.659) 23.6%,rgba(11,13,12,0.540) 26.5%,rgba(11,13,12,0.421) 29.4%,rgba(11,13,12,0.310) 32.3%,rgba(11,13,12,0.215) 35.2%,rgba(11,13,12,0.142) 38.2%,rgba(11,13,12,0.096) 41.1%,rgba(11,13,12,0.080) 44.0%,rgba(11,13,12,0.105) 46.8%,rgba(11,13,12,0.177) 49.5%,rgba(11,13,12,0.284) 52.2%,rgba(11,13,12,0.410) 55.0%,rgba(11,13,12,0.536) 57.8%,rgba(11,13,12,0.643) 60.5%,rgba(11,13,12,0.715) 63.2%,rgba(11,13,12,0.740) 66.0%,rgba(11,13,12,.8) 100%)!important}
@@ -490,7 +494,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 <!-- КРЕДИТ + ТРЕЙД-ИН -->
 <section class="scr" id="s-credit">
-  <div class="sec"><div class="seg" id="crTab"><button class="on" data-t="cr">Кредит</button><button data-t="ti">Трейд-ин</button></div></div>
+  <div class="sec"><div class="crt" id="crTab"><button class="on" data-t="cr"><b>Кредит</b><span>от 9%, взнос от 0</span></button><button data-t="ti"><b>Трейд-ин</b><span id="crTiS">платёж меньше</span></button></div></div>
   <div style="padding:6px 18px" class="crc"><div class="chips" id="cModels"></div></div>
   <div class="box crp"><div class="mut" id="cName"></div><div class="big" style="margin-top:6px"><span id="cPay">0</span> <small>₽ в месяц</small></div><span class="save" id="cSave" style="opacity:0">−0 ₽</span>
     <div class="crc"><div style="margin-top:14px" class="seg" id="cBank"></div>
@@ -919,6 +923,10 @@ setInterval(()=>{const e=$('tiSv');if(!e||!$('s-credit').classList.contains('ti'
  $('s-models').addEventListener('touchstart',ask,{passive:true,once:true});$('s-models').addEventListener('click',ask,{once:true});
  const loop=()=>{if(!$('s-models').classList.contains('on')){run=false;return}cx+=(tx-cx)*.08;const W=$('shw'),k=Math.round(W.scrollLeft/W.clientWidth),c=W.children[k]&&W.children[k].querySelector('.car');if(c)c.style.transform='perspective(900px) rotateY('+(cx*10).toFixed(2)+'deg) translateX('+(cx*6).toFixed(1)+'px)';requestAnimationFrame(loop)};
  const st=()=>{if(!run&&$('s-models').classList.contains('on')){run=true;requestAnimationFrame(loop)}};setInterval(st,500)})();
+
+/* выгода трейд-ин на карточке */
+function crTiSave(){try{const m=M.find(x=>x.id===CM),dp=+$('cDp').value,y=+$('cY').value,r=BK[BANK].r||9;const v=+$('tiV').value||tiEst();const d=pay(m.p,dp,y,r,0)-pay(m.p,dp,y,r,v);$('crTiS').textContent=d>0?'платёж −'+fm(Math.round(d/1000)*1000)+' ₽':'платёж меньше'}catch(e){}}
+['cDp','cY','tiV','tiYr','tiKm'].forEach(i=>$(i).addEventListener('input',crTiSave));setTimeout(crTiSave,300);
 </script>
 </body>
 </html>
