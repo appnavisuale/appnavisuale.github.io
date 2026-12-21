@@ -772,6 +772,7 @@ function quiz(){const B=+$('qB').value;$('qBv').textContent=B>=150000?'боль�
  $('qFit').innerHTML='<div class="im'+(m.ph?' ph':'')+'" style="background-image:url('+m.img+')"></div><div><small>ВАМ ПОДХОДИТ</small><h4>BAW '+m.n+'</h4><p>'+m.t+'</p>'+(why.length?'<div class="why">Под ваше — '+why.join(', ')+'</div>':'')+'<div class="pr">'+fm(mo(m))+' ₽ в месяц'+(top.ok?'':', чуть выше бюджета')+'</div></div>';
  $('qFit').onclick=()=>studio(m.id);
  let ord=sc;if(RVM){ord=[sc.find(x=>x.m.id===RVM.m.id)].concat(sc.filter(x=>x.m.id!==RVM.m.id))}
+ const okey=ord.map(x=>x.m.id).join(',');if(window.PODKEY===okey&&$('qAll').children.length){POD=ord;$('qAll').querySelectorAll('.pdi').forEach((e,k)=>e.classList.toggle('off',!ord[k].ok));podSet(PODK<0?0:PODK);PODK=-2;podSet(Math.max(0,Math.round($('qAll').scrollLeft/($('qAll').querySelector('.pdi').offsetWidth||1))));bgFor([...QU].slice(-1)[0]);return}window.PODKEY=okey;
  POD=ord;const P=$('qAll');P.innerHTML='<div class="pdsp"></div>'+ord.map((x,k)=>'<div class="pdi'+(x.ok?'':' off')+'" data-k="'+k+'"><div class="im" style="background-image:url('+PIMG[x.m.id]+')"></div></div>').join('')+'<div class="pdsp"></div>';
  P.scrollTo({left:0,behavior:'auto'});podSet(0);bgFor([...QU].slice(-1)[0]);
  try{sessionStorage.setItem('baw_quiz',JSON.stringify({use:[...QU].map(u=>WHY[u]),budget:B,model:m.n}))}catch(e){}}
