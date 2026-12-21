@@ -163,11 +163,11 @@ background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%
 .pm{display:inline-flex;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:3px 7px}
 @media (min-width:700px){body{background:radial-gradient(circle at 50% 40%,#151a17,#060706)}.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 /* v3 ГЛАВНАЯ: кино + сторис + модели */
-.hero{padding:0 0 92px}
+.hero{padding:0 0 14px}
 .hero .in{padding:0 20px}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s ease}
 .hv.on{opacity:1}
-.hs{background:linear-gradient(180deg,rgba(11,13,12,.7) 0%,rgba(11,13,12,.05) 16%,rgba(11,13,12,.3) 26%,rgba(11,13,12,.8) 36%,rgba(11,13,12,.94) 52%,#0b0d0c 72%)}
+.hs{background:linear-gradient(180deg,rgba(11,13,12,.7) 0%,rgba(11,13,12,.05) 16%,rgba(11,13,12,.3) 30%,rgba(11,13,12,.8) 40%,rgba(11,13,12,.94) 56%,#0b0d0c 76%)}
 body.night .hs{background:linear-gradient(180deg,rgba(5,7,6,.8) 0%,rgba(5,7,6,.35) 24%,rgba(5,7,6,.55) 48%,rgba(5,7,6,.95) 72%,#050706 100%)}
 body.night .hv{filter:brightness(.72) saturate(.85)}
 .top.tops{padding:calc(8px + env(safe-area-inset-top)) 0 0 12px}
@@ -211,6 +211,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .hero .fit p{display:none}.hero .fit h4{font-size:14px;line-height:1.15}.hero .fit .im{height:54px;width:38%}.hero .fit .why{margin-top:2px}.hero .fit .pr{margin-top:3px}
 .hero .sm2 .mcd{width:30%;min-width:104px;padding:6px 8px 8px}.hero .sm2 .mcd .im{height:36px}.hero .sm2 .mcd h4{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .hero .hq{font-size:24px}
+.hero .hcta{width:calc(100% - 70px);height:56px;margin-top:12px;padding:0 10px;font-size:13px;letter-spacing:.02em;border-radius:16px;box-shadow:0 8px 24px rgba(205,239,62,.18)}
 /* сторис как в Instagram */
 .st iframe{top:0;bottom:0;height:100%}
 .st .bars,.st .hd,.st .cl{text-shadow:0 1px 4px rgba(0,0,0,.6)}
@@ -237,7 +238,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
       <input type="range" class="rg" id="qB" min="30000" max="150000" step="5000" value="70000">
       <div class="fit" id="qFit"></div>
       <div class="mc sm2" id="qAll"></div>
-      <button class="cta" onclick="lead('Тест-драйв',QF&&QF.n)" style="margin-top:10px">Записаться на тест-драйв</button>
+      <button class="cta hcta" onclick="lead('Тест-драйв',QF&&QF.n)">Записаться на тест-драйв</button>
     </div>
   </div>
   <div class="blk" data-b style="background:radial-gradient(ellipse at 50% 40%,#1d241f,#0b0d0c 70%)">
