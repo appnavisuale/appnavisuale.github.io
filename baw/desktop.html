@@ -1,11 +1,11 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BAW OFFICIAL RUSSIA — официальное приложение</title><meta name="description" content="Официальное приложение BAW OFFICIAL RUSSIA с ИИ-менеджером. Демо работает на телефоне — наведите камеру на QR-код.">
-<link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b0d0c">
+<link rel="icon" href="icon-192.png"><link rel="preload" as="image" href="pres/app_home.webp"><link rel="preload" as="image" href="pres/qr.png"><link rel="preload" as="image" href="BAW_logo_lime.png"><link rel="preload" as="font" type="font/woff2" href="fonts/mont-cyrillic-n.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/mont-latin-n.woff2" crossorigin><meta name="theme-color" content="#0b0d0c">
 <style>@font-face {
   font-family: 'Montserrat';
   font-style: italic;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-i.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -13,7 +13,7 @@
   font-family: 'Montserrat';
   font-style: italic;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-i.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -21,7 +21,7 @@
   font-family: 'Montserrat';
   font-style: italic;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-i.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -29,7 +29,7 @@
   font-family: 'Montserrat';
   font-style: italic;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-i.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -37,7 +37,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 400;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -45,7 +45,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 400;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -53,7 +53,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 400;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -61,7 +61,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 400;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-n.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -69,7 +69,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -77,7 +77,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -85,7 +85,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -93,7 +93,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-n.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -101,7 +101,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 600;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -109,7 +109,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 600;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -117,7 +117,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 600;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -125,7 +125,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 600;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-n.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -133,7 +133,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 700;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -141,7 +141,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 700;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -149,7 +149,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 700;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -157,7 +157,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 700;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-n.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -165,7 +165,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 800;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -173,7 +173,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 800;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -181,7 +181,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 800;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -189,7 +189,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 800;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-n.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -197,7 +197,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 900;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -205,7 +205,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 900;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -213,7 +213,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 900;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -221,7 +221,7 @@
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 900;
-  font-display: block;
+  font-display: swap;
   src: url(fonts/mont-latin-n.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -240,8 +240,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;max-width:440px}
 .pills span{font-size:12px;font-weight:700;color:#c9cec9;border:1px solid #262c28;border-radius:999px;padding:7px 12px}
 /* телефон с живым приложением */
-.ph{--h:min(84vh,860px);height:var(--h);width:calc(var(--h)*.4865);border-radius:calc(var(--h)*.07);background:#1c1e1d;padding:calc(var(--h)*.014);box-shadow:0 0 0 1px #2b2f2d,0 50px 120px rgba(0,0,0,.6),0 0 160px rgba(205,239,62,.07);position:relative;animation:fl 7s ease-in-out infinite}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ph{--h:min(84vh,860px);height:var(--h);width:calc(var(--h)*.4865);border-radius:calc(var(--h)*.07);background:#1c1e1d;padding:calc(var(--h)*.014);box-shadow:0 0 0 1px #2b2f2d,0 50px 120px rgba(0,0,0,.6),0 0 160px rgba(205,239,62,.07);position:relative}
 .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--h)*.058);overflow:hidden;background:#0b0d0c}
 .sb{height:calc(var(--h)*.058);display:flex;align-items:flex-end;justify-content:space-between;padding:0 calc(var(--h)*.04) calc(var(--h)*.008);font-weight:700;font-size:calc(var(--h)*.019);color:#fff;background:#0b0d0c}.sb svg{height:calc(var(--h)*.016)}
 .vp{position:absolute;left:0;right:0;top:calc(var(--h)*.058);bottom:0;overflow:hidden}
@@ -268,7 +267,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 #pv iframe{width:100%;height:100%;border:0}
 #pv .x{position:fixed;left:24px;top:22px;z-index:21;display:inline-flex;align-items:center;gap:8px;background:rgba(11,13,12,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#f3f5f2;font:700 13px Montserrat,sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer}
 @media (max-width:1180px){.wrap{grid-template-columns:1fr auto;}.r{grid-column:1/-1;display:none}}
-@media (prefers-reduced-motion:reduce){.ph,.qrw s{animation:none}}
+@media (prefers-reduced-motion:reduce){.qrw s{animation:none}}
 </style></head><body>
 <div class="bg"></div>
 <main class="wrap">
@@ -280,7 +279,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
   <button class="btn" id="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Смотреть презентацию</button>
   <div class="pills"><span>iPhone</span><span>Android</span><span>Веб-приложение</span><span>Telegram</span><span>ИИ-менеджер</span><span>CRM</span></div>
  </section>
- <div class="ph"><div class="isl"></div><div class="scr"><div class="sb"><span>9:41</span><svg viewBox="0 0 64 16" fill="#fff"><rect x="0" y="10" width="4" height="6" rx="1"/><rect x="6" y="7" width="4" height="9" rx="1"/><rect x="12" y="4" width="4" height="12" rx="1"/><rect x="18" y="1" width="4" height="15" rx="1"/><rect x="32" y="2" width="26" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="34.5" y="4.5" width="19" height="7" rx="2"/><rect x="59" y="6" width="2" height="4" rx="1"/></svg></div><div class="vp"><img src="pres/app_home.webp" alt="Главный экран приложения BAW" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></div></div></div>
+ <div class="ph"><div class="isl"></div><div class="scr"><div class="sb"><span>9:41</span><svg viewBox="0 0 64 16" fill="#fff"><rect x="0" y="10" width="4" height="6" rx="1"/><rect x="6" y="7" width="4" height="9" rx="1"/><rect x="12" y="4" width="4" height="12" rx="1"/><rect x="18" y="1" width="4" height="15" rx="1"/><rect x="32" y="2" width="26" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="34.5" y="4.5" width="19" height="7" rx="2"/><rect x="59" y="6" width="2" height="4" rx="1"/></svg></div><div class="vp"><img src="pres/app_home.webp" decoding="sync" fetchpriority="high" alt="Главный экран приложения BAW" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></div></div></div>
  <section class="r">
   <div class="qrw"><img src="pres/qr.png" alt="QR-код демо BAW"><i></i><s></s></div>
   <b>Откройте на телефоне</b>
