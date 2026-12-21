@@ -258,6 +258,11 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .hi{font-size:11.5px!important;padding:5px 11px!important}
 .mg.ty{display:flex;gap:5px;width:max-content;padding:14px 16px}.mg.ty i{width:7px;height:7px;border-radius:50%;background:#98a19a;animation:tyb 1.2s infinite}.mg.ty i:nth-child(2){animation-delay:.2s}.mg.ty i:nth-child(3){animation-delay:.4s}
 @keyframes tyb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+/* дыхание салонов */
+.brr{fill:none;stroke:#cdef3e;stroke-width:1.6;opacity:0;animation:brr 4.4s cubic-bezier(.22,.61,.36,1) infinite}
+@keyframes brr{0%{r:6;opacity:1;stroke-width:2.2}65%{opacity:.25}100%{r:50;opacity:0;stroke-width:.8}}
+.brh{animation:brh 4.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes brh{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.25);opacity:1}}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,rgba(11,13,12,.55) 7%,rgba(11,13,12,.05) 18%,rgba(11,13,12,.25) 30%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
@@ -511,8 +516,8 @@ function storyClose(){clearTimeout(ST);$('st').classList.remove('on');try{const 
 (function(){let y0=null;$('st').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});$('st').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)storyClose();y0=null},{passive:true})})();
 /* ---------- карта ---------- */
 const PTS=[];for(let i=0;i<DOTS.length;i+=4)PTS.push([parseInt(DOTS.substr(i,2),36),parseInt(DOTS.substr(i+2,2),36)]);
-function drawMap(el,big){const E=$(el);if(E.dataset.d)return;E.dataset.d=1;let s='<svg viewBox="95 40 790 395">';PTS.forEach(p=>{s+='<circle class="d" cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" style="animation-delay:'+((p[0]-100)*2.2|0)+'ms"/>'});
- DL.forEach((d,i)=>{s+='<g onclick="dealerPick('+i+')" style="cursor:pointer">'+(d.soon?'':'<circle class="pin" cx="'+d.x+'" cy="'+d.y+'" r="6" fill="none" stroke="#cdef3e" stroke-width="2" style="animation-delay:'+(i*.35)+'s"/>')+'<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(d.soon?5:6)+'" fill="'+(d.soon?'#6b736d':'#cdef3e')+'" stroke="#0b0d0c" stroke-width="2"/>'+(big?'<text x="'+(d.x+(d.lx||10))+'" y="'+(d.y+(d.ly||-10))+'" text-anchor="'+(d.la||'start')+'" fill="#f3f5f2" font-size="15" font-weight="700" font-family="Montserrat">'+d.c.split(' ')[0]+(d.soon?' · скоро':'')+'</text>':'')+'</g>'});E.innerHTML=s+'</svg>'}
+function drawMap(el,big){const E=$(el);if(E.dataset.d)return;E.dataset.d=1;let s='<svg viewBox="95 40 790 395"><defs><radialGradient id="brg"><stop offset="0" stop-color="#cdef3e" stop-opacity=".55"/><stop offset="1" stop-color="#cdef3e" stop-opacity="0"/></radialGradient></defs>';PTS.forEach(p=>{s+='<circle class="d" cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" style="animation-delay:'+((p[0]-100)*2.2|0)+'ms"/>'});
+ DL.forEach((d,i)=>{s+='<g onclick="dealerPick('+i+')" style="cursor:pointer">'+(d.soon?'':'<circle class="brh" cx="'+d.x+'" cy="'+d.y+'" r="22" fill="url(#brg)" style="animation-delay:'+(i*.9)+'s"/><circle class="brr" cx="'+d.x+'" cy="'+d.y+'" r="6" style="animation-delay:'+(i*.9)+'s"/><circle class="brr" cx="'+d.x+'" cy="'+d.y+'" r="6" style="animation-delay:'+(i*.9+2.2)+'s"/>')+'<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(d.soon?5:6)+'" fill="'+(d.soon?'#6b736d':'#cdef3e')+'" stroke="#0b0d0c" stroke-width="2"/>'+(big?'<text x="'+(d.x+(d.lx||10))+'" y="'+(d.y+(d.ly||-10))+'" text-anchor="'+(d.la||'start')+'" fill="#f3f5f2" font-size="15" font-weight="700" font-family="Montserrat">'+d.c.split(' ')[0]+(d.soon?' · скоро':'')+'</text>':'')+'</g>'});E.innerHTML=s+'</svg>'}
 drawMap('hMap',0);
 function dlHtml(near){return DL.map((d,i)=>'<div class="dl '+(near===i?'near':'')+'" id="dl'+i+'"><div class="n">'+(i+1)+'</div><div style="flex:1"><h4>'+d.c+'</h4><p>'+(d.soon?'Скоро открытие':d.n+(d.k?', '+d.k:'')+' — '+d.a)+'</p>'+(d.soon?'':'<div class="ac"><a class="lime" href="tel:'+d.t.replace(/\D/g,'')+'">'+d.t+'</a><a href="https://yandex.ru/maps/?text='+encodeURIComponent(d.c+' '+d.a)+'" target="_blank">Маршрут</a></div>')+(d.dist?'<p style="margin-top:6px;color:var(--lime);font-weight:700">'+d.dist+'</p>':'')+'</div></div>').join('')}
 $('dList').innerHTML=dlHtml(-1);
