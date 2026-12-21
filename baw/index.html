@@ -366,6 +366,10 @@ html:not(.rdy) .scr{visibility:hidden}
 .shs .car{transition:transform .25s ease-out}
 .shs .bgn{color:#fff!important;-webkit-text-stroke:0!important;font-weight:900!important;letter-spacing:-.01em!important;text-shadow:none!important}
 #sName{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#fff!important}
+.car .spec{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,rgba(205,239,62,.25) 52%,transparent 64%) 50% 0/260% 100% no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:screen;opacity:.15}
+#sCar,#hCar{will-change:transform;transition:none!important}
+.stage{touch-action:none;-webkit-user-select:none;user-select:none}.car img,.shs .car{-webkit-user-drag:none;user-drag:none}.car img{pointer-events:none}
+.stage .shadow,.stage .glow{transition:none;will-change:transform}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 9%,rgba(11,13,12,0.984) 11.9%,rgba(11,13,12,0.938) 14.8%,rgba(11,13,12,0.865) 17.8%,rgba(11,13,12,0.770) 20.7%,rgba(11,13,12,0.659) 23.6%,rgba(11,13,12,0.540) 26.5%,rgba(11,13,12,0.421) 29.4%,rgba(11,13,12,0.310) 32.3%,rgba(11,13,12,0.215) 35.2%,rgba(11,13,12,0.142) 38.2%,rgba(11,13,12,0.096) 41.1%,rgba(11,13,12,0.080) 44.0%,rgba(11,13,12,0.105) 46.8%,rgba(11,13,12,0.177) 49.5%,rgba(11,13,12,0.284) 52.2%,rgba(11,13,12,0.410) 55.0%,rgba(11,13,12,0.536) 57.8%,rgba(11,13,12,0.643) 60.5%,rgba(11,13,12,0.715) 63.2%,rgba(11,13,12,0.740) 66.0%,rgba(11,13,12,.8) 100%)!important}
@@ -564,12 +568,19 @@ function heroPay(){const e=$('hPay'),s=$('hSave');e.dataset.v=pay(4399000,20,7,9
 $('hMo').textContent=fm(pay(4399000,20,7,9,0));
 /* ---------- наклон и палец ---------- */
 let TILT={x:0,y:0},DRAG=null;
-function applyTilt(){const rx=Math.max(-14,Math.min(14,TILT.x)),ry=Math.max(-34,Math.min(34,TILT.y));document.querySelectorAll('.car').forEach(c=>c.style.transform='rotateY('+ry+'deg) rotateX('+(-rx*.4)+'deg)');document.querySelectorAll('.card').forEach(c=>{c.style.transform='rotateY('+(ry*.5)+'deg) rotateX('+(-rx*.6)+'deg)';c.style.setProperty('--sx',(ry*3)+'%')});if(S.mode==='offroad'&&S.gyro)offroadSet(Math.abs(TILT.x*1.6))}
+const TC={x:0,y:0};let TLOOP=0;
+function applyTilt(){document.querySelectorAll('.card').forEach(c=>{const rx=Math.max(-14,Math.min(14,TILT.x)),ry=Math.max(-34,Math.min(34,TILT.y));c.style.transform='rotateY('+(ry*.5)+'deg) rotateX('+(-rx*.6)+'deg)';c.style.setProperty('--sx',(ry*3)+'%')});if(S.mode==='offroad'&&S.gyro)offroadSet(Math.abs(TILT.x*1.6));if(!TLOOP){TLOOP=1;requestAnimationFrame(tiltLoop)}}
+function tiltLoop(){const tx=Math.max(-1,Math.min(1,TILT.y/30)),ty=Math.max(-1,Math.min(1,TILT.x/20));TC.x+=(tx-TC.x)*.085;TC.y+=(ty-TC.y)*.085;
+ ['sCar','hCar'].forEach(id=>{const c=$(id);if(!c||!c.offsetParent)return;c.style.transform='perspective(1100px) translate3d('+(TC.x*10).toFixed(2)+'px,'+(TC.y*-3).toFixed(2)+'px,0) rotateY('+(TC.x*9).toFixed(2)+'deg) rotateX('+(TC.y*-2.5).toFixed(2)+'deg) scale('+(1+Math.abs(TC.x)*.02).toFixed(3)+')';
+  const st=c.parentElement,sh=st&&st.querySelector('.shadow'),gl=st&&st.querySelector('.glow');if(sh)sh.style.transform='translateX('+(TC.x*-14).toFixed(1)+'px) scaleX('+(1-Math.abs(TC.x)*.12).toFixed(3)+')';if(gl)gl.style.transform='translateX('+(TC.x*-8).toFixed(1)+'px)';
+  let sp=c.querySelector('.spec');const im=c.querySelector('.a');if(!sp&&im){sp=document.createElement('i');sp.className='spec';c.appendChild(sp)}if(sp&&im){const u='url('+im.src+')';if(sp.dataset.u!==im.src){sp.dataset.u=im.src;sp.style.webkitMaskImage=u;sp.style.maskImage=u}sp.style.backgroundPosition=(50-TC.x*60).toFixed(1)+'% 0';sp.style.opacity=(.15+Math.abs(TC.x)*.6).toFixed(2)}});
+ if(!DRAG&&!S.gyro){TILT.x*=.94;TILT.y*=.94}
+ if(Math.abs(TC.x-tx)<.001&&Math.abs(TC.y-ty)<.001&&Math.abs(TILT.y)<.05&&!S.gyro&&!DRAG){TLOOP=0;return}requestAnimationFrame(tiltLoop)}
 function onOri(e){if(DRAG)return;TILT.x=(e.beta||0)-40;TILT.y=(e.gamma||0)*1.2;applyTilt()}
 function enableGyro(cb){const go=()=>{addEventListener('deviceorientation',onOri);S.gyro=1;cb&&cb()};if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else toast('Наклон выключен — ведите пальцем')}).catch(()=>toast('Наклон недоступен — ведите пальцем'))}else go()}
 document.addEventListener('pointerdown',e=>{const st=e.target.closest('.stage,.card');if(!st)return;DRAG={x:e.clientX,y:e.clientY,tx:TILT.x,ty:TILT.y}},{passive:true});
-document.addEventListener('pointermove',e=>{if(!DRAG)return;TILT.y=DRAG.ty+(e.clientX-DRAG.x)/4;TILT.x=DRAG.tx-(e.clientY-DRAG.y)/8;applyTilt()},{passive:true});
-document.addEventListener('pointerup',()=>{DRAG=null},{passive:true});
+document.addEventListener('pointermove',e=>{if(!DRAG)return;TILT.y=DRAG.ty+(e.clientX-DRAG.x)/5;TILT.x=DRAG.tx-(e.clientY-DRAG.y)/8;applyTilt()},{passive:true});
+document.addEventListener('pointerup',()=>{DRAG=null;applyTilt()},{passive:true});
 document.addEventListener('click',function once(){if(!S.gyro&&!(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission))enableGyro()},{once:true});
 /* ---------- цвет ---------- */
 function setColor(car,k){LS.s('col',k);const a=car.querySelector('.a'),b=car.querySelector('.b');b.src='col_'+k+'.webp';b.onload=()=>{b.style.opacity=1;setTimeout(()=>{a.src=b.src;b.style.opacity=0},460)};hap('medium')}
