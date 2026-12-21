@@ -904,6 +904,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 #s-credit.swp9 .crp,#s-credit.swp9 .cti,#s-credit.swp9 .crc{animation:crf9 .34s ease}@keyframes crf9{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* студия — панель не наезжает на вкладки */
 #sPanel{padding-top:10px!important}
+
+/* главная: меню прячется при прокрутке вниз, возвращается вверх; кнопка записи — кружком рядом с чатом; последний блок с видео */
+.nav{transition:transform .38s cubic-bezier(.2,.8,.2,1)}body.nv9h .nav{transform:translateY(105%)}
+#s-home{bottom:0!important}#s-home .blk{padding-bottom:calc(92px + var(--nav) + var(--sab));transition:padding-bottom .38s cubic-bezier(.2,.8,.2,1)}body.nv9h #s-home .blk{padding-bottom:calc(92px + var(--sab))}
+.fab{transition:bottom .38s cubic-bezier(.2,.8,.2,1)}body.nv9h .fab{bottom:calc(14px + var(--sab))!important}
+.fab2{position:absolute;right:82px;bottom:calc(var(--nav) + 14px + var(--sab));z-index:31;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--l1),var(--l2));color:#0b0d0c;display:flex;align-items:center;justify-content:center;border:0;opacity:0;transform:scale(.4) translateX(-40px);pointer-events:none;transition:opacity .35s ease,transform .42s cubic-bezier(.2,.8,.2,1),bottom .38s cubic-bezier(.2,.8,.2,1)}
+.fab2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bottom:calc(14px + var(--sab))}
+.bgv9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease}.bgv9.on9{opacity:1}
 </style>
 </head>
 <body>
@@ -952,9 +961,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
   </div>
   <div class="blk" data-b style="background:radial-gradient(ellipse at 50% 30%,#1a201c,#0b0d0c 70%)">
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" style="text-align:center">Клуб владельцев BAW</div><p class="mut" style="text-align:center;margin-top:6px">Ваша металлическая карта. Повернёте телефон — по ней бежит блик</p>
-      <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="go('club')">Получить карту</button></div></div>
+      <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="getCard()">Получить карту</button></div></div>
   </div>
-  <div class="blk" data-b><div class="bg" style="background-image:url(sunset.jpg)"></div><div class="shade"></div>
+  <div class="blk" data-b id="bLast"><div class="bg" style="background-image:url(sunset.jpg)"></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="sunset.jpg"><source src="hero.mp4?v=2#t=6" type="video/mp4"></video><div class="shade"></div>
     <div class="in"><div class="h2 lm">Почувствуйте BAW сами</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
       <div class="row2"><button class="cta" onclick="lead('Тест-драйв')">Записаться на тест-драйв</button></div>
       <div class="row2"><a class="cta gh" href="tel:88005508463">8 800 550-84-63</a><a class="cta gh" href="https://t.me/bawofficialru">Telegram</a></div>
@@ -995,6 +1004,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
   <div style="padding:8px 18px"><div class="seg" id="clTabs"><button class="on" data-t="card">Карта</button><button data-t="soc">Соцсети</button><button data-t="vc">Визитка</button><button data-t="qr">QR</button></div></div>
   <div id="clBody"></div></section>
 
+<button class="fab2" id="fab2" onclick="lead('Тест-драйв')" aria-label="Записаться на тест-драйв"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></button>
 <nav class="nav" id="nav">
   <button class="on" data-s="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</button>
   <button data-s="models"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Модели</button>
@@ -1438,6 +1448,10 @@ const topOf=t=>{let e=t;while(e&&e!==document.body){if(e.scrollHeight>e.clientHe
 addEventListener('touchstart',e=>{if(e.touches.length!==1||blocked(e.target)||!topOf(e.target)){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;on=false;dy=0},{passive:true,capture:true});
 addEventListener('touchmove',e=>{if(y0===null)return;const t=e.touches[0];dy=t.clientY-y0;const dx=Math.abs(t.clientX-x0);if(!on){if(dy>12&&dy>dx*1.6)on=true;else if(dx>12||dy<-6){y0=null;return}else return}const k=Math.min(dy,T);d.style.transition='none';d.style.opacity=Math.min(1,k/T);d.style.transform='scale('+(.6+k/T*.4)+','+(.4+k/T*.6)+')'},{passive:true,capture:true});
 addEventListener('touchend',()=>{if(y0===null)return;y0=null;d.style.transition='transform .3s ease,opacity .3s ease';if(on&&dy>=T){d.style.transition='none';d.style.opacity='';d.style.transform='';d.classList.add('go');try{hap('light')}catch(e){}try{sessionStorage.setItem('baw_ptr','1')}catch(e){}setTimeout(()=>location.reload(),900)}else{d.style.opacity=0;d.style.transform='scale(.6,.4)'}on=false},{capture:true})})();
+(function(){const H=$('s-home');if(!H)return;let last=0;const B=document.body;
+ H.addEventListener('scroll',()=>{const y=H.scrollTop,hh=H.clientHeight;if(y<20){B.classList.remove('nv9h')}else if(y>last+4){B.classList.add('nv9h')}else if(y<last-4){B.classList.remove('nv9h')}last=y;B.classList.toggle('fb9',y>hh*.55&&y<H.scrollHeight-hh*1.4)},{passive:true});
+ const nav0=window.go;window.go=function(sx){B.classList.remove('nv9h','fb9');return nav0.apply(this,arguments)};
+ const v=$('lVid'),L=$('bLast');if(v&&L&&'IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){try{v.preload='auto';const pr=v.play();if(pr)pr.then(()=>v.classList.add('on9')).catch(()=>{})}catch(z){}}else{try{v.pause()}catch(z){}}})},{root:H,threshold:.35}).observe(L)}})();
 addEventListener('hashchange',()=>{const H=(location.hash||'').slice(1).split(':');if(H[0]&&$('s-'+H[0])){if(H[1]&&['card','soc','vc','qr'].includes(H[1]))CT=H[1];go(H[0])}});(()=>{const H9=(location.hash||'').slice(1).split(':');if(H9[1]&&['card','soc','vc','qr'].includes(H9[1])){CT=H9[1];try{sessionStorage.setItem('baw_ct',CT)}catch(e){}}const h=H9[0]||(()=>{try{return sessionStorage.getItem('baw_scr')}catch(e){return ''}})();if(h&&h!=='home'&&$('s-'+h)){go(h)}try{const si=sessionStorage.getItem('baw_stu'),sm=sessionStorage.getItem('baw_stm');if(si&&M.find(x=>x.id===si)){studio(si);if(sm&&document.querySelector('#sModes [data-m="'+sm+'"]'))sMode(sm)}}catch(e){}document.documentElement.classList.add('rdy')})();
 /* v: шрифт и первые картинки готовы — экран проявляется целиком, без прыжков кнопок и мерцания */
 (function(){const de=document.documentElement;let done=0;const go=()=>{if(done)return;done=1;requestAnimationFrame(()=>de.classList.add('fok'))};
