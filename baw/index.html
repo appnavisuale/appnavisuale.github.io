@@ -918,7 +918,14 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
 #mgr .ovb{overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;display:block!important}
 #mgrK{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}#mgrK>div{padding:12px 12px!important;min-height:0!important}#mgrK b{font-size:26px!important;line-height:1.1;display:block}#mgrK span{font-size:11.5px!important;line-height:1.3;display:block;margin-top:4px;color:var(--mut)}
 #mgr .st9{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}#mgr .st9 button{white-space:nowrap;font-size:11.5px!important;padding:0 4px!important;height:40px;min-height:0!important;letter-spacing:-.01em}
-.fab2:not(.up9){right:148px}.up9{background:#141816!important;border:1px solid rgba(205,239,62,.45)!important;color:var(--lime)!important}body.tp9 .up9{opacity:1;transform:none;pointer-events:auto}body.nv9h .up9{bottom:calc(14px + var(--sab))}
+.up9{background:#141816!important;border:1px solid rgba(205,239,62,.45)!important;color:var(--lime)!important}body.tp9 .up9{opacity:1;transform:none;pointer-events:auto}body.nv9h .up9{bottom:calc(14px + var(--sab))}
+
+.rv9{display:flex;gap:10px;overflow-x:auto;margin:16px -20px 4px;padding:0 20px 4px;scroll-padding:0 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}.rv9::-webkit-scrollbar{display:none}
+.rv9c{flex:none;width:150px;scroll-snap-align:start;text-align:left;background:none;border:0;color:inherit;padding:0}
+.rv9i{position:relative;display:block;height:clamp(200px,32vh,260px);border-radius:14px;background-size:cover;background-position:center;overflow:hidden}
+.rv9i svg{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px}
+.rv9i em{position:absolute;left:8px;top:8px;font-style:normal;background:var(--lime);color:#0b0d0c;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px}
+.rv9c b{display:block;font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv9c small{font-size:11.5px;color:var(--lime);font-weight:700}
 </style>
 </head>
 <body>
@@ -958,7 +965,7 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
   </div>
   <div class="blk" data-b style="background:linear-gradient(180deg,#0b0d0c,#121613)">
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm">8 владельцев рассказывают</div><p class="mut" style="margin-top:6px">Видеоотзывы, как сторис — листайте пальцем</p>
-      <div class="rings" id="hRings" style="margin-top:14px"></div>
+      <div class="rings" id="hRings" style="display:none"></div><div class="rv9" id="hRev9"></div>
       <div class="row2"><button class="cta" onclick="storyOpen(0)">Смотреть отзывы</button></div></div>
   </div>
   <div class="blk" data-b style="background:#0b0d0c">
@@ -1010,7 +1017,6 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
   <div style="padding:8px 18px"><div class="seg" id="clTabs"><button class="on" data-t="card">Карта</button><button data-t="soc">Соцсети</button><button data-t="vc">Визитка</button><button data-t="qr">QR</button></div></div>
   <div id="clBody"></div></section>
 
-<button class="fab2" id="fab2" onclick="lead('Тест-драйв')" aria-label="Записаться на тест-драйв"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></button>
 <button class="fab2 up9" id="up9" aria-label="Наверх"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <nav class="nav" id="nav">
   <button class="on" data-s="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</button>
@@ -1167,6 +1173,8 @@ function garage(){const d=S.m.dim,G={L:+$('gL').value,W:+$('gW').value,H:+$('gH'
  $('gSvg').innerHTML='<rect x="'+ox+'" y="'+oy+'" width="'+gw+'" height="'+gh+'" fill="none" stroke="'+(ok?'#cdef3e':'#8a918c')+'" stroke-width="2" stroke-dasharray="6 4" rx="4"/><rect x="'+(170-cw/2)+'" y="'+(75-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="10" fill="#2a312c" stroke="#f3f5f2" stroke-width="1.5"/><text x="170" y="80" text-anchor="middle" fill="#f3f5f2" font-size="11" font-weight="700" font-family="Montserrat">212</text>';hap('soft')}
 /* ---------- модели ---------- */
 /* ---------- сторис ---------- */
+function rv9Draw(){const el=$('hRev9');if(!el)return;el.innerHTML=R.slice(0,10).map((r,i)=>'<button class="rv9c" onclick="storyOpen('+i+')"><span class="rv9i" style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,.45)"/><path d="M9.5 7.5v9l7.5-4.5z" fill="#fff"/></svg>'+(r[3]==='Новый отзыв'&&!SEEN.has(r[0])?'<em>Новое</em>':'')+'</span><b>'+r[1]+'</b><small>'+r[2]+'</small></button>').join('')}
+try{rv9Draw()}catch(e){}
 $('hRings').innerHTML=R.map((r,i)=>'<div class="ring" onclick="storyOpen('+i+')"><div class="r"><i style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"></i></div>'+r[1].split(' ')[0]+'</div>').join('');
 let SI=0,ST=null;
 function storyOpen(i){SI=i;requestAnimationFrame(stTick);try{SEEN.add(R[i][0]);LS.s('seen',[...SEEN])}catch(e){}$('st').classList.add('on');if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(backAll)}storyDraw()}
