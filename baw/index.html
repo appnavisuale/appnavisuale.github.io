@@ -437,6 +437,30 @@ html:not(.rdy) .scr{visibility:hidden}
 .shs .car:after{left:2%!important;right:2%!important;bottom:15%!important;height:46px!important;background:radial-gradient(50% 50% at 50% 50%,rgba(205,239,62,.38),rgba(205,239,62,.1) 50%,transparent 72%)!important;filter:blur(4px);z-index:-2}
 .shs .car:before{content:'';position:absolute;left:8%;right:8%;bottom:calc(17% + 2px);height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(205,239,62,.55) 18%,#e9ff7a 50%,rgba(205,239,62,.55) 82%,transparent);box-shadow:0 0 8px 1px rgba(205,239,62,.7),0 0 26px 4px rgba(205,239,62,.35);z-index:-1;animation:neo 5.5s ease-in-out infinite}
 @keyframes neo{50%{opacity:.75;box-shadow:0 0 6px 1px rgba(205,239,62,.55),0 0 20px 3px rgba(205,239,62,.25)}}
+.shs .car:before,.shs .car:after{content:none!important;display:none!important}
+.shs .stu{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:4px!important;padding:7px 16px!important;border-radius:12px!important;font-size:11.5px!important;white-space:nowrap;background:rgba(205,239,62,.1)!important;border:1px solid rgba(205,239,62,.35)!important}
+.shs{display:flex;flex-direction:column}
+.shs .car{flex:1 1 auto!important;min-height:150px;max-height:300px;margin:10px -8px 6px!important;background-position:center 60%!important}
+.shs h3{margin-top:6px}
+#studio #sPanel{display:flex;flex-direction:column;justify-content:center}
+#studio #sPanel .dimx{flex:1 1 auto;justify-content:space-evenly;padding-top:8px}
+#studio #sPanel .dim img{height:clamp(150px,24vh,250px);width:auto}
+#studio #sPanel .dsd{width:92%}
+#studio.off .stage{height:clamp(150px,22vh,220px)!important}
+#studio.off #sPanel .box{padding:12px 16px}
+#studio.off #sPanel .big{font-size:40px;line-height:1}
+#studio.off #sPanel .verdict{font-size:20px;margin-top:2px!important}
+#studio.off #sPanel .note{display:none}
+#studio.off #sCar{width:66%!important}
+#studio.off #sPanel{justify-content:flex-start;padding-top:2px}
+#studio.off #gSvg{max-height:78px}
+#studio.off #sPanel .verdict{font-size:17px}
+#studio.off #sPanel .mut{font-size:12px;line-height:1.35}
+#studio.off #sPanel label.l{margin-top:6px}
+#studio.off #sPanel .cta{margin-top:8px!important;padding:11px}
+.mq,.tr{touch-action:pan-y}
+.verdict.no{color:#f2f4f1!important}.verdict.no:after{content:'';display:block;width:44px;height:2px;margin:8px auto 0;border-radius:2px;background:rgba(205,239,62,.5)}
+.shs .car{margin-bottom:26px!important}.shs .stu{bottom:-22px!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -588,19 +612,19 @@ const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){tg.ready();tg.expa
 const $=id=>document.getElementById(id),fm=n=>Math.round(n).toLocaleString('ru-RU').replace(/[,\u00a0]/g,' '),hap=k=>{try{tg&&tg.HapticFeedback?tg.HapticFeedback.impactOccurred(k||'light'):navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 const LS={g(k,d){try{return JSON.parse(localStorage.getItem('baw_'+k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem('baw_'+k,JSON.stringify(v))}catch(e){}}};
 const COLS=[['cernyj','#111','Чёрный'],['zelenyj','#616B2F','Хаки'],['belyj','#E8E8E6','Белый'],['seryj','#6e706e','Серый'],['lunno','#A0A7A9','Лунно-серый'],['serebr','#C4C7C9','Серебристый'],['krasnyj','#8c1c1c','Красный'],['zheltyj','#E3C95B','Жёлтый']];
-const PIMG={adv:'d_adv_s.webp',advd:'d_advd_s.webp',mach:'t_mach.webp',chf:'d_chf_s.webp',gao:'d_gao_s.webp',mav:'d_mav_s.webp',pick:'d_pick_s.webp',mpv:'d_mpv_s.webp',truck:'d_truck_s.webp'};
+const PIMG={adv:'q_adv.webp',advd:'q_advd.webp',mach:'q_mach.webp',chf:'q_chf.webp',gao:'q_gao.webp',mav:'q_mav.webp',pick:'q_pick.webp',mpv:'q_mpv.webp',truck:'q_truck.webp'};
 const SPEC={"adv": ["BAW 212 · рамный внедорожник", "Полный привод с понижающей передачей"], "advd": ["BAW 212 · дизельный внедорожник", "Полный привод с блокировками обеих осей"], "mach": ["BAW 212 · рамный внедорожник", "Самая доступная 212"], "chf": ["BAW 212 · городской внедорожник", "Подключаемый полный привод"], "gao": ["BAW 212 · серия для экспедиций", "Узкий кузов для лесных троп"], "mav": ["BAW 212 T10 · новинка", "252 л.с., 8AT, полный привод"], "pick": ["BAW 212 · рамный пикап", "Полный привод, тонна в кузове"], "mpv": ["BAW · минивэн", "144 л.с., задний привод, до 9 мест"], "truck": ["BAW · бортовой грузовик", "Полный привод с блокировкой и понижающей"]};
 const DIM={mav:[1925,1945,4416,2570],adv:[1936,1895,4705,2860],advd:[1936,1895,4705,2860],chf:[1999,1945,4749,2860],gao:[1991,1945,4811,2860],pick:[1970,1955,5469,3488],mpv:[1950,1870,5240,3200],truck:[2030,1880,5985,3600]};
 const M=[
  {id:'adv',n:'212 Adventurer RUS',t:'Экипирован для России',p:4399000,img:'col_cernyj.webp',cols:1,dim:{L:4705,W:1895,H:1936,B:2860,C:235,A:40.3},f:[['235 мм','просвет'],['40,3°','угол въезда'],['5 лет','гарантия']]},
- {id:'advd',n:'212 Adventurer Diesel',t:'Тянет. Едет. Экономит',p:4570000,img:'c_advd.webp',f:[['дизель','двигатель'],['лебёдка','площадка с завода'],['5 лет','гарантия']]},
- {id:'mach',n:'Machinist',t:'Самая доступная 212',p:3960000,img:'h_mach.jpg',ph:1,f:[['рама','конструкция'],['4×4','полный привод'],['5 лет','гарантия']]},
- {id:'chf',n:'Changfeng',t:'Городской дизайн, внедорожный характер',p:5590000,img:'c_chf.webp',f:[['люк','панорамная крыша'],['LED','оптика'],['5 лет','гарантия']]},
- {id:'gao',n:'Gaodi',t:'Серия для экспедиций',p:5390000,img:'c_gao.webp',f:[['узкий','кузов для лесных троп'],['кенгурятник','в базе'],['5 лет','гарантия']]},
- {id:'mav',n:'212 T10 Mavero',t:'Открыт приключениям',p:4600000,img:'c_mav.webp',f:[['бензин','от 4 600 000 ₽'],['дизель','от 4 650 000 ₽'],['2026','новинка']]},
- {id:'pick',n:'212 Pickup',t:'Работает как грузовик',p:5099000,img:'c_pick.webp',f:[['1 т','груз в кузове'],['LED','антивандальная оптика'],['5 лет','гарантия']]},
- {id:'mpv',n:'MPV минивэн',t:'2, 7 или 9 мест',p:2700000,img:'c_mpv.webp',f:[['9 мест','максимум'],['144 л.с.','двигатель'],['от 2,7 млн','цена']]},
- {id:'truck',n:'Бортовой грузовик',t:'Грузи. Вези. Не ломай',p:2900000,img:'c_truck.webp',f:[['3×2 м','платформа'],['манипулятор','готов к установке'],['двускатные','задние колёса']]}];
+ {id:'advd',n:'212 Adventurer Diesel',t:'Тянет. Едет. Экономит',p:4570000,img:'q_advd.webp',f:[['дизель','двигатель'],['лебёдка','площадка с завода'],['5 лет','гарантия']]},
+ {id:'mach',n:'Machinist',t:'Самая доступная 212',p:3960000,img:'q_mach.webp',f:[['рама','конструкция'],['4×4','полный привод'],['5 лет','гарантия']]},
+ {id:'chf',n:'Changfeng',t:'Городской дизайн, внедорожный характер',p:5590000,img:'q_chf.webp',f:[['люк','панорамная крыша'],['LED','оптика'],['5 лет','гарантия']]},
+ {id:'gao',n:'Gaodi',t:'Серия для экспедиций',p:5390000,img:'q_gao.webp',f:[['узкий','кузов для лесных троп'],['кенгурятник','в базе'],['5 лет','гарантия']]},
+ {id:'mav',n:'212 T10 Mavero',t:'Открыт приключениям',p:4600000,img:'q_mav.webp',f:[['бензин','от 4 600 000 ₽'],['дизель','от 4 650 000 ₽'],['2026','новинка']]},
+ {id:'pick',n:'212 Pickup',t:'Работает как грузовик',p:5099000,img:'q_pick.webp',f:[['1 т','груз в кузове'],['LED','антивандальная оптика'],['5 лет','гарантия']]},
+ {id:'mpv',n:'MPV минивэн',t:'2, 7 или 9 мест',p:2700000,img:'q_mpv.webp',f:[['9 мест','максимум'],['144 л.с.','двигатель'],['от 2,7 млн','цена']]},
+ {id:'truck',n:'Бортовой грузовик',t:'Грузи. Вези. Не ломай',p:2900000,img:'q_truck.webp',f:[['3×2 м','платформа'],['манипулятор','готов к установке'],['двускатные','задние колёса']]}];
 const R=[[1176,'Артём','212 Pickup','Рассказал о покупке','h_pick.jpg'],[1158,'Александр и Светлана','212 Adventurer','Курская область','mud.jpg'],[1144,'Виталий и Надежда','BAW 212','Машина для семьи','sunset.jpg'],[1134,'Новый владелец','MPV','Семь мест','int1.jpg'],[1130,'Дмитрий и Светлана','Gaodi','Челябинск','h_gao.jpg'],[1127,'Владимир','Adventurer Diesel','Дизель','rear.jpg'],[1124,'Руслан','MPV','Девять мест','int2.jpg'],[1111,'Покупатель','212 T01','Серый матовый','field.jpg'],[1106,'Новый владелец','Adventurer','Зелёный','h_mach.jpg'],[1101,'Из Екатеринбурга','Pickup','Прилетел за пикапом','h_pick.jpg'],[1050,'Никита Дювбанов','Adventurer','Актёр и телеведущий','hero2.jpg'],[960,'Бывший владелец LC 76','BAW 212','Почему пересел','mud.jpg'],[766,'Владелец','BAW 212','Видеообзор','field.jpg'],[326,'Владимир','BAW 212','Благовещенск','sunset.jpg']];
 const DL=[{c:'Благовещенск',n:'Атик-Авто',k:'шоурум',a:'Новотроицкое шоссе, 12/2',t:'8 (4162) 77-88-80',lat:50.29,lon:127.53,x:668,y:370,lx:-12,ly:20,la:'end'},{c:'Якутск',n:'Колми',k:'автоцентр',a:'с. Пригородный, Покровское шоссе, 6 км, д. 1',t:'8 (4112) 400-444',lat:61.98,lon:129.6,x:631,y:261,lx:-12,ly:5,la:'end'},{c:'Хабаровск',n:'Тойота Центр',k:'шоурум',a:'ул. Морозова Павла Леонтьевича, 62',t:'8 (4212) 41-77-41',lat:48.48,lon:135.07,x:719,y:365,lx:12,ly:-6,la:'start'},{c:'Артём (Владивосток)',n:'Автомир Приморье',k:'шоурум',a:'ул. Махалина, 21',t:'8 (4232) 790-109',lat:43.36,lon:132.19,x:725,y:418,lx:12,ly:5,la:'start'},{c:'Магадан',n:'Пасифик Трактор',k:'дилер',a:'ул. Речная, 79/1',t:'8 (914) 853-01-68',lat:59.57,lon:150.8,x:727,y:225,lx:12,ly:5,la:'start'},{c:'Москва',n:'Скоро открытие',k:'',a:'',t:'',lat:55.75,lon:37.62,x:204,y:205,soon:1}];
 const RT={1158: ["427149c9d90d8279b61fbf1a65ce04c4", 17, "2026-12-01/e2/53/e253ae508e08016b89aa7858d095b8dc"], 1130: ["7e9b8eb28c64fd42579f9c0354206754", 51, "2026-11-16/66/23/6623eeac800dcc91b57f89945e863f8e"], 326: ["dbf2fa91a5bd650e49c1190a62e044cd", 230, "2026-03-02/89/49/8949349f5cf6f22557bd052217551d34"], 1134: ["51d4c5ee5e988d641ef34252d830eabe", 64, "2026-11-18/eb/4c/eb4c7eedb303442d774edbe7a6bd13db"], 1144: ["bca3b7a177ceacdec143609b7c11068a", 36, "2026-11-23/4a/70/4a70366a73bd135f6ded8715e60310ea"], 1127: ["38b99138196725d9bfa06b4c75ec1925", 26, "2026-11-14/a8/ea/a8ead65063d3e1da8d67652a4b2355b8"], 1124: ["28daeb82cd3244fd5ca728d7d4a60401", 54, "2026-11-11/29/e9/29e9620d97a5d90eb81993ebdcafbe68"], 1101: ["45efdbdac719022c1d565fc67aee6dc2", 34, "2026-11-04/37/73/3773d13b757d4f54fcd6bf37dd607522"], 1111: ["933977a5de8c0bc540cf66679b7c2fcd", 49, "2026-11-04/49/39/493929b38adbda297a5e5bbbbd292ded"], 1050: ["b725633c77b7de9da442abb23e6d7671", 270, "2026-09-29/3c/80/3c809d8052ff13f56207bef5e6784764"], 960: ["de7112235dcb22ac9c9cf0e3f73d2fdd", 46, "2026-08-06/59/27/59277a82bb54f79de2e8fa4ec6179b0c"], 766: ["ec586d0808e8e0fdea630404e497d913", 60, "2026-06-10/ef/d0/efd0dd06c089ca0a692ddc882cc4ce40"]};
@@ -664,8 +688,8 @@ function studio(id,mode){const m=M.find(x=>x.id===id);S.m=m;$('sName').textConte
  openOv('studio');sMode(mode&&md.some(x=>x[0]===mode)?mode:md[0][0])}
 function floats(L){const r=$('sRow');if(r)r.innerHTML=(L||[]).slice(0,3).map(f=>'<div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');$('sFloats').innerHTML=''}
 function dimsHtml(id){const d=DIM[id],f=n=>fm(n)+' мм';return '<div class="dimx"><div class="dfr"><div class="dvl"><b>'+f(d[0])+'</b><i></i></div><div class="dim"><img src="d_'+id+'_f.webp"><div class="dhl"><i></i><b>'+f(d[1])+'</b></div></div></div><div class="dsd"><div class="dhl dtl"><i></i><b>'+f(d[2])+'</b></div><img src="d_'+id+'_s.webp"><div class="dhl" style="padding:0 16% 0 15%"><i></i><b>'+f(d[3])+'</b><span>колёсная база</span></div></div></div>'}
-function sMode(md){S.mode=md;$('sStage').style.display=md==='dims'?'none':'';$('sRow').style.display=md==='dims'?'none':'';hap();document.querySelectorAll('#sModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===md));const m=S.m,P=$('sPanel');$('slope').style.display=md==='offroad'?'block':'none';$('sCar').style.transformOrigin='50% 80%';
- if(md!=='offroad'){$('sCar').style.translate='';$('slopeG').setAttribute('transform','')}
+function sMode(md){S.mode=md;$('studio').classList.toggle('off',md==='offroad'||md==='garage');$('sStage').style.display=md==='dims'?'none':'';$('sRow').style.display=md==='dims'?'none':'';hap();document.querySelectorAll('#sModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===md));const m=S.m,P=$('sPanel');$('slope').style.display=md==='offroad'?'block':'none';$('sCar').style.transformOrigin='50% 80%';
+ if(md!=='offroad'){$('sCar').style.translate='';$('sCar').style.transform='';$('slopeG').setAttribute('transform','')}
  if(md==='color'){floats(m.f);P.innerHTML='<div class="dots" id="sDots" style="margin-top:12px"></div><p class="mut" style="text-align:center;margin-top:8px" id="sColName">'+((COLS.find(c=>c[0]===LS.g('col','cernyj'))||COLS[0])[2])+'</p><p class="note" style="text-align:center">8 цветов, 3 под заказ</p>';colorDots($('sDots'),$('sCar'),LS.g('col','cernyj'))}
  else if(md==='dims'){P.innerHTML=dimsHtml(m.id)}else if(md==='turn'){floats(m.f);P.innerHTML='<div class="box" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Ведите пальцем</b><p class="mut" style="margin-top:2px">Машина мягко повернётся за вами</p></div><button class="cta gh" style="width:auto;padding:12px 14px;font-size:12.5px" onclick="enableGyro(()=>toast(\'Наклон включён\'))">Наклон</button></div>'}
  else if(md==='offroad'){const d=m.dim;floats([[d.C+' мм','просвет'],[String(d.A).replace('.',',')+'°','угол въезда'],['4×4','понижающая']]);P.innerHTML='<div class="box" style="text-align:center"><div class="big"><span id="angV">0</span>°</div><div class="verdict ok" id="angT" style="margin-top:6px">Проедет</div><input type="range" id="ang" min="0" max="50" value="0" style="margin-top:12px"><button class="cta gh" style="margin-top:10px" onclick="enableGyro(()=>toast(\'Наклоняйте телефон — машина наклонится так же\'))">Наклонять телефоном</button><p class="note">Угол въезда 212 Adventurer — 40,3°. Двигайте ползунок или наклоните телефон</p></div>';$('ang').oninput=e=>offroadSet(+e.target.value);offroadSet(0)}
@@ -958,6 +982,14 @@ setInterval(()=>{const e=$('tiSv');if(!e||!$('s-credit').classList.contains('ti'
 /* выгода трейд-ин на карточке */
 function crTiSave(){try{const m=M.find(x=>x.id===CM),dp=+$('cDp').value,y=+$('cY').value,r=BK[BANK].r||9;const v=+$('tiV').value||tiEst();const d=pay(m.p,dp,y,r,0)-pay(m.p,dp,y,r,v);$('crTiS').textContent=d>0?'платёж −'+fm(Math.round(d/1000)*1000)+' ₽':'платёж меньше'}catch(e){}}
 ['cDp','cY','tiV','tiYr','tiKm'].forEach(i=>$(i).addEventListener('input',crTiSave));setTimeout(crTiSave,300);
+
+/* лента пальцем: зажал — двигаешь в любую сторону, отпустил — плывёт дальше */
+(()=>{let a,el,t0,x0,y0,sp,sg,d,mv=0,on=0;
+const mx=()=>new DOMMatrixReadOnly(getComputedStyle(el).transform).m41;
+document.addEventListener('pointerdown',e=>{el=e.target.closest('.mq,.tr');if(!el)return;a=el.getAnimations()[0];if(!a)return;d=a.effect.getComputedTiming().duration;const c=a.currentTime||0;a.pause();a.currentTime=c;const p1=mx();a.currentTime=(c+200)%d;const p2=mx();a.currentTime=c;sg=Math.sign(p2-p1)||1;sp=el.scrollWidth/2/d;t0=c;x0=e.clientX;y0=e.clientY;mv=0;on=1},{passive:true});
+document.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-x0;if(!mv&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-y0))mv=1;if(mv)a.currentTime=(((t0+sg*dx/sp)%d)+d)%d},{passive:true});
+const up=()=>{if(!on)return;on=0;a.play();if(mv){const k=ev=>{ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',k,true)};document.addEventListener('click',k,true);setTimeout(()=>document.removeEventListener('click',k,true),60)}};
+['pointerup','pointercancel'].forEach(x=>document.addEventListener(x,up,{passive:true}))})();
 </script>
 </body>
 </html>
