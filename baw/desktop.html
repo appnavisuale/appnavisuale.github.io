@@ -268,6 +268,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 #pv .x{position:fixed;left:24px;top:22px;z-index:21;display:inline-flex;align-items:center;gap:8px;background:rgba(11,13,12,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#f3f5f2;font:700 13px Montserrat,sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer}
 @media (max-width:1180px){.wrap{grid-template-columns:1fr auto;}.r{grid-column:1/-1;display:none}}
 @media (prefers-reduced-motion:reduce){.qrw s{animation:none}}
+.ph img,.qrw img,.logo{opacity:0;transition:opacity .45s ease}.ph img.ld,.qrw img.ld,.logo.ld{opacity:1}
 </style></head><body>
 <div class="bg"></div>
 <main class="wrap">
@@ -289,7 +290,8 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 </main>
 <div id="pv"><button class="x" id="cl">← На главную</button><iframe id="pf" title="Презентация BAW OFFICIAL RUSSIA"></iframe></div>
 <script>
-(function(){
+(function(){[].forEach.call(document.querySelectorAll('.ph img,.qrw img,.logo'),function(im){function ok(){im.classList.add('ld')}if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}});
+addEventListener('load',function(){setTimeout(function(){var l=document.createElement('link');l.rel='prefetch';l.href='presentation.html';document.head.appendChild(l);new Image().src='pres/1cee2fda23.webp';new Image().src='pres/3246784d3e.webp';new Image().src='pres/555c4eb31a.webp';new Image().src='pres/5db433b5fc.webp';new Image().src='pres/60339f6925.webp';new Image().src='pres/7455c153c1.webp';new Image().src='pres/a3a60be443.webp';new Image().src='pres/b72da487d7.webp';new Image().src='pres/bdb041d422.webp';new Image().src='pres/c6a8ee6052.webp';new Image().src='pres/f84eb2a440.webp';new Image().src='pres/fa76a92e88.webp';},600)});
 var pv=document.getElementById('pv'),pf=document.getElementById('pf');
 function open(){if(!pf.src)pf.src='presentation.html';pv.classList.add('on');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}setTimeout(function(){try{pf.contentWindow.focus()}catch(e){}},400);history.pushState({p:1},'','#presentation')}
 function close(){pv.classList.remove('on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
