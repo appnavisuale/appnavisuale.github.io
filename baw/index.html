@@ -162,6 +162,41 @@ background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%
 .note{font-size:11.5px;color:var(--mut);margin-top:10px}
 .pm{display:inline-flex;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:3px 7px}
 @media (min-width:700px){body{background:radial-gradient(circle at 50% 40%,#151a17,#060706)}.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+/* v3 ГЛАВНАЯ: кино + сторис + модели */
+.hero{padding:0 0 92px}
+.hero .in{padding:0 20px}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.2s ease}
+.hv.on{opacity:1}
+.hs{background:linear-gradient(180deg,rgba(11,13,12,.7) 0%,rgba(11,13,12,.05) 24%,rgba(11,13,12,.25) 48%,rgba(11,13,12,.92) 74%,#0b0d0c 100%)}
+body.night .hs{background:linear-gradient(180deg,rgba(5,7,6,.8) 0%,rgba(5,7,6,.35) 24%,rgba(5,7,6,.55) 48%,rgba(5,7,6,.95) 72%,#050706 100%)}
+body.night .hv{filter:brightness(.72) saturate(.85)}
+.top.tops{padding:calc(8px + env(safe-area-inset-top)) 0 0 12px}
+.rings.sm{gap:10px;padding:4px 12px 4px 4px;width:100%}
+.rings.sm .ring{width:58px;font-size:10px;color:#e7ebe6;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.rings.sm .ring .r{width:56px;height:56px;margin-bottom:4px;padding:2px}
+.rings.sm .ring .r i{border-width:2px}
+.rings.sm .ring.seen .r{background:rgba(255,255,255,.28)}
+.hi{display:none;font-size:12px;font-weight:700;color:#0b0d0c;background:linear-gradient(90deg,var(--l1),var(--l2));border-radius:20px;padding:6px 12px;margin-bottom:10px;width:max-content;max-width:100%}
+.hi.on{display:block}
+.hi.w{background:rgba(20,24,22,.7);color:var(--lime);border:1px solid rgba(205,239,62,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -20px 0;padding:0 20px 2px;scrollbar-width:none}.mc::-webkit-scrollbar{display:none}
+.mcd{flex:none;width:68%;scroll-snap-align:start;background:rgba(20,24,22,.62);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 12px 12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left}
+.mcd .im{height:84px;background-size:contain;background-repeat:no-repeat;background-position:center bottom}
+.mcd .im.ph{background-size:cover;border-radius:10px}
+.mcd h4{font-size:14px;font-weight:800;margin-top:6px}.mcd p{font-size:12px;color:var(--mut)}
+.mcd .pr{font-size:12.5px;font-weight:800;color:var(--lime);margin-top:3px}
+.sm2 .mcd{width:44%;padding:8px 10px 10px}.sm2 .mcd .im{height:54px}.sm2 .mcd h4{font-size:12px}.sm2 .mcd .pr{font-size:11px}
+.sm2 .mcd.off{opacity:.45}
+.pc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pc button{padding:10px 14px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:13px;font-weight:700;transition:all .2s}
+.pc button.on{background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c;border-color:transparent}
+.qb{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.qb b{font-size:17px;font-weight:900;color:var(--lime)}
+.rg{width:100%;margin-top:8px;accent-color:#cdef3e}
+.fit{display:flex;gap:12px;align-items:center;margin-top:8px;background:linear-gradient(135deg,rgba(205,239,62,.14),rgba(20,24,22,.6));border:1px solid rgba(205,239,62,.35);border-radius:16px;padding:12px;transition:opacity .3s}
+.fit .im{flex:none;width:44%;height:82px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.fit .im.ph{background-size:cover;border-radius:10px}
+.fit h4{font-size:15px;font-weight:900}.fit p{font-size:12px;color:var(--mut);margin-top:2px}.fit .pr{font-size:14px;font-weight:900;color:var(--lime);margin-top:6px}
+.fit .why{font-size:11.5px;color:#dfe6dc;margin-top:4px}
 </style>
 </head>
 <body>
@@ -171,12 +206,28 @@ background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%
 <!-- ГЛАВНАЯ — блоки с доводчиком -->
 <section class="scr deck on" id="s-home">
   <div class="pager" id="pager"></div>
-  <div class="blk" data-b>
-    <div class="bg kb" style="background-image:url(hero2.jpg)"></div><div class="shade"></div>
-    <div class="top"><div class="logo"><b>BAW</b><small>OFFICIAL RUSSIA</small><svg viewBox="0 0 76 14"><text x="0" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">2</text><path d="M11 9c4-7 6 5 10-1s6 5 10-1" stroke="#cdef3e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="34" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">1</text><path d="M43 9c4-7 6 5 10-1s6 5 10-1" stroke="#cdef3e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="66" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">2</text></svg></div><span class="chip">№1 в России</span></div>
-    <div class="in"><div class="h1 lm">Рамные<br>внедорожники<br>для России</div><div class="it">Увереннее. Дальше. Практичнее.</div><p class="mut" style="margin-top:8px">Официальный дистрибьютор, гарантия 5 лет или 150 000 км</p>
-      <div class="row2"><button class="cta" onclick="studio('adv')">Открыть студию</button><button class="cta gh" onclick="lead('Тест-драйв')">Тест-драйв</button></div>
-      <svg class="arr" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></div>
+  <div class="blk hero" data-b id="bHero">
+    <video class="hv" id="hVid" autoplay muted loop playsinline preload="auto" poster="hero_poster.jpg"><source src="hero.mp4" type="video/mp4"></video><div class="shade hs"></div>
+    <div class="top tops"><div class="rings sm" id="hRings0"></div></div>
+    <div class="in">
+      <div class="hi" id="hHi"></div>
+      <div class="h1 lm">Рамные<br>внедорожники<br>для России</div><div class="it">Увереннее. Дальше. Практичнее.</div>
+      <div class="mc" id="hModels"></div>
+      <button class="cta" onclick="lead('Тест-драйв')" style="margin-top:12px">Записаться на тест-драйв</button>
+    </div>
+  </div>
+  <div class="blk" data-b style="background:radial-gradient(ellipse at 50% 20%,#1a201c,#0b0d0c 70%);justify-content:flex-start;padding-top:28px">
+    <div class="in">
+      <div class="h2 lm">Для чего вам BAW?</div><p class="mut" style="margin-top:6px">Отметьте всё, что важно, — подберём модель</p>
+      <div class="pc" id="qUse"></div>
+      <div class="qb"><div class="mut">Бюджет в месяц</div><b id="qBv">до 70 000 ₽</b></div>
+      <input type="range" class="rg" id="qB" min="30000" max="150000" step="5000" value="70000">
+      <div class="mut" style="margin-top:14px">Вам подходит</div>
+      <div class="fit" id="qFit"></div>
+      <div class="mut" style="margin-top:12px">Все модели</div>
+      <div class="mc sm2" id="qAll"></div>
+      <button class="cta" onclick="lead('Тест-драйв',QF&&QF.n)" style="margin-top:12px">Хочу тест-драйв</button>
+    </div>
   </div>
   <div class="blk" data-b style="background:radial-gradient(ellipse at 50% 40%,#1d241f,#0b0d0c 70%)">
     <div class="in" style="margin-bottom:auto;margin-top:auto">
@@ -306,7 +357,7 @@ function closeSheet(){$('sheet').classList.remove('on')}
 function toast(t,ms){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||3200)}
 /* ---------- дека: доводчик, пейджер, появление ---------- */
 const deck=$('s-home'),blks=[...deck.querySelectorAll('[data-b]')];$('pager').innerHTML=blks.map(()=>'<i></i>').join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){e.target.classList.add('vis');const i=blks.indexOf(e.target);[...$('pager').children].forEach((d,k)=>d.classList.toggle('on',k===i));hap('soft');if(i===2)heroPay()}}),{root:deck,threshold:[.55]});blks.forEach(b=>io.observe(b));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){e.target.classList.add('vis');const i=blks.indexOf(e.target);[...$('pager').children].forEach((d,k)=>d.classList.toggle('on',k===i));hap('soft');if(i===3)heroPay()}}),{root:deck,threshold:[.55]});blks.forEach(b=>io.observe(b));
 /* ---------- кредит ---------- */
 const BK={vtb:{n:'ВТБ',r:9,min:0,max:7},sov:{n:'Совкомбанк',r:9.9,min:10,max:5}};let BANK='vtb',CM='adv',TICLS='suv';
 const pay=(price,dp,y,r,ti)=>{const s=Math.max(0,price*(1-dp/100)-(ti||0)),i=r/1200,n=y*12;return s<=0?0:s*i/(1-Math.pow(1+i,-n))};
@@ -404,7 +455,7 @@ if(REF){const b=$('refBar');b.innerHTML='Вас пригласил'+(REF.n?' '+R
 function lead(kind,model){const ref=REF?'<span class="tag rf">по рекомендации'+(REF.n?' — '+REF.n:'')+', карта '+REF.no+'</span>':'';
  sheet('<div style="padding:0 18px"><div class="h2 lm" style="font-size:20px">'+({'Кредит':'Одобрение кредита','Звонок':'Обратный звонок'}[kind]||'Тест-драйв')+'</div><p class="mut">Менеджер перезвонит за 15 минут</p>'+ref+'<div class="f"><div class="l2">Имя</div><input id="fN" value="'+(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.first_name:'')+'"><div class="l2">Телефон</div><input id="fP" type="tel" inputmode="tel" placeholder="+7 900 000-00-00"><div class="l2">Модель</div><select id="fM">'+M.map(m=>'<option'+(model===m.n?' selected':'')+'>'+m.n+'</option>').join('')+'</select><div class="l2">Ближайший салон</div><select id="fC">'+DL.filter(d=>!d.soon).map(d=>'<option>'+d.c+'</option>').join('')+'</select></div><button class="cta" style="margin-top:16px" onclick="leadSend(\''+kind+'\')">Отправить заявку</button></div>')}
 function leadSend(kind){const p=$('fP').value.replace(/\D/g,'');if(p.length<10){$('fP').style.borderColor='#ff6b5a';$('fP').focus();hap('heavy');return}
- const L=LS.g('leads',[]),no=1000+L.length+Math.floor(Math.random()*90);L.unshift({no,kind,n:$('fN').value||'Без имени',m:$('fM').value,c:$('fC').value,t:Date.now(),st:0,ref:REF||null});LS.s('leads',L);hap('heavy');
+ const L=LS.g('leads',[]),no=1000+L.length+Math.floor(Math.random()*90);L.unshift({no,kind,n:$('fN').value||'Без имени',m:$('fM').value,c:$('fC').value,t:Date.now(),st:0,ref:REF||null,q:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_quiz'))}catch(e){return null}})()});LS.s('leads',L);hap('heavy');
  $('shB').innerHTML='<div class="grab"></div><div style="padding:16px 18px;text-align:center"><div style="width:68px;height:68px;border-radius:50%;background:rgba(205,239,62,.14);margin:0 auto;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#cdef3e" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg></div><div class="h2 lm" style="margin-top:12px;font-size:20px">Заявка №'+no+' принята</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут</p>'+(REF?'<span class="tag rf">по рекомендации, карта '+REF.no+'</span>':'')+'<div class="box" style="margin:16px 0;text-align:left"><p>1. Заявка сразу в CRM отдела продаж</p><p>2. Уведомление менеджеру в рабочий чат</p><p>3. 15 минут без звонка — напоминание руководителю</p><p>4. Раз в месяц — отчёт, сколько продаж дало приложение и рекомендации</p></div><button class="cta" onclick="closeSheet();mgrOpen()">Как это видит отдел продаж</button><button class="cta gh" style="margin-top:8px" onclick="closeSheet()">Готово</button></div>'}
 /* ---------- отдел продаж ---------- */
 const SAMPLE=[{no:'пример',kind:'Тест-драйв',n:'Игорь',m:'212 Adventurer RUS',c:'Хабаровск',t:Date.now()-11*60e3,st:0,ref:{no:'BAW·4821·0212',n:'Алексей'}},{no:'пример',kind:'Кредит',n:'Марина',m:'MPV минивэн',c:'Благовещенск',t:Date.now()-40*60e3,st:1},{no:'пример',kind:'Консультант',n:'Сергей',m:'212 Pickup',c:'Якутск',t:Date.now()-3*36e5,st:3,ref:{no:'BAW·1907·0212',n:'Дмитрий'}}];
@@ -413,7 +464,7 @@ function mgrOpen(){openOv('mgr');mgrDraw()}
 function mgrDraw(){const L=LS.g('leads',[]).concat(SAMPLE),ag=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+' мин назад':Math.round(m/60)+' ч назад'};
  $('mgrK').innerHTML='<div><b>'+L.length+'</b><span>заявок из приложения</span></div><div><b>'+L.filter(x=>x.ref).length+'</b><span>по рекомендациям</span></div><div><b>'+L.filter(x=>x.ref&&x.st===3).length+'</b><span>продаж по картам</span></div>';
  $('mgrL').innerHTML=L.map((x,i)=>{const mn=(Date.now()-x.t)/6e4,tm=x.st?'':mn>=15?'<span class="tm r">пора звонить</span>':mn>=10?'<span class="tm w">'+Math.round(15-mn)+' мин до напоминания</span>':'<span class="tm">'+Math.round(15-mn)+' мин на звонок</span>';
-  return '<div class="ld"><div class="t"><span>№'+x.no+', '+ag(x.t)+'</span>'+tm+'</div><h4>'+x.n+' — '+x.m+'</h4><p>'+x.c+'</p><span class="tag">'+x.kind+'</span>'+(x.ref?'<span class="tag rf">по рекомендации '+x.ref.n+', карта '+x.ref.no+'</span>':'')+'<div class="st9">'+STS.map((s,k)=>'<button class="'+(x.st===k?'on':'')+'" onclick="mgrSt('+i+','+k+')">'+s+'</button>').join('')+'</div></div>'}).join('')}
+  return '<div class="ld"><div class="t"><span>№'+x.no+', '+ag(x.t)+'</span>'+tm+'</div><h4>'+x.n+' — '+x.m+'</h4><p>'+x.c+'</p><span class="tag">'+x.kind+'</span>'+(x.ref?'<span class="tag rf">по рекомендации '+x.ref.n+', карта '+x.ref.no+'</span>':'')+(x.q?'<p class="mut" style="margin-top:6px">Подбор — '+x.q.use.join(', ')+', до '+fm(x.q.budget)+' ₽/мес, подошла '+x.q.model+'</p>':'')+'<div class="st9">'+STS.map((s,k)=>'<button class="'+(x.st===k?'on':'')+'" onclick="mgrSt('+i+','+k+')">'+s+'</button>').join('')+'</div></div>'}).join('')}
 function mgrSt(i,k){const L=LS.g('leads',[]);if(i<L.length){L[i].st=k;LS.s('leads',L)}else SAMPLE[i-L.length].st=k;hap();mgrDraw()}
 /* ---------- консультант ---------- */
 const QCH=['Сколько стоит Adventurer?','Какой платёж в кредит?','Что в наличии?','Где ближайший салон?','Записаться на тест-драйв'];
@@ -422,7 +473,7 @@ function chatOpen(){openOv('chat');if(!$('msgs').children.length)bot('Здрав
 function addMsg(t,u){const d=document.createElement('div');d.className='mg '+(u?'u':'a');d.innerHTML=t;$('msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
 function bot(t){setTimeout(()=>{addMsg(t);hap('soft');if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},450)}
 function ask(q){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').value='';addMsg(t,1);ASKED++;const l=t.toLowerCase(),m=M.find(x=>l.indexOf(x.n.toLowerCase().replace('212 ','').split(' ')[0])!==-1)||(/adventur|адвенч|212/.test(l)?M[0]:null);
- const ph=t.replace(/\D/g,'');if(ph.length>=10){const L=LS.g('leads',[]);L.unshift({no:1000+L.length,kind:'Консультант',n:'Из чата',m:(m||M[0]).n,c:'—',t:Date.now(),st:0,ref:REF||null});LS.s('leads',L);return bot('✓ Заявка в CRM принята. Менеджер перезвонит в течение 15 минут'+(REF?', с пометкой «по рекомендации»':''))}
+ const ph=t.replace(/\D/g,'');if(ph.length>=10){const L=LS.g('leads',[]);L.unshift({no:1000+L.length,kind:'Консультант',n:'Из чата',m:(m||M[0]).n,c:'—',t:Date.now(),st:0,ref:REF||null,q:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_quiz'))}catch(e){return null}})()});LS.s('leads',L);return bot('✓ Заявка в CRM принята. Менеджер перезвонит в течение 15 минут'+(REF?', с пометкой «по рекомендации»':''))}
  let a;if(/цен|стоит|стоимост|сколько/.test(l)&&!/плат|кредит/.test(l))a=m?'BAW '+m.n+' — от '+fm(m.p)+' ₽. В кредит от '+fm(pay(m.p,20,7,9,0))+' ₽ в месяц':'Цены от 2 700 000 ₽ (MPV) до 5 590 000 ₽ (Changfeng). Какая модель интересует?';
  else if(/кредит|плат|рассроч|ипотек/.test(l))a='ВТБ от 9%, взнос от 0%, до 7 лет. Совкомбанк от 9,9%. '+(m?m.n+' — около '+fm(pay(m.p,20,7,9,0))+' ₽ в месяц при взносе 20%':'Например, Adventurer — около '+fm(pay(4399000,20,7,9,0))+' ₽ в месяц')+'. Решение за 15–30 минут';
  else if(/налич/.test(l))a='Adventurer, Diesel, Changfeng, Gaodi, Pickup, MPV и грузовик — в наличии. Точное наличие в вашем городе уточнит менеджер — оставьте номер';
@@ -436,6 +487,43 @@ function ask(q){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').value='
 let REC=null;function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Голос в этом браузере недоступен — напишите текстом');if(REC){REC.stop();return}
  REC=new SR();REC.lang='ru-RU';REC.interimResults=false;$('mic').classList.add('rec');REC.onresult=e=>{VOICE=1;ask(e.results[0][0].transcript)};REC.onend=()=>{$('mic').classList.remove('rec');REC=null};REC.onerror=()=>toast('Не расслышал — попробуйте ещё раз');REC.start();hap('medium')}
 calc();blks[0].classList.add('vis');
+
+/* v3: главная — сторис, кино, модели, подбор, экран подстраивается */
+const USE=[['fam','Семья'],['off','Бездорожье'],['work','Работа и груз'],['biz','Бизнес'],['city','Город'],['hunt','Охота и рыбалка']];
+const FIT={adv:{fam:3,off:3,hunt:3,city:1},advd:{off:3,work:2,hunt:3,fam:1},mach:{city:3,off:2,fam:1},chf:{city:3,biz:3,fam:2},gao:{off:3,hunt:3},mav:{biz:2,off:2,city:2,fam:2},pick:{work:3,hunt:2,off:2},mpv:{fam:3,work:2,biz:1},truck:{work:3}};
+const WHY={fam:'семья',off:'бездорожье',work:'работа и груз',biz:'бизнес',city:'город',hunt:'охота и рыбалка'};
+let QU=new Set(LS.g('use',['off'])),QF=null;
+const mo=m=>pay(m.p,20,7,9,0);
+function mCard(m,small){return '<button class="mcd" data-m="'+m.id+'" onclick="studio(\''+m.id+'\')"><div class="im'+(m.ph?' ph':'')+'" style="background-image:url('+m.img+')"></div><h4>'+m.n+'</h4>'+(small?'':'<p>'+m.t+'</p>')+'<div class="pr">от '+fm(m.p)+' ₽'+(small?'':'<br><span style="color:#e7ebe6;font-weight:700">или '+fm(mo(m))+' ₽ в месяц</span>')+'</div></button>'}
+$('hModels').innerHTML=M.map(m=>mCard(m)).join('');
+$('hRings0').innerHTML=R.map((r,i)=>'<div class="ring" onclick="storyOpen('+i+');this.classList.add(\'seen\')"><div class="r"><i style="background-image:url('+r[4]+')"></i></div>'+r[1].split(' ')[0]+'</div>').join('');
+$('qUse').innerHTML=USE.map(u=>'<button data-u="'+u[0]+'"'+(QU.has(u[0])?' class="on"':'')+'>'+u[1]+'</button>').join('');
+$('qUse').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;QU.has(u)?QU.delete(u):QU.add(u);if(!QU.size)QU.add(u);b.classList.toggle('on',QU.has(u));LS.s('use',[...QU]);hap();quiz()};
+$('qB').oninput=()=>{hap('soft');quiz()};
+function quiz(){const B=+$('qB').value;$('qBv').textContent=B>=150000?'больше 150 000 ₽':'до '+fm(B)+' ₽';
+ const sc=M.map(m=>{let s=0;QU.forEach(u=>s+=(FIT[m.id]||{})[u]||0);const ok=mo(m)<=B;return{m,s:s+(ok?2:-4),ok}}).sort((a,b)=>b.s-a.s||a.m.p-b.m.p);
+ const top=sc[0],m=top.m;QF=m;const why=[...QU].filter(u=>(FIT[m.id]||{})[u]).map(u=>WHY[u]);
+ $('qFit').innerHTML='<div class="im'+(m.ph?' ph':'')+'" style="background-image:url('+m.img+')"></div><div><h4>BAW '+m.n+'</h4><p>'+m.t+'</p>'+(why.length?'<div class="why">Под ваше — '+why.join(', ')+'</div>':'')+'<div class="pr">'+fm(mo(m))+' ₽ в месяц'+(top.ok?'':', чуть выше бюджета')+'</div></div>';
+ $('qFit').onclick=()=>studio(m.id);
+ $('qAll').innerHTML=sc.map(x=>mCard(x.m,1).replace('class="mcd"','class="mcd'+(x.ok?'':' off')+'"')).join('');
+ try{sessionStorage.setItem('baw_quiz',JSON.stringify({use:[...QU].map(u=>WHY[u]),budget:B,model:m.n}))}catch(e){}}
+quiz();
+/* видео — плавно, только когда первый экран виден */
+(()=>{const v=$('hVid');const on=()=>v.classList.add('on');v.addEventListener('playing',on);if(v.readyState>2)on();
+ new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{root:deck,threshold:.2}).observe($('bHero'));
+ document.addEventListener('visibilitychange',()=>document.hidden?v.pause():v.play().catch(()=>{}))})();
+/* экран подстраивается: рекомендация, время суток, город и зима */
+(()=>{const q=new URLSearchParams(location.search),now=new Date(),h=q.has('h')?+q.get('h'):now.getHours(),mon=now.getMonth();
+ const tz=q.get('tz')||(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+ const night=h>=19||h<7;if(night)document.body.classList.add('night');
+ const CITY={'Asia/Yakutsk':'Якутск','Asia/Vladivostok':'Хабаровск','Asia/Magadan':'Магадан'}[tz];
+ const winter=mon>=10||mon<=2||q.get('w')==='1';const hi=$('hHi');let t='',w=0;
+ if(REF){t='Вас пригласил'+(REF.n?' '+REF.n:'')+' — тест-драйв с приоритетом'}
+ else if(CITY==='Якутск'&&winter){t='Холодный запуск при −52 °C';w=1}
+ else if(CITY){t='Тест-драйв в '+({'Хабаровск':'Хабаровске','Магадан':'Магадане'}[CITY]||CITY);w=1}
+ else if(night){t='Добрый вечер. Заявку примем сейчас, перезвоним утром';w=1}
+ if(t){hi.textContent=t;hi.className='hi on'+(w?' w':'')}
+ if(REF){const rb=$('refBar');rb&&(rb.style.display='none')}})();
 </script>
 </body>
 </html>
