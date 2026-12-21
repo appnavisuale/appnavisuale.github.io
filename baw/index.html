@@ -907,7 +907,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 /* главная: меню прячется при прокрутке вниз, возвращается вверх; кнопка записи — кружком рядом с чатом; последний блок с видео */
 .nav{transition:transform .38s cubic-bezier(.2,.8,.2,1)}body.nv9h .nav{transform:translateY(105%)}
-#s-home{bottom:0!important}#s-home .blk{padding-bottom:calc(92px + var(--nav) + var(--sab));transition:padding-bottom .38s cubic-bezier(.2,.8,.2,1)}body.nv9h #s-home .blk{padding-bottom:calc(92px + var(--sab))}#s-home .blk.hero{padding-bottom:calc(14px + var(--nav) + var(--sab))!important}body.nv9h #s-home .blk.hero{padding-bottom:calc(14px + var(--sab))!important}
+#s-home{overscroll-behavior:none}
 .fab{transition:bottom .38s cubic-bezier(.2,.8,.2,1)}body.nv9h .fab{bottom:calc(14px + var(--sab))!important}
 .fab2{position:absolute;right:82px;bottom:calc(var(--nav) + 14px + var(--sab));z-index:31;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--l1),var(--l2));color:#0b0d0c;display:flex;align-items:center;justify-content:center;border:0;opacity:0;transform:scale(.4) translateX(-40px);pointer-events:none;transition:opacity .35s ease,transform .42s cubic-bezier(.2,.8,.2,1),bottom .38s cubic-bezier(.2,.8,.2,1)}
 .fab2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -926,6 +926,8 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
 .rv9i svg{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px}
 .rv9i em{position:absolute;left:8px;top:8px;font-style:normal;background:var(--lime);color:#0b0d0c;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px}
 .rv9c b{display:block;font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv9c small{font-size:11.5px;color:var(--lime);font-weight:700}
+.lq9{position:absolute;left:20px;right:86px;bottom:14px;height:56px;display:flex;align-items:center;gap:6px;z-index:3;overflow-x:auto;scrollbar-width:none;transition:bottom .38s cubic-bezier(.2,.8,.2,1)}.lq9::-webkit-scrollbar{display:none}
+.lq9 button{flex:none;height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(205,239,62,.6);background:rgba(11,13,12,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--lime);font:700 12.5px Montserrat,sans-serif;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -976,7 +978,7 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" style="text-align:center">Клуб владельцев BAW</div><p class="mut" style="text-align:center;margin-top:6px">Ваша металлическая карта. Повернёте телефон — по ней бежит блик</p>
       <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="getCard()">Получить карту</button></div></div>
   </div>
-  <div class="blk" data-b id="bLast"><div class="bg" style="background-image:url(sunset.jpg)"></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="sunset.jpg"><source src="hero.mp4?v=2#t=6" type="video/mp4"></video><div class="shade"></div>
+  <div class="blk" data-b id="bLast"><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><div class="bg" style="background-image:url(sunset.jpg)"></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="sunset.jpg"><source src="hero.mp4?v=2#t=6" type="video/mp4"></video><div class="shade"></div>
     <div class="in"><div class="h2 lm">Почувствуйте BAW сами</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
       <div class="row2"><button class="cta" onclick="lead('Тест-драйв')">Записаться на тест-драйв</button></div>
       <div class="row2"><a class="cta gh" href="tel:88005508463">8 800 550-84-63</a><a class="cta gh" href="https://t.me/bawofficialru">Telegram</a></div>
@@ -1017,7 +1019,6 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
   <div style="padding:8px 18px"><div class="seg" id="clTabs"><button class="on" data-t="card">Карта</button><button data-t="soc">Соцсети</button><button data-t="vc">Визитка</button><button data-t="qr">QR</button></div></div>
   <div id="clBody"></div></section>
 
-<button class="fab2 up9" id="up9" aria-label="Наверх"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <nav class="nav" id="nav">
   <button class="on" data-s="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</button>
   <button data-s="models"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Модели</button>
@@ -1464,9 +1465,10 @@ addEventListener('touchstart',e=>{if(e.touches.length!==1||blocked(e.target)||!t
 addEventListener('touchmove',e=>{if(y0===null)return;const t=e.touches[0];dy=t.clientY-y0;const dx=Math.abs(t.clientX-x0);if(!on){if(dy>12&&dy>dx*1.6)on=true;else if(dx>12||dy<-6){y0=null;return}else return}const k=Math.min(dy,T);d.style.transition='none';d.style.opacity=Math.min(1,k/T);d.style.transform='scale('+(.6+k/T*.4)+','+(.4+k/T*.6)+')'},{passive:true,capture:true});
 addEventListener('touchend',()=>{if(y0===null)return;y0=null;d.style.transition='transform .3s ease,opacity .3s ease';if(on&&dy>=T){d.style.transition='none';d.style.opacity='';d.style.transform='';d.classList.add('go');try{hap('light')}catch(e){}try{sessionStorage.setItem('baw_ptr','1')}catch(e){}setTimeout(()=>location.reload(),900)}else{d.style.opacity=0;d.style.transform='scale(.6,.4)'}on=false},{capture:true})})();
 (function(){const H=$('s-home');if(!H)return;let last=0;const B=document.body;
- H.addEventListener('scroll',()=>{const y=H.scrollTop,hh=H.clientHeight;if(y<20){B.classList.remove('nv9h')}else if(y>last+4){B.classList.add('nv9h')}else if(y<last-4){B.classList.remove('nv9h')}last=y;B.classList.toggle('fb9',y>hh*.55&&y<H.scrollHeight-hh*1.4);B.classList.toggle('tp9',y>hh*.55)},{passive:true});
- $('up9').onclick=()=>{try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}B.classList.remove('nv9h','tp9')};const nav0=window.go;window.go=function(sx){B.classList.remove('nv9h','fb9','tp9');return nav0.apply(this,arguments)};
+ H.addEventListener('scroll',()=>{const y=H.scrollTop,hh=H.clientHeight;last=y;B.classList.toggle('fb9',y>hh*.55&&y<H.scrollHeight-hh*1.4);B.classList.toggle('tp9',y>hh*.55)},{passive:true});
+ const nav0=window.go;window.go=function(sx){B.classList.remove('nv9h','fb9','tp9');return nav0.apply(this,arguments)};
  const v=$('lVid'),L=$('bLast');if(v&&L&&'IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){try{v.preload='auto';const pr=v.play();if(pr)pr.then(()=>v.classList.add('on9')).catch(()=>{})}catch(z){}}else{try{v.pause()}catch(z){}}})},{root:H,threshold:.35}).observe(L)}})();
+document.querySelectorAll('.lq9 button').forEach(b=>b.onclick=()=>{hap('medium');chatOpen();setTimeout(()=>ask(b.dataset.a),300)});
 addEventListener('hashchange',()=>{const H=(location.hash||'').slice(1).split(':');if(H[0]&&$('s-'+H[0])){if(H[1]&&['card','soc','vc','qr'].includes(H[1]))CT=H[1];go(H[0])}});(()=>{const H9=(location.hash||'').slice(1).split(':');if(H9[1]&&['card','soc','vc','qr'].includes(H9[1])){CT=H9[1];try{sessionStorage.setItem('baw_ct',CT)}catch(e){}}const h=H9[0]||(()=>{try{return sessionStorage.getItem('baw_scr')}catch(e){return ''}})();if(h&&h!=='home'&&$('s-'+h)){go(h)}try{const si=sessionStorage.getItem('baw_stu'),sm=sessionStorage.getItem('baw_stm');if(si&&M.find(x=>x.id===si)){studio(si);if(sm&&document.querySelector('#sModes [data-m="'+sm+'"]'))sMode(sm)}}catch(e){}document.documentElement.classList.add('rdy')})();
 /* v: шрифт и первые картинки готовы — экран проявляется целиком, без прыжков кнопок и мерцания */
 (function(){const de=document.documentElement;let done=0;const go=()=>{if(done)return;done=1;requestAnimationFrame(()=>de.classList.add('fok'))};
