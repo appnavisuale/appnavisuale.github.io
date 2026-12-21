@@ -504,7 +504,7 @@ html:not(.rdy) .scr{visibility:hidden}
 .hvp{opacity:1!important;transition:none!important;pointer-events:none}
 .hv:not(.hvp){z-index:0}
 /* клубная карта: палец не «залипает» на карте */
-.card{touch-action:none}
+.card{touch-action:auto}
 /* «Модели»: подсветка как на главной — короткая мягкая линия ровно под колёсами, отражение отдельно (без кнопки и линии) */
 .shs .car{-webkit-box-reflect:none!important}
 .shs .car:before{content:''!important;display:block!important;position:absolute;left:0;right:0;top:calc(100% - 9px);height:60%;background-image:inherit;background-size:inherit;background-repeat:no-repeat;background-position:center top;transform:scaleY(-1);transform-origin:50% 0;opacity:.16;-webkit-mask:linear-gradient(to top,#000,transparent 45%);mask:linear-gradient(to top,#000,transparent 45%);pointer-events:none;z-index:-2;animation:none!important;box-shadow:none!important;border-radius:0!important;bottom:auto!important;width:auto!important}
@@ -538,6 +538,14 @@ html:not(.rdy) .scr{visibility:hidden}
 #studio #sPanel .dim img{height:clamp(118px,19vh,200px)!important;width:auto}
 #studio #sPanel .dsd{width:76%!important;margin:0 auto}
 #studio #sPanel .dim{width:auto!important}#studio #sPanel .dhl b,#studio #sPanel .dvl b{white-space:nowrap}#studio #sPanel .dimx{padding-top:14px!important}
+/* «Модели»: без салатовой подсветки — журнальное зеркальное отражение машины, точно под колёсами, у каждой модели */
+.shs .car .flr{left:0!important;right:0!important;top:100%!important;bottom:auto!important;height:100%!important;background:none!important;background-image:inherit!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center bottom!important;transform:scaleY(-1);opacity:.2;-webkit-mask:linear-gradient(to top,#000,transparent 24%);mask:linear-gradient(to top,#000,transparent 24%);animation:none!important;z-index:-1!important;filter:blur(.3px)}
+.shs .car .flr:after{content:none!important;display:none!important}
+.shs .car{overflow:visible!important}
+/* «Модели»: лента моделей сверху — обычный ряд от первой до последней, листается пальцем, синхронно с шоурумом */
+#mModels{overflow-x:auto!important;-webkit-mask:none!important;mask:none!important;scrollbar-width:none;padding:0 18px;scroll-padding:0 18px}#mModels::-webkit-scrollbar{display:none}
+#mModels .row9{display:flex;gap:6px;width:max-content;padding:2px 0}
+.shs .car{min-height:96px!important;flex:1 1 0!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -751,7 +759,7 @@ function tiltLoop(){cardTilt9();const tx=Math.max(-1,Math.min(1,TILT.y/30)),ty=M
  if(Math.abs(TC.x-tx)<.001&&Math.abs(TC.y-ty)<.001&&Math.abs(TILT.y)<.05&&!S.gyro&&!DRAG){TLOOP=0;return}requestAnimationFrame(tiltLoop)}
 function onOri(e){if(DRAG)return;TILT.x=(e.beta||0)-40;TILT.y=(e.gamma||0)*1.2;applyTilt()}
 function enableGyro(cb){const go=()=>{addEventListener('deviceorientation',onOri);S.gyro=1;cb&&cb()};if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else toast('Наклон выключен — ведите пальцем')}).catch(()=>toast('Наклон недоступен — ведите пальцем'))}else go()}
-document.addEventListener('pointerdown',e=>{const st=e.target.closest('.stage,.card');if(!st)return;DRAG={x:e.clientX,y:e.clientY,tx:TILT.x,ty:TILT.y}},{passive:true});
+document.addEventListener('pointerdown',e=>{const st=e.target.closest('.stage');if(!st)return;DRAG={x:e.clientX,y:e.clientY,tx:TILT.x,ty:TILT.y}},{passive:true});
 document.addEventListener('pointermove',e=>{if(!DRAG)return;TILT.y=DRAG.ty+(e.clientX-DRAG.x)/5;TILT.x=DRAG.tx-(e.clientY-DRAG.y)/8;applyTilt()},{passive:true});
 ['pointerup','pointercancel','touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{if(DRAG){DRAG=null;applyTilt()}},{passive:true}));window.addEventListener('blur',()=>{DRAG=null});
 document.addEventListener('click',function once(){if(!S.gyro&&!(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission))enableGyro()},{once:true});
@@ -1084,11 +1092,9 @@ document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX
 (()=>{const w=$('shw');if(!w)return;let r=0;const f=()=>{r=0;const W=w.clientWidth||1;w.querySelectorAll('.shs').forEach(sl=>{const o=(sl.offsetLeft-w.scrollLeft)/W;if(Math.abs(o)>1.2)return;const t=o*W*.18;sl.querySelector('.bgn').style.transform='translate3d('+t+'px,0,0)';sl.querySelector('.ser').style.transform='translate3d('+t*.6+'px,0,0)';sl.querySelector('.sub2').style.transform='translate3d('+t*.4+'px,0,0)'})};w.addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(f)},{passive:true});f()})();
 
 /* «Модели»: лента всех моделей сверху — нажал, и шоурум листается к этой машине; листаешь шоурум — подсвечивается своя */
-(()=>{const w=$('shw');if(!w)return;const box=document.createElement('div');box.id='mModels';const h=M.map((x,i)=>'<button class="mchip" data-i="'+i+'"><img src="'+PIMG[x.id]+'">'+x.n.replace('212 ','').replace('Adventurer','Adv.')+'</button>').join('');box.innerHTML='<div class="mq" id="mMq">'+h+h+'</div>';$('s-models').insertBefore(box,w);
- requestAnimationFrame(()=>{const m=$('mMq');m.style.animationDuration=Math.max(20,m.scrollWidth/2/PACE)+'s'});
+(()=>{const w=$('shw');if(!w)return;const box=document.createElement('div');box.id='mModels';const h=M.map((x,i)=>'<button class="mchip" data-i="'+i+'"><img src="'+PIMG[x.id]+'">'+x.n.replace('212 ','').replace('Adventurer','Adv.')+'</button>').join('');box.innerHTML='<div class="row9">'+h+'</div>';$('s-models').insertBefore(box,w);
  box.addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;hap();w.scrollTo({left:(+b.dataset.i)*w.clientWidth,behavior:'smooth'})});
- let t;['touchstart','pointerdown'].forEach(x=>box.addEventListener(x,()=>{box.classList.add('ps');clearTimeout(t);t=setTimeout(()=>box.classList.remove('ps'),5000)},{passive:true}));
- const on=()=>{const i=Math.round(w.scrollLeft/(w.clientWidth||1));box.querySelectorAll('.mchip').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};let r=0;w.addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;on()})},{passive:true});on()})();
+ let last9=-1;const on=()=>{const i=Math.round(w.scrollLeft/(w.clientWidth||1));if(i===last9)return;last9=i;box.querySelectorAll('.mchip').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));const b=box.querySelector('.mchip[data-i="'+i+'"]');if(b)box.scrollTo({left:Math.max(0,b.offsetLeft-(box.clientWidth-b.offsetWidth)/2),behavior:'smooth'})};let r=0;w.addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;on()})},{passive:true});on()})();
 </script>
 </body>
 </html>
