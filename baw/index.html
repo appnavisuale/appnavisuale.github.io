@@ -313,6 +313,20 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 #s-credit .big{font-size:36px}
 #s-credit .note{font-size:10.5px;margin:2px 0 0}
 video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+/* кредит: вкладки Кредит / Трейд-ин */
+#s-credit .cti{display:none}
+#s-credit.ti .crc{display:none}#s-credit.ti .cti{display:block}#s-credit.ti .tih{display:none!important}#s-credit.ti #tiBox{display:block!important}
+#s-credit.ti .crp{text-align:center}
+#s-credit:not(.ti) .crp{text-align:center}#s-credit .crp .big{font-size:42px}
+#crTab button{padding:10px}
+/* статичные экраны: без сдвига вбок */
+.wrap{overflow:hidden}.scr{overflow-x:hidden;overscroll-behavior-x:none}
+html,body{overscroll-behavior:none;touch-action:pan-y}
+.rings,.pdw,.mq,.drw,.chips,.pc{touch-action:pan-x pan-y}
+.tivh{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.tivh .lime{color:var(--lime);font-size:18px;font-weight:900}
+.tiv input{margin-top:6px}.tisv{font-size:12.5px;color:var(--mut);margin-top:2px}.tisv b{color:var(--lime)}
+.tiu{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#s-credit.ti .save{display:none!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 9%,rgba(11,13,12,0.984) 11.9%,rgba(11,13,12,0.938) 14.8%,rgba(11,13,12,0.865) 17.8%,rgba(11,13,12,0.770) 20.7%,rgba(11,13,12,0.659) 23.6%,rgba(11,13,12,0.540) 26.5%,rgba(11,13,12,0.421) 29.4%,rgba(11,13,12,0.310) 32.3%,rgba(11,13,12,0.215) 35.2%,rgba(11,13,12,0.142) 38.2%,rgba(11,13,12,0.096) 41.1%,rgba(11,13,12,0.080) 44.0%,rgba(11,13,12,0.105) 46.8%,rgba(11,13,12,0.177) 49.5%,rgba(11,13,12,0.284) 52.2%,rgba(11,13,12,0.410) 55.0%,rgba(11,13,12,0.536) 57.8%,rgba(11,13,12,0.643) 60.5%,rgba(11,13,12,0.715) 63.2%,rgba(11,13,12,0.740) 66.0%,rgba(11,13,12,.8) 100%)!important}
@@ -397,20 +411,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 <!-- КРЕДИТ + ТРЕЙД-ИН -->
 <section class="scr" id="s-credit">
-  <div class="sec"><div class="h2 lm">Кредит и трейд-ин</div><p class="mut">Один экран, платёж считается сразу</p></div>
-  <div style="padding:6px 18px"><div class="chips" id="cModels"></div></div>
-  <div class="box"><div class="mut" id="cName"></div><div class="big" style="margin-top:6px"><span id="cPay">0</span> <small>₽ в месяц</small></div><span class="save" id="cSave" style="opacity:0">−0 ₽</span>
-    <div style="margin-top:14px" class="seg" id="cBank"></div>
+  <div class="sec"><div class="seg" id="crTab"><button class="on" data-t="cr">Кредит</button><button data-t="ti">Трейд-ин</button></div></div>
+  <div style="padding:6px 18px" class="crc"><div class="chips" id="cModels"></div></div>
+  <div class="box crp"><div class="mut" id="cName"></div><div class="big" style="margin-top:6px"><span id="cPay">0</span> <small>₽ в месяц</small></div><span class="save" id="cSave" style="opacity:0">−0 ₽</span>
+    <div class="crc"><div style="margin-top:14px" class="seg" id="cBank"></div>
     <label class="l">Первый взнос<b id="cDpL"></b></label><input type="range" id="cDp" min="0" max="60" step="5" value="20">
-    <label class="l">Срок<b id="cYL"></b></label><input type="range" id="cY" min="1" max="7" step="1" value="7"></div>
-  <div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>Моя машина в зачёт</b><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="tiOn" style="width:22px;height:22px;accent-color:#cdef3e"></label></div>
+    <label class="l">Срок<b id="cYL"></b></label><input type="range" id="cY" min="1" max="7" step="1" value="7"></div></div>
+  <div class="box cti"><div class="tih" style="display:flex;justify-content:space-between;align-items:center"><b>Моя машина в зачёт</b><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="tiOn" style="width:22px;height:22px;accent-color:#cdef3e"></label></div>
     <div id="tiBox" style="display:none">
-      <div class="seg" id="tiCls" style="margin-top:12px"></div>
+      <div class="tiv"><div class="tivh"><b>Моя машина в зачёт</b><b class="lime" id="tiVL"></b></div><input type="range" id="tiV" min="0" max="6000000" step="10000" value="0"><div class="tisv" id="tiSv"></div></div>
+      <div class="tiu">Уточнить оценку</div>
+      <div class="seg" id="tiCls" style="margin-top:8px"></div>
       <label class="l">Год выпуска<b id="tiYL"></b></label><input type="range" id="tiYr" min="2008" max="2025" step="1" value="2018">
       <label class="l">Пробег<b id="tiKL"></b></label><input type="range" id="tiKm" min="0" max="300000" step="5000" value="90000">
-      <label class="l">Оценка<b id="tiVL"></b></label><input type="range" id="tiV" min="0" max="6000000" step="10000" value="0">
       <p class="note">Предварительная оценка по классу, году и пробегу. Точную даст менеджер за 15 минут после осмотра.</p></div></div>
-  <p class="note" style="padding:0 18px">ВТБ от 9%, взнос от 0%, до 7 лет. Совкомбанк от 9,9%, взнос от 10%, до 5 лет. Решение за 15–30 минут.</p>
+  <p class="note crc" style="padding:0 18px">ВТБ от 9%, взнос от 0%, до 7 лет. Совкомбанк от 9,9%, взнос от 10%, до 5 лет. Решение за 15–30 минут.</p>
   <div class="dock"><button class="cta" onclick="lead('Кредит')">Получить одобрение</button></div>
 </section>
 
@@ -785,6 +800,14 @@ function salonSheet(i){const d=DL[i];if(!d)return;hap('medium');sheet('<div styl
 
 /* одна скорость: лента плашек тоже 14 пикселей в секунду */
 requestAnimationFrame(()=>{const m=$('qMq');if(m){MQT=Math.max(20,m.scrollWidth/2/PACE);m.style.animationDuration=MQT+'s'}});
+
+/* вкладки кредита */
+$('crTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;hap();$('crTab').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const ti=b.dataset.t==='ti';$('s-credit').classList.toggle('ti',ti);
+ if(ti&&!$('tiOn').checked){$('tiOn').checked=true;$('tiOn').onchange()}
+ const d=$('s-credit').querySelector('.dock .cta');if(d)d.textContent=ti?'Оценить мою машину':'Получить одобрение';if(d)d.onclick=()=>lead(ti?'Трейд-ин':'Кредит')};
+
+/* скидка-ползунок: экономия в месяц под ползунком */
+setInterval(()=>{const e=$('tiSv');if(!e||!$('s-credit').classList.contains('ti'))return;const t=($('cSave').textContent||'').match(/[\d\s]+/);e.innerHTML=t&&+$('tiV').value>0?'Платёж меньше на <b>'+t[0].trim()+' ₽</b> в месяц':'Подвиньте — платёж станет меньше'},250);
 </script>
 </body>
 </html>
