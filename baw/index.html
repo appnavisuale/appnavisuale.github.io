@@ -255,6 +255,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 @keyframes mq{from{transform:translate3d(calc(-50% - 3px),0,0)}to{transform:translate3d(0,0,0)}}
 /* фон виден сразу, видео поверх */
 .hero{background:#0b0d0c url(hero_poster.jpg) 50% 30%/cover no-repeat}
+.hv{transition:opacity 1.6s ease}
 .hv{opacity:1!important}
 .hi{font-size:11.5px!important;padding:5px 11px!important}
 .mg.ty{display:flex;gap:5px;width:max-content;padding:14px 16px}.mg.ty i{width:7px;height:7px;border-radius:50%;background:#98a19a;animation:tyb 1.2s infinite}.mg.ty i:nth-child(2){animation-delay:.2s}.mg.ty i:nth-child(3){animation-delay:.4s}
@@ -271,9 +272,28 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .hq9.rd .qc9{opacity:1;transform:none}
 .qc9 button{padding:8px 13px;border-radius:18px;border:1px solid rgba(205,239,62,.5);color:var(--lime);background:rgba(205,239,62,.08);font-size:12.5px;font-weight:800}
 .pdtop{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:11.5px;color:var(--mut)}.pdtop i{font-style:normal;color:var(--lime);display:inline-block;animation:pdn 1.4s ease-in-out infinite}
+/* дилеры E: большая карта и 4 спокойных ряда */
+#s-dealers .dhead{position:relative!important}#s-dealers .dhead:after{display:none}
+.map.dbig{margin:-6px -8px -4px;padding:0}
+#s-dealers .dhead .sec{padding-top:14px}
+.drows{position:relative;z-index:2}
+.drl{padding:0 18px;margin-top:9px;font-size:10.5px;letter-spacing:.07em;font-weight:800;color:var(--mut)}
+.drw{overflow:hidden;margin-top:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.drw .tr{display:flex;gap:8px;width:max-content;will-change:transform}
+.drw .tl{animation:drl var(--d,80s) linear infinite}.drw .trr{animation:drr var(--d,90s) linear infinite}
+.drw.ps .tr{animation-play-state:paused}
+@keyframes drl{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}@keyframes drr{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.dsc{flex:none;width:186px;background:var(--c1);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:left}
+.dsc b{display:block;font-size:14px}.dsc span{display:block;font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dsc i{display:block;font-style:normal;color:var(--lime);font-weight:800;font-size:12px;margin-top:6px}
+.dsc.soon{opacity:.55}
+.dcar{flex:none;width:120px;height:74px;background:var(--c1);border:1px solid var(--line);border-radius:12px;padding:5px 8px;display:flex;flex-direction:column;text-align:left}
+.dcar i{flex:1;background-size:contain;background-repeat:no-repeat;background-position:center}.dcar b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dcar s{text-decoration:none;color:var(--lime);font-size:9.5px;font-weight:800}
+.drv{flex:none;width:74px;height:96px;border-radius:12px;background-size:cover;background-position:center;position:relative;overflow:hidden;border:1.5px solid rgba(205,239,62,.6)}
+.drv span{position:absolute;left:6px;right:4px;bottom:6px;font-size:10px;font-weight:800;text-shadow:0 1px 4px #000;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsv{flex:none;padding:9px 14px;border-radius:20px;border:1px solid rgba(205,239,62,.4);font-size:12px;font-weight:700;background:rgba(205,239,62,.06)}
 /* v4: правки главной и кредита */
 .pager{display:none}
-.hs{background:linear-gradient(180deg,#0b0d0c 0%,rgba(11,13,12,.55) 7%,rgba(11,13,12,.05) 18%,rgba(11,13,12,.25) 30%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
+.hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 13%,rgba(11,13,12,.94) 16%,rgba(11,13,12,.8) 19%,rgba(11,13,12,.6) 22%,rgba(11,13,12,.4) 25%,rgba(11,13,12,.24) 28%,rgba(11,13,12,.14) 31%,rgba(11,13,12,.12) 34%,rgba(11,13,12,.25) 38%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
 .hero .fit{height:84px;overflow:hidden}.hero .fit>div:last-child{min-width:0;flex:1}
 .hero .fit h4,.hero .fit .why{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .mc{margin:8px 0 0;padding:0;gap:8px;scroll-padding:0}
@@ -373,8 +393,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 </section>
 
 <!-- ДИЛЕРЫ -->
-<section class="scr" id="s-dealers"><div class="dhead"><div class="sec"><div class="h2 lm">Дилеры</div><p class="mut" id="dNear">Салоны BAW по России</p></div><div class="map" id="dMap" style="padding:0 6px"></div></div>
-  <div class="box" id="dList" style="margin-top:4px"></div><div class="dock"><button class="cta" onclick="nearest()">Ближайший ко мне</button></div></section>
+<section class="scr" id="s-dealers"><div class="dhead"><div class="sec"><div class="h2 lm">Дилеры</div><p class="mut" id="dNear">Салоны BAW по России</p></div><div class="map dbig" id="dMap"></div></div>
+  <div class="box" id="dList" style="display:none"></div>
+  <div class="drows" id="dRows"></div><div class="dock"><button class="cta" onclick="nearest()">Ближайший ко мне</button></div></section>
 
 <!-- КЛУБ -->
 <section class="scr" id="s-club"><div class="sec"><div class="h2 lm">Клуб владельцев</div><p class="mut">Карта, визитка дилера и QR для друзей</p></div>
@@ -529,9 +550,9 @@ function drawMap(el,big){const E=$(el);if(E.dataset.d)return;E.dataset.d=1;let s
 drawMap('hMap',0);
 function dlHtml(near){return DL.map((d,i)=>'<div class="dl '+(near===i?'near':'')+'" id="dl'+i+'"><div class="n">'+(i+1)+'</div><div style="flex:1"><h4>'+d.c+'</h4><p>'+(d.soon?'Скоро открытие':d.n+(d.k?', '+d.k:'')+' — '+d.a)+'</p>'+(d.soon?'':'<div class="ac"><a class="lime" href="tel:'+d.t.replace(/\D/g,'')+'">'+d.t+'</a><a href="https://yandex.ru/maps/?text='+encodeURIComponent(d.c+' '+d.a)+'" target="_blank">Маршрут</a></div>')+(d.dist?'<p style="margin-top:6px;color:var(--lime);font-weight:700">'+d.dist+'</p>':'')+'</div></div>').join('')}
 $('dList').innerHTML=dlHtml(-1);
-function dealerPick(i){go('dealers');setTimeout(()=>{const e=$('dl'+i);e&&e.scrollIntoView({behavior:'smooth',block:'center'});$('dList').innerHTML=dlHtml(i)},60)}
+function dealerPick(i){go('dealers');salonSheet(i);setTimeout(()=>{const e=$('dl'+i);e&&e.scrollIntoView({behavior:'smooth',block:'center'});$('dList').innerHTML=dlHtml(i)},60)}
 function nearest(){if(!navigator.geolocation)return toast('Геолокация недоступна');navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,hv=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
- let bi=-1,bd=1e9;DL.forEach((d,i)=>{const k=hv(la,lo,d.lat,d.lon);d.dist='≈ '+fm(k)+' км от вас';if(!d.soon&&k<bd){bd=k;bi=i}});$('dNear').textContent='Ближайший салон — '+DL[bi].c+', '+fm(bd)+' км';$('dList').innerHTML=dlHtml(bi);hap('medium')},()=>toast('Разрешите геолокацию, чтобы найти ближайший салон'),{timeout:8000})}
+ let bi=-1,bd=1e9;DL.forEach((d,i)=>{const k=hv(la,lo,d.lat,d.lon);d.dist='≈ '+fm(k)+' км от вас';if(!d.soon&&k<bd){bd=k;bi=i}});$('dNear').textContent='Ближайший салон — '+DL[bi].c+', '+fm(bd)+' км';$('dList').innerHTML=dlHtml(bi);salonSheet(bi)},()=>toast('Разрешите геолокацию, чтобы найти ближайший салон'),{timeout:8000})}
 /* ---------- клубная карта ---------- */
 let CT='card';const CARD=()=>LS.g('card',null);
 function cardHtml(c){c=c||{no:'BAW · 0000 · 0212',name:'Ваше имя',car:'212 Adventurer RUS'};return '<div class="card"><div class="cl1"><b>BAW</b><small>OFFICIAL RUSSIA</small></div><div class="club">OWNERS CLUB</div><div class="chipc"></div><div class="stripe"></div><div class="shine"></div><div class="no">'+c.no+'</div><div class="nm">'+c.car+'<b>'+c.name+'</b></div></div>'}
@@ -714,6 +735,20 @@ setTimeout(()=>{if(PODSW)return;const P=$('qAll'),it=P.querySelectorAll('.pdi')[
  setTimeout(()=>{B.querySelector('.dt').remove();const tx=B.querySelector('.tx'),full=g+'. '+q[0];let i=0;const iv=setInterval(()=>{tx.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(iv);B.classList.add('rd')}},28)},1300);
  B.querySelector('.qb9').onclick=()=>{chatOpen()};
  B.querySelectorAll('.qc9 button').forEach(b=>b.onclick=()=>{hap('medium');QOPEN=g+'. '+q[0];chatOpen();setTimeout(()=>ask(b.textContent),300)})})();
+
+/* дилеры E — ряды */
+function salonSheet(i){const d=DL[i];if(!d)return;hap('medium');sheet('<div style="padding:0 18px 10px"><div class="h2 lm" style="font-size:20px">'+d.c+'</div><p class="mut">'+(d.soon?'Скоро открытие':d.n+(d.k?', '+d.k:''))+'</p>'+(d.soon?'<p style="margin-top:12px">Салон в Москве скоро откроется. Купить можно уже сейчас — оставьте номер, менеджер расскажет как</p><button class="cta" style="margin-top:14px" onclick="closeSheet();lead(\'Звонок\')">Перезвоните мне</button>':'<p style="margin-top:10px">'+d.a+'</p>'+(d.dist?'<p class="lime" style="margin-top:6px;font-weight:700">'+d.dist+'</p>':'')+'<div class="row2"><a class="cta" href="tel:'+d.t.replace(/\D/g,'')+'">'+d.t+'</a></div><div class="row2"><a class="cta gh" target="_blank" href="https://yandex.ru/maps/?text='+encodeURIComponent(d.c+' '+d.a)+'">Маршрут</a><button class="cta gh" onclick="closeSheet();lead(\'Тест-драйв\')">Тест-драйв</button></div>')+'</div>')}
+(()=>{const dup=h=>h+h;
+ const sal=dup(DL.map((d,i)=>'<button class="dsc'+(d.soon?' soon':'')+'" data-si="'+i+'"><b>'+d.c.split(' (')[0]+'</b><span>'+(d.soon?'скоро открытие':d.n+(d.k?', '+d.k:''))+'</span><i>'+(d.soon?'Узнать первым':d.t)+'</i></button>').join(''));
+ const cars=dup(M.map(m=>'<button class="dcar" data-m="'+m.id+'"><i style="background-image:url('+PIMG[m.id]+')"></i><b>'+m.n.replace('212 ','')+'</b><s>'+fm(mo(m))+' ₽/мес</s></button>').join(''));
+ const revs=dup(R.map((r,i)=>'<button class="drv" data-r="'+i+'" style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"><span>'+(LAB[r[0]]||r[1].split(' ')[0])+'</span></button>').join(''));
+ const SV=[['Тест-драйв','Тест-драйв'],['ТО и сервис','Звонок'],['Трейд-ин','trade'],['Кредит от 9%','credit'],['Гарантия 5 лет','Звонок'],['Доп. оборудование','Звонок']];
+ const svc=dup(SV.map(x=>'<button class="dsv" data-sv="'+x[1]+'">'+x[0]+'</button>').join(''));
+ const row=(lab,cls,d,h)=>'<div class="drl">'+lab+'</div><div class="drw"><div class="tr '+cls+'" style="--d:'+d+'s">'+h+'</div></div>';
+ $('dRows').innerHTML=row('САЛОНЫ','tl',80,sal)+row('МОДЕЛИ','trr',90,cars)+row('ВЛАДЕЛЬЦЫ РАССКАЗЫВАЮТ','tl',100,revs)+row('В КАЖДОМ САЛОНЕ','trr',110,svc);
+ $('dRows').querySelectorAll('.drw').forEach(w=>{let t;const h=()=>{w.classList.add('ps');clearTimeout(t);t=setTimeout(()=>w.classList.remove('ps'),4000)};['touchstart','pointerdown'].forEach(x=>w.addEventListener(x,h,{passive:true}))});
+ $('dRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.si)salonSheet(+b.dataset.si);else if(b.dataset.m)studio(b.dataset.m);else if(b.dataset.r)storyOpen(+b.dataset.r);else if(b.dataset.sv){const v=b.dataset.sv;if(v==='trade'){go('credit');setTimeout(()=>{if(!$('tiOn').checked)$('tiOn').click()},300)}else if(v==='credit')go('credit');else lead(v)}};
+})();
 </script>
 </body>
 </html>
