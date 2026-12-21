@@ -477,6 +477,6 @@ S.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('a
 function go(i){i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth'})}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55){var i=+e.target.dataset.i;e.target.classList.add('on');cur=i;[].forEach.call(dots.children,function(b,j){b.classList.toggle('on',j===i)});var lime=!!e.target.querySelector('section.limebg');document.body.classList.toggle('lime',lime);document.getElementById('hint').classList.toggle('off',i>0);document.getElementById('qr').classList.toggle('hide',i===S.length-1)}})},{root:D,threshold:[.55,.8]});
 S.forEach(function(s){io.observe(s)});
-addEventListener('keydown',function(e){if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&window.top!==window){try{parent.postMessage('baw-close','*')}catch(x){}}});addEventListener('keydown',function(e){if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
 })();
 </script></body></html>

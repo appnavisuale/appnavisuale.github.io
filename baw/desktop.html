@@ -262,10 +262,13 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 .r p{color:#a3aba5;font-size:15px;line-height:1.5;margin:8px auto 0;max-width:280px}
 .r .u{color:#cdef3e;font-weight:800;font-size:15px;margin-top:16px}
 /* презентация поверх */
-#pv{position:fixed;inset:0;z-index:20;background:#0b0d0c;opacity:0;pointer-events:none;transition:opacity .45s ease}
-#pv.on{opacity:1;pointer-events:auto}
-#pv iframe{width:100%;height:100%;border:0}
-#pv .x{position:fixed;left:24px;top:22px;z-index:21;display:inline-flex;align-items:center;gap:8px;background:rgba(11,13,12,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#f3f5f2;font:700 13px Montserrat,sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer}
+#pv{position:fixed;inset:0;z-index:20;background:#0b0d0c;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s cubic-bezier(.2,.7,.2,1),visibility 0s linear .32s;contain:strict}
+#pv.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .32s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0d0c;opacity:0;transform:scale(.985);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+#pv.rd iframe{opacity:1;transform:none}
+#pv .x{opacity:0;transition:opacity .4s ease .25s}#pv.rd .x{opacity:1}
+html.pvon main{visibility:hidden}html.pvon .qrw s{animation:none}
+#pv .x{position:fixed;left:24px;top:22px;z-index:21;display:inline-flex;align-items:center;gap:8px;background:rgba(11,13,12,.7);border:1px solid rgba(255,255,255,.14);color:#f3f5f2;font:700 13px Montserrat,sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer}
 @media (max-width:1180px){.wrap{grid-template-columns:1fr auto;}.r{grid-column:1/-1;display:none}}
 @media (prefers-reduced-motion:reduce){.qrw s{animation:none}}
 .ph img,.qrw img,.logo{opacity:0;transition:opacity .45s ease}.ph img.ld,.qrw img.ld,.logo.ld{opacity:1}
@@ -278,7 +281,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
   <h1>BAW OFFICIAL RUSSIA</h1>
   <p class="lead">Самое передовое приложение автодилера в России. С ИИ-менеджером, который продаёт сам — днём и ночью, во всех часовых поясах страны</p>
   <button class="btn" id="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Смотреть презентацию</button>
-  <div class="pills"><span>iPhone</span><span>Android</span><span>Веб-приложение</span><span>Telegram</span><span>ИИ-менеджер</span><span>CRM</span></div>
+  <div class="pills"><span>iPhone</span><span>Android</span><span>Веб-приложение</span><span>Сайт</span><span>Telegram</span><span>Email</span><span>CRM</span></div>
  </section>
  <div class="ph"><div class="isl"></div><div class="scr"><div class="sb"><span>9:41</span><svg viewBox="0 0 64 16" fill="#fff"><rect x="0" y="10" width="4" height="6" rx="1"/><rect x="6" y="7" width="4" height="9" rx="1"/><rect x="12" y="4" width="4" height="12" rx="1"/><rect x="18" y="1" width="4" height="15" rx="1"/><rect x="32" y="2" width="26" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="34.5" y="4.5" width="19" height="7" rx="2"/><rect x="59" y="6" width="2" height="4" rx="1"/></svg></div><div class="vp"><img src="pres/app_home.webp" decoding="sync" fetchpriority="high" alt="Главный экран приложения BAW" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></div></div></div>
  <section class="r">
@@ -292,11 +295,19 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 <script>
 (function(){[].forEach.call(document.querySelectorAll('.ph img,.qrw img,.logo'),function(im){function ok(){im.classList.add('ld')}if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}});
 addEventListener('load',function(){setTimeout(function(){var l=document.createElement('link');l.rel='prefetch';l.href='presentation.html';document.head.appendChild(l);new Image().src='pres/1cee2fda23.webp';new Image().src='pres/3246784d3e.webp';new Image().src='pres/555c4eb31a.webp';new Image().src='pres/5db433b5fc.webp';new Image().src='pres/60339f6925.webp';new Image().src='pres/7455c153c1.webp';new Image().src='pres/a3a60be443.webp';new Image().src='pres/b72da487d7.webp';new Image().src='pres/bdb041d422.webp';new Image().src='pres/c6a8ee6052.webp';new Image().src='pres/f84eb2a440.webp';new Image().src='pres/fa76a92e88.webp';},600)});
-var pv=document.getElementById('pv'),pf=document.getElementById('pf');
-function open(){if(!pf.src)pf.src='presentation.html';pv.classList.add('on');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}setTimeout(function(){try{pf.contentWindow.focus()}catch(e){}},400);history.pushState({p:1},'','#presentation')}
-function close(){pv.classList.remove('on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+var pv=document.getElementById('pv'),pf=document.getElementById('pf'),R=document.documentElement,ldd=false,want=false,tm=0;
+function load(){if(!pf.src){pf.addEventListener('load',function(){ldd=true;if(want)show()});pf.src='presentation.html'}}
+addEventListener('load',function(){setTimeout(load,900)});
+var oat=0;function show(){clearTimeout(tm);tm=setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(want)pv.classList.add('rd');try{pf.contentWindow.focus()}catch(e){}})})},Math.max(160,380-(Date.now()-oat)))}
+function open(){if(want)return;want=true;oat=Date.now();load();try{pf.contentWindow.scrollTo(0,0);var dk=pf.contentDocument&&pf.contentDocument.getElementById('deck');if(dk)dk.scrollTop=0}catch(e){}
+pv.classList.add('on');setTimeout(function(){if(want)R.classList.add('pvon')},340);
+var fs=R.requestFullscreen||R.webkitRequestFullscreen;var p=null;try{p=fs&&fs.call(R)}catch(e){}
+if(p&&p.then)p.then(function(){if(ldd)show()},function(){if(ldd)show()});else if(ldd)show();
+if(location.hash!=='#presentation')history.pushState({p:1},'','#presentation')}
+function close(){if(!want)return;want=false;clearTimeout(tm);R.classList.remove('pvon');pv.classList.remove('rd');pv.classList.remove('on');try{(document.fullscreenElement||document.webkitFullscreenElement)&&(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&want&&location.hash==='#presentation')history.back()});
 document.getElementById('go').onclick=open;document.getElementById('cl').onclick=function(){if(location.hash)history.back();else close()};
-addEventListener('popstate',close);addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+addEventListener('popstate',close);addEventListener('message',function(e){if(e.data==='baw-close'&&want){if(location.hash)history.back();else close()}});addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 if(location.hash==='#presentation')open();
 })();
 </script></body></html>
