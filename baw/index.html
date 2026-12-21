@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<link rel="preload" href="hero_poster.jpg" as="image" fetchpriority="high">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -500,6 +501,15 @@ html:not(.rdy) .scr{visibility:hidden}
 .ring.seen .nw{display:none}
 .bcn{transform-box:fill-box;transform-origin:center;animation:bcn 3.2s ease-in-out infinite;pointer-events:none}.bcc{filter:drop-shadow(0 0 6px #cdef3e) drop-shadow(0 0 14px rgba(205,239,62,.7));pointer-events:none}
 @keyframes bcn{0%,100%{opacity:.75;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.hvp{opacity:1!important;transition:none!important;pointer-events:none}
+.hv:not(.hvp){z-index:0}
+/* клубная карта: палец не «залипает» на карте */
+.card{touch-action:none}
+/* «Модели»: подсветка как на главной — короткая мягкая линия ровно под колёсами, отражение отдельно (без кнопки и линии) */
+.shs .car{-webkit-box-reflect:none!important}
+.shs .car:before{content:''!important;display:block!important;position:absolute;left:0;right:0;top:calc(100% - 9px);height:60%;background-image:inherit;background-size:inherit;background-repeat:no-repeat;background-position:center top;transform:scaleY(-1);transform-origin:50% 0;opacity:.16;-webkit-mask:linear-gradient(to top,#000,transparent 45%);mask:linear-gradient(to top,#000,transparent 45%);pointer-events:none;z-index:-2;animation:none!important;box-shadow:none!important;border-radius:0!important;bottom:auto!important;width:auto!important}
+.shs .car .flr{left:30%!important;right:30%!important;bottom:2px!important;height:20px!important;background:radial-gradient(closest-side,rgba(205,239,62,.32),transparent)!important}
+.shs .car .flr:after{left:-22%!important;right:-22%!important;top:50%!important;height:1px!important;background:linear-gradient(90deg,transparent,rgba(205,239,62,.6),transparent)!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -531,7 +541,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 <section class="scr deck on" id="s-home">
   <div class="pager" id="pager"></div>
   <div class="blk hero" data-b id="bHero">
-    <video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero_poster.jpg"><source src="hero.mp4" type="video/mp4"></video><div class="shade hs"></div>
+    <img class="hv hvp" src="hero_poster.jpg" alt="" fetchpriority="high"><video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero_poster.jpg"><source src="hero.mp4?v=2" type="video/mp4"></video><div class="shade hs"></div>
     <div class="top tops"><div class="rings sm" id="hRings0"></div></div>
     <div class="in">
       <div class="hi" id="hHi"></div><div class="hq9" id="hQ"></div>
@@ -714,7 +724,7 @@ function onOri(e){if(DRAG)return;TILT.x=(e.beta||0)-40;TILT.y=(e.gamma||0)*1.2;a
 function enableGyro(cb){const go=()=>{addEventListener('deviceorientation',onOri);S.gyro=1;cb&&cb()};if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else toast('Наклон выключен — ведите пальцем')}).catch(()=>toast('Наклон недоступен — ведите пальцем'))}else go()}
 document.addEventListener('pointerdown',e=>{const st=e.target.closest('.stage,.card');if(!st)return;DRAG={x:e.clientX,y:e.clientY,tx:TILT.x,ty:TILT.y}},{passive:true});
 document.addEventListener('pointermove',e=>{if(!DRAG)return;TILT.y=DRAG.ty+(e.clientX-DRAG.x)/5;TILT.x=DRAG.tx-(e.clientY-DRAG.y)/8;applyTilt()},{passive:true});
-document.addEventListener('pointerup',()=>{DRAG=null;applyTilt()},{passive:true});
+['pointerup','pointercancel','touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{if(DRAG){DRAG=null;applyTilt()}},{passive:true}));window.addEventListener('blur',()=>{DRAG=null});
 document.addEventListener('click',function once(){if(!S.gyro&&!(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission))enableGyro()},{once:true});
 /* ---------- цвет ---------- */
 function setColor(car,k){LS.s('col',k);const L=[...car.querySelectorAll('img')],cur=L.find(x=>x.classList.contains('vis'))||L[0],nx=L.find(x=>x!==cur);const src='col_'+k+'.webp';if(cur.getAttribute('src')===src)return;
@@ -769,7 +779,7 @@ function storyClose(){clearTimeout(ST);$('st').classList.remove('on');try{const 
 (function(){let y0=null;$('st').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});$('st').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)storyClose();y0=null},{passive:true})})();
 /* ---------- карта ---------- */
 const PTS=[];for(let i=0;i<DOTS.length;i+=4)PTS.push([parseInt(DOTS.substr(i,2),36),parseInt(DOTS.substr(i+2,2),36)]);
-function drawMap(el,big){const E=$(el);if(E.dataset.d)return;E.dataset.d=1;let s='<svg viewBox="95 40 790 395"><defs><radialGradient id="brg"><stop offset="0" stop-color="#cdef3e" stop-opacity=".55"/><stop offset="1" stop-color="#cdef3e" stop-opacity="0"/></radialGradient></defs>';PTS.forEach(p=>{s+='<circle class="d" cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" style="animation-delay:'+((p[0]-100)*2.2|0)+'ms"/>'});
+function drawMap(el,big){const E=$(el);if(E.dataset.d)return;E.dataset.d=1;let s='<svg viewBox="64 40 790 395"><defs><radialGradient id="brg"><stop offset="0" stop-color="#cdef3e" stop-opacity=".55"/><stop offset="1" stop-color="#cdef3e" stop-opacity="0"/></radialGradient></defs>';PTS.forEach(p=>{s+='<circle class="d" cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" style="animation-delay:'+((p[0]-100)*2.2|0)+'ms"/>'});
  DL.forEach((d,i)=>{s+='<g onclick="dealerPick('+i+')" style="cursor:pointer">'+((big&&window.NEARI===i)?'<circle class="bcn" cx="'+d.x+'" cy="'+d.y+'" r="30" fill="rgba(205,239,62,.22)" style="filter:blur(6px)"/><circle class="bcn" cx="'+d.x+'" cy="'+d.y+'" r="14" fill="rgba(205,239,62,.4)" style="filter:blur(3px);animation-delay:-1.6s"/>':'')+(d.soon?'':'<circle class="brh" cx="'+d.x+'" cy="'+d.y+'" r="22" fill="url(#brg)" style="animation-delay:'+(i*.9)+'s"/><circle class="brr" cx="'+d.x+'" cy="'+d.y+'" r="40" vector-effect="non-scaling-stroke" style="animation-delay:'+(i*.9)+'s"/><circle class="brr" cx="'+d.x+'" cy="'+d.y+'" r="40" vector-effect="non-scaling-stroke" style="animation-delay:'+(i*.9+2.2)+'s"/>')+'<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(d.soon?5:((big&&window.NEARI===i)?8:6))+'" class="'+((big&&window.NEARI===i)?'bcc':'')+'" fill="'+(d.soon?'#6b736d':((big&&window.NEARI===i)?'#efff9a':'#cdef3e'))+'" stroke="#0b0d0c" stroke-width="2"/>'+(big?'<text x="'+(d.x+(d.lx||10))+'" y="'+(d.y+(d.ly||-10))+'" text-anchor="'+(d.la||'start')+'" fill="#f3f5f2" font-size="15" font-weight="700" font-family="Montserrat">'+d.c.split(' ')[0]+(d.soon?' · скоро':'')+'</text>':'')+'</g>'});E.innerHTML=s+'</svg>'}
 drawMap('hMap',0);
 function dlHtml(near){return DL.map((d,i)=>'<div class="dl '+(near===i?'near':'')+'" id="dl'+i+'"><div class="n">'+(i+1)+'</div><div style="flex:1"><h4>'+d.c+'</h4><p>'+(d.soon?'Скоро открытие':d.n+(d.k?', '+d.k:'')+' — '+d.a)+'</p>'+(d.soon?'':'<div class="ac"><a class="lime" href="tel:'+d.t.replace(/\D/g,'')+'">'+d.t+'</a><a href="https://yandex.ru/maps/?text='+encodeURIComponent(d.c+' '+d.a)+'" target="_blank">Маршрут</a></div>')+(d.dist?'<p style="margin-top:6px;color:var(--lime);font-weight:700">'+d.dist+'</p>':'')+'</div></div>').join('')}
