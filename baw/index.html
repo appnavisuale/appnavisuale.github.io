@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797872934"><script>/* свежая версия при каждом открытии */(function(){const B='1797872934';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" sizes="180x180" href="https://appnavisuale.github.io/baw/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://appnavisuale.github.io/baw/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://appnavisuale.github.io/baw/icon-192.png">
@@ -962,6 +962,7 @@ html.app9 #s-home .lq9,html.app9 .fab{transition:transform .95s cubic-bezier(.33
 html.app9 body.nh9 #s-home .lq9,html.app9 body.nh9 .fab{transform:translateY(calc(var(--nav) + var(--sab) - 4px))}
 html:not(.app9) .top9{display:none!important}
 html:not(.app9) #bLast::before{display:none!important}
+html,html body{background:#0b0d0c!important}
 html.app9 #s-home .blk::before,html.app9 #sb9{display:none!important}
 html.app9 body.nh9 .nav{transform:translateY(14px);opacity:0;pointer-events:none}
 #studio.gar #gT{display:none!important}#studio.gar #sPanel .box{padding-top:10px!important;padding-bottom:8px!important}
@@ -1011,7 +1012,7 @@ html.app9 body.nh9 .nav{transform:translateY(14px);opacity:0;pointer-events:none
       <div class="box" style="margin:16px 0 0"><div class="mut">Adventurer RUS, 7 лет, ВТБ от 9%</div><div class="big" style="margin-top:6px"><span id="hPay">56 621</span> <small>₽ в месяц</small></div><span class="save" id="hSave">с трейд-ин — меньше</span></div>
       <div class="row2"><button class="cta" onclick="go('credit')">Посчитать свой платёж</button></div></div>
   </div>
-  <div class="blk" data-b style="background:linear-gradient(180deg,#0b0d0c,#121613)">
+  <div class="blk" data-b style="background:linear-gradient(180deg,#0b0d0c,#121613 45%,#0b0d0c)">
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm">8 владельцев рассказывают</div><p class="mut" style="margin-top:6px">Видеоотзывы, как сторис — листайте пальцем</p>
       <div class="rings" id="hRings" style="display:none"></div><div class="rv9" id="hRev9"></div>
       <div class="row2"><button class="cta" onclick="storyOpen(0)">Смотреть отзывы</button></div></div>
@@ -1171,7 +1172,7 @@ function tiltLoop(){cardTilt9();const tx=Math.max(-1,Math.min(1,TILT.y/30)),ty=M
 
 /* меню прячется при листании главной — только в приложении */
 (function(){const app=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!app)return;document.documentElement.classList.add('app9');
- const H=$('s-home');let pi=0,t=null;H.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(H.scrollTop/H.clientHeight);if(i===0||i<pi)document.body.classList.remove('nh9');else if(i>pi)document.body.classList.add('nh9');pi=i},60)},{passive:true});
+ const H=$('s-home');let pi=0,t=null;H.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(H.scrollTop/H.clientHeight);document.body.classList.toggle('nh9',i>0);pi=i},60)},{passive:true});
  const ob=new MutationObserver(()=>{if(!H.classList.contains('on'))document.body.classList.remove('nh9')});ob.observe(H,{attributes:true,attributeFilter:['class']})})();
 
 /* студия: панель никогда не обрезается — если не помещается, машина становится чуть меньше */
