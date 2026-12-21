@@ -546,6 +546,15 @@ html:not(.rdy) .scr{visibility:hidden}
 #mModels{overflow-x:auto!important;-webkit-mask:none!important;mask:none!important;scrollbar-width:none;padding:0 18px;scroll-padding:0 18px}#mModels::-webkit-scrollbar{display:none}
 #mModels .row9{display:flex;gap:6px;width:max-content;padding:2px 0}
 .shs .car{min-height:96px!important;flex:1 1 0!important}
+/* клубная карта — «Салатовая лимитированная» (выбор руководителя 21.12) */
+.card.mtl.lim{background:radial-gradient(130% 150% at 0% 0%,#efffa0,#cdef3e 45%,#a9c62a)!important;color:#0b0d0c;box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.25) inset}
+.card.mtl.lim::before{opacity:.35}.card.mtl.lim .edge{display:none}
+.card.mtl.lim .lg{left:16px;top:auto;bottom:6px;font-weight:900;font-size:clamp(46px,14.5vw,58px);letter-spacing:-.02em;line-height:.8;color:#0b0d0c;bottom:12px!important}
+.card.mtl.lim .no{left:auto;right:18px;top:18px;bottom:auto;font-weight:700;font-size:13px;letter-spacing:.14em;color:#0b0d0c}
+.card.mtl.lim .nm{left:auto;right:18px;top:40px;bottom:auto;text-align:right;font-weight:700;font-size:9px;color:rgba(11,13,12,.75)}
+.card.mtl.lim .club{top:auto;bottom:16px;right:18px;color:#0b0d0c}
+.card.mtl.lim .chipc{left:auto;right:18px;top:44%;background:linear-gradient(135deg,#f3eed4,#b3aa82 55%,#e0d8b0);opacity:1}
+.card.mtl.lim .shine{opacity:.55}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -826,7 +835,7 @@ function nearest(){if(!navigator.geolocation)return toast('Геолокация 
  let bi=-1,bd=1e9;DL.forEach((d,i)=>{const k=hv(la,lo,d.lat,d.lon);d.dist='≈ '+fm(k)+' км от вас';if(!d.soon&&k<bd){bd=k;bi=i}});$('dNear').textContent='Ближайший салон — '+DL[bi].c+', '+fm(bd)+' км';$('dList').innerHTML=dlHtml(bi);salonSheet(bi)},()=>toast('Разрешите геолокацию, чтобы найти ближайший салон'),{timeout:8000})}
 /* ---------- клубная карта ---------- */
 let CT='card';const CARD=()=>LS.g('card',null);
-function cardHtml(c){c=c||{no:'BAW · 0000 · 0212',name:'Ваше имя',car:'212 Adventurer RUS'};const no=c.no.replace(/BAW\s*·\s*/,'').replace(/\s*·\s*/g,' ');return '<div class="card mtl"><i class="edge"></i><div class="lg">BAW</div><div class="club">OWNERS CLUB</div><div class="shine"></div><div class="no">'+no+'</div><div class="nm">'+c.name+' · '+c.car.replace('212 ','')+'</div></div>'}
+function cardHtml(c){c=c||{no:'BAW · 0000 · 0212',name:'Ваше имя',car:'212 Adventurer RUS'};const no=c.no.replace(/BAW\s*·\s*/,'').replace(/\s*·\s*/g,' ');return '<div class="card mtl lim"><i class="edge"></i><i class="chipc"></i><div class="lg">BAW</div><div class="club">OWNERS CLUB</div><div class="shine"></div><div class="no">'+no+'</div><div class="nm">'+c.name+' · '+c.car.replace('212 ','')+'</div></div>'}
 $('hCard').innerHTML=cardHtml(CARD());
 document.querySelectorAll('#clTabs button').forEach(b=>b.onclick=()=>{CT=b.dataset.t;document.querySelectorAll('#clTabs button').forEach(x=>x.classList.toggle('on',x===b));hap();club()});
 function refLink(c){return location.origin+location.pathname+'?ref='+encodeURIComponent(c.no.replace(/\s|·/g,''))+'&n='+encodeURIComponent(c.name.split(' ')[0])}
