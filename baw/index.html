@@ -531,6 +531,13 @@ html:not(.rdy) .scr{visibility:hidden}
 #mModels .mchip.on{border-color:var(--lime);background:rgba(205,239,62,.1);color:var(--lime)}
 .shs{padding-top:calc(82px + env(safe-area-inset-top))!important}.shs .n{display:none!important}
 .shs>*:not(.car){flex-shrink:0!important}
+/* «Габариты»: чуть меньше, по центру, больше воздуха — везде */
+#studio #sPanel .dimx{justify-content:center!important;gap:clamp(14px,3.2vh,30px);padding:6px 0 10px!important}
+#studio #sPanel .dfr{display:grid!important;grid-template-columns:1fr auto 1fr;gap:10px;width:100%}
+#studio #sPanel .dfr .dvl{justify-self:end}
+#studio #sPanel .dim img{height:clamp(118px,19vh,200px)!important;width:auto}
+#studio #sPanel .dsd{width:76%!important;margin:0 auto}
+#studio #sPanel .dim{width:auto!important}#studio #sPanel .dhl b,#studio #sPanel .dvl b{white-space:nowrap}#studio #sPanel .dimx{padding-top:14px!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
