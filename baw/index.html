@@ -519,7 +519,6 @@ quiz();
  const CITY={'Asia/Yakutsk':'Якутск','Asia/Vladivostok':'Хабаровск','Asia/Magadan':'Магадан'}[tz];
  const winter=mon>=10||mon<=2||q.get('w')==='1';const hi=$('hHi');let t='',w=0;
  if(REF){t='Вас пригласил'+(REF.n?' '+REF.n:'')+' — тест-драйв с приоритетом'}
- else if(CITY==='Якутск'&&winter){t='Холодный запуск при −52 °C';w=1}
  else if(CITY){t='Тест-драйв в '+({'Хабаровск':'Хабаровске','Магадан':'Магадане'}[CITY]||CITY);w=1}
  else if(night){t='Добрый вечер. Заявку примем сейчас, перезвоним утром';w=1}
  if(t){hi.textContent=t;hi.className='hi on'+(w?' w':'')}
