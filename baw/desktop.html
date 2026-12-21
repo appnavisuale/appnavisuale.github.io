@@ -280,7 +280,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
   <button class="btn" id="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Смотреть презентацию</button>
   <div class="pills"><span>iPhone</span><span>Android</span><span>Веб-приложение</span><span>Telegram</span><span>ИИ-менеджер</span><span>CRM</span></div>
  </section>
- <div class="ph"><div class="isl"></div><div class="scr"><div class="sb"><span>9:41</span><svg viewBox="0 0 64 16" fill="#fff"><rect x="0" y="10" width="4" height="6" rx="1"/><rect x="6" y="7" width="4" height="9" rx="1"/><rect x="12" y="4" width="4" height="12" rx="1"/><rect x="18" y="1" width="4" height="15" rx="1"/><rect x="32" y="2" width="26" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="34.5" y="4.5" width="19" height="7" rx="2"/><rect x="59" y="6" width="2" height="4" rx="1"/></svg></div><div class="vp"><iframe id="app" src="index.html?app=1" title="Демо BAW OFFICIAL RUSSIA" loading="eager"></iframe></div></div><div class="hint">Попробуйте прямо здесь — листайте и нажимайте</div></div>
+ <div class="ph"><div class="isl"></div><div class="scr"><div class="sb"><span>9:41</span><svg viewBox="0 0 64 16" fill="#fff"><rect x="0" y="10" width="4" height="6" rx="1"/><rect x="6" y="7" width="4" height="9" rx="1"/><rect x="12" y="4" width="4" height="12" rx="1"/><rect x="18" y="1" width="4" height="15" rx="1"/><rect x="32" y="2" width="26" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="34.5" y="4.5" width="19" height="7" rx="2"/><rect x="59" y="6" width="2" height="4" rx="1"/></svg></div><div class="vp"><img src="pres/app_home.webp" alt="Главный экран приложения BAW" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></div></div></div>
  <section class="r">
   <div class="qrw"><img src="pres/qr.png" alt="QR-код демо BAW"><i></i><s></s></div>
   <b>Откройте на телефоне</b>
@@ -290,8 +290,7 @@ h1{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01e
 </main>
 <div id="pv"><button class="x" id="cl">← На главную</button><iframe id="pf" title="Презентация BAW OFFICIAL RUSSIA"></iframe></div>
 <script>
-(function(){var sc=document.querySelector('.vp'),f=document.getElementById('app');
-function fit(){var k=sc.clientWidth/390;f.style.transform='scale('+k+')';f.style.height=(sc.clientHeight/k)+'px'}fit();addEventListener('resize',fit);
+(function(){
 var pv=document.getElementById('pv'),pf=document.getElementById('pf');
 function open(){if(!pf.src)pf.src='presentation.html';pv.classList.add('on');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}setTimeout(function(){try{pf.contentWindow.focus()}catch(e){}},400);history.pushState({p:1},'','#presentation')}
 function close(){pv.classList.remove('on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
