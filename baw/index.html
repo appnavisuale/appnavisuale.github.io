@@ -2,241 +2,444 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0d0c">
 <title>BAW Official</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="qr.js"></script>
 <style>
-:root{--g:#cdef3e;--g2:#eef25c;--gl:rgba(205,239,62,.12);--ink:#f3f5f2;--mut:#98a19a;--line:#252a27;--bg:#0b0d0c;--card:#151917;--teal:#2f6577;--r:14px}
-.lm{background:linear-gradient(90deg,#c4ec3a,#f4f45e);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root{--l1:#c4ec3a;--l2:#f2f45c;--lime:#cdef3e;--bg:#0b0d0c;--c1:#141816;--c2:#1b201d;--line:#262c28;--ink:#f3f5f2;--mut:#98a19a;--nav:64px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.4}
-body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-a{color:inherit;text-decoration:none}
-button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
-.wrap{max-width:560px;margin:0 auto}
-.view{display:none;animation:fi .25s ease}.view.on{display:block}
-@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
-.logo{font-weight:900;letter-spacing:.06em;font-size:22px;line-height:1}.logo small{display:block;font-weight:600;letter-spacing:.08em;font-size:9.5px;margin-top:3px}.logo svg{display:block;width:74px;height:14px;margin-top:3px}
-.badge{font-size:11px;font-weight:700;color:var(--g);background:var(--gl);border:1px solid rgba(205,239,62,.35);padding:5px 9px;border-radius:20px}
-.hero{position:relative;margin:6px 16px 0;border-radius:var(--r);overflow:hidden;height:420px;background:#111}
-.hero img{width:100%;height:100%;object-fit:cover;opacity:.92}
-.hero .tx{position:absolute;left:0;right:0;bottom:0;padding:18px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55) 35%,#0b0d0c)}
-.hero h1{font-weight:900;font-size:30px;line-height:1.05;text-transform:uppercase}.hero .it{font-style:italic;font-weight:500;font-size:14px;margin-top:6px}
-.hero p{font-size:12.5px;opacity:.8;margin-top:8px}.hero .ar{position:absolute;right:16px;bottom:18px;width:26px;height:26px;stroke:var(--g);fill:none;stroke-width:2.6}
-.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 16px 4px}
-.qa button{background:var(--card);border-radius:12px;padding:12px 4px 10px;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line)}
-.qa svg{width:22px;height:22px;stroke:var(--g);fill:none;stroke-width:1.7}
-.sec{padding:20px 16px 4px}.sec h2{font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}.sec .sub{color:var(--mut);font-size:13px;margin-top:2px}
-.row{display:flex;justify-content:space-between;align-items:baseline}.row a{font-size:13px;color:var(--g);font-weight:700}
-.hs{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
-.mc{flex:0 0 72%;scroll-snap-align:start;background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
-.mc .im{height:130px;background:radial-gradient(ellipse at 50% 85%,#2a312c,#141816 70%);display:flex;align-items:flex-end;justify-content:center}
-.mc .im img{max-width:92%;max-height:122px;object-fit:contain}
-.mc .b{padding:10px 12px 12px}.mc h3{font-size:15px;font-weight:700}.mc .t{font-size:12px;color:var(--mut)}
-.pr{font-weight:800;font-size:16px;margin-top:6px}.pr span{font-weight:500;font-size:12px;color:var(--mut)}
-.mo{font-size:12px;color:var(--g);font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px}
-.grid .mc{flex:none}.grid .mc .im{height:104px}.grid .mc .im img{max-height:98px}.grid .mc h3{font-size:14px}.grid .pr{font-size:14px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
-.chip.on{background:var(--g);color:#0b0d0c;border-color:var(--g)}
-.why{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px}
-.why div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.why b{display:block;font-size:22px;font-weight:900;background:linear-gradient(90deg,#c4ec3a,#f4f45e);-webkit-background-clip:text;background-clip:text;color:transparent}.why span{font-size:12px;color:var(--mut)}
-.rv{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-.rv .pl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center}
-.rv .pl svg{width:16px;height:16px;fill:#0b0d0c;margin-left:2px}
-.rv h4{font-size:14px;font-weight:700}.rv p{font-size:12.5px;color:var(--mut)}.rv .m{font-size:11px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.04em}
-.cta{display:block;width:calc(100% - 32px);margin:14px 16px 0;background:linear-gradient(90deg,#c4ec3a,#f0f25a);color:#0b0d0c;text-transform:uppercase;letter-spacing:.03em;font-weight:800 !important;text-align:center;padding:15px;border-radius:12px;font-weight:700;font-size:15px}
-.cta.lt{background:var(--card);color:var(--ink);text-transform:none;border:1px solid var(--line);margin-top:8px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 16px;padding:16px}
-.calc .big{font-size:30px;font-weight:800;letter-spacing:-.02em}.calc .big small{font-size:14px;font-weight:600;color:var(--mut)}
-.calc label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 6px}.calc label b{color:var(--ink)}
-input[type=range]{width:100%;accent-color:var(--g);height:28px}
-.seg{display:flex;background:#0b0d0c;border-radius:10px;padding:3px;margin-top:6px}.seg button{flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mut)}.seg button.on{background:#262c28;color:var(--ink)}
-.kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}.kv span{color:var(--mut)}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.4;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.lm{background:linear-gradient(90deg,var(--l1),var(--l2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:14px}
+.cta.gh{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.14);text-transform:none;letter-spacing:0;font-weight:700}
+.wrap{position:fixed;inset:0;max-width:520px;margin:0 auto}
+.scr{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.scr.on{display:block}
+.scr:not(.deck)::after{content:'';display:block;height:84px}
+/* ДЕКА С ДОВОДЧИКОМ */
+.deck{scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.blk{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 92px}
+.blk .in{position:relative;z-index:2;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);opacity:0;transform:translateY(26px)}
+.blk.vis .in{opacity:1;transform:none}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.bg.kb{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18) translate(-2%,-1%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,12,.45) 0%,rgba(11,13,12,0) 30%,rgba(11,13,12,.55) 60%,#0b0d0c 100%)}
+.pager{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.pager i{width:4px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);transition:all .3s}
+.pager i.on{height:18px;background:var(--lime)}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px}
+.logo b{display:block;font-weight:900;font-size:24px;letter-spacing:.04em;line-height:1}.logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.1em;margin-top:3px}
+.logo svg{display:block;width:76px;height:14px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--lime);background:rgba(205,239,62,.12);border:1px solid rgba(205,239,62,.35);padding:6px 10px;border-radius:20px}
+.h1{font-weight:900;font-size:34px;line-height:1.02;text-transform:uppercase}
+.h2{font-weight:900;font-size:24px;line-height:1.08;text-transform:uppercase}
+.it{font-style:italic;font-weight:500;font-size:14px;margin-top:8px;opacity:.9}
+.mut{color:var(--mut);font-size:13px}
+.row2{display:flex;gap:10px;margin-top:18px}.row2>*{flex:1}
+.arr{display:block;margin:14px auto 0;width:26px;height:26px;stroke:var(--lime);fill:none;stroke-width:2.6;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+#dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* СЦЕНА С МАШИНОЙ */
+.stage{position:relative;height:230px;perspective:900px;display:flex;align-items:center;justify-content:center;margin:4px -6px}
+.stage .glow{position:absolute;left:10%;right:10%;bottom:18px;height:70px;background:radial-gradient(closest-side,rgba(205,239,62,.28),transparent);filter:blur(2px)}
+.stage .shadow{position:absolute;left:16%;right:16%;bottom:22px;height:22px;background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
+.car{position:relative;width:92%;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.car img{width:100%;display:block;transition:opacity .45s}
+.car img.b{position:absolute;inset:0;opacity:0}
+.dots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.18);transition:transform .2s}
+.dots button.on{border-color:var(--lime);transform:scale(1.15)}
+.float{position:absolute;font-size:11px;font-weight:700;background:rgba(20,24,22,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:6px 9px;line-height:1.2;transition:opacity .4s,transform .4s}
+.float b{display:block;font-size:15px;font-weight:900;color:var(--lime)}
+/* КАРТОЧКИ */
+.sec{padding:22px 18px 6px}.sec .h2{font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px}
+.mc{background:var(--c1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mc .im{height:100px;background:radial-gradient(ellipse at 50% 85%,#2a312c,#141816 70%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.mc .im img{max-width:94%;max-height:94px;object-fit:contain}.mc .im img.ph{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.mc .b{padding:10px 11px 12px}.mc h3{font-size:13.5px;font-weight:800}.mc .p{font-weight:800;margin-top:5px}.mc .m{font-size:11.5px;color:var(--lime);font-weight:700}
+.box{background:var(--c1);border:1px solid var(--line);border-radius:16px;margin:12px 18px;padding:16px}
+.seg{display:flex;background:#0b0d0c;border-radius:12px;padding:3px;gap:2px}.seg button{flex:1;padding:9px 4px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--mut)}.seg button.on{background:#262c28;color:var(--ink)}
+label.l{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 4px}label.l b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--lime);height:28px}
+.big{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1}.big small{font-size:14px;font-weight:700;color:var(--mut)}
+.save{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:#0b0d0c;background:var(--lime);border-radius:20px;padding:5px 10px;transition:transform .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--c1);font-size:12.5px;font-weight:700}.chips button.on{background:var(--lime);color:#0b0d0c;border-color:var(--lime)}
+.mchip{flex:none;display:flex;flex-direction:column;align-items:center;width:92px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--c1);font-size:11px;font-weight:700}
+.mchip img{width:78px;height:46px;object-fit:contain}.mchip.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
+.f input,.f select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:#0e1110;color:var(--ink);font:inherit;margin-top:6px}
+.f .l2{font-size:12.5px;color:var(--mut);margin-top:12px}
+/* НАВИГАЦИЯ */
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(11,13,12,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--mut)}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}.nav button.on{color:var(--lime)}
+.fab{position:absolute;right:16px;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--l1),var(--l2));color:#0b0d0c;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(205,239,62,.25)}
+.fab svg{width:26px;height:26px;fill:none;stroke:#0b0d0c;stroke-width:2.2}
+.fab::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(205,239,62,.4);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+/* ОКНА */
+.ov{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;max-width:520px;margin:0 auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.ov.on{display:flex}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.ovh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;padding-top:calc(14px + env(safe-area-inset-top))}
+.ovh .x{width:36px;height:36px;border-radius:50%;background:var(--c1);border:1px solid var(--line);font-size:20px;line-height:1}
+.ovb{flex:1;overflow-y:auto;padding-bottom:28px}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
+.sh{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#101311;border-radius:22px 22px 0 0;border:1px solid var(--line);padding:8px 0 calc(18px + env(safe-area-inset-bottom));animation:up .28s ease}
+.grab{width:42px;height:4px;border-radius:4px;background:#333a35;margin:4px auto 6px}
+.modes{display:flex;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.modes::-webkit-scrollbar{display:none}
+.modes button{flex:none;padding:9px 13px;border-radius:20px;border:1px solid var(--line);font-size:12.5px;font-weight:700;background:var(--c1)}.modes button.on{background:var(--lime);color:#0b0d0c;border-color:var(--lime)}
+.verdict{font-size:22px;font-weight:900;text-transform:uppercase}
+.ok{color:var(--lime)}.no{color:#ff8a5c}
+/* СТОРИС */
+.rings{display:flex;gap:12px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}.rings::-webkit-scrollbar{display:none}
+.ring{flex:none;width:76px;text-align:center;font-size:10.5px;font-weight:600}
+.ring .r{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;padding:3px;background:conic-gradient(var(--l1),var(--l2),var(--l1))}
+.ring .r i{display:block;width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--bg)}
+.st{position:fixed;inset:0;z-index:90;background:#000;display:none;max-width:520px;margin:0 auto}.st.on{display:block}
+.st .bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.st .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.st .bars i b{display:block;height:100%;width:0;background:#fff}
+.st .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));left:14px;right:56px;z-index:3}
+.st .hd b{display:block;font-size:14px}.st .hd span{font-size:12px;color:#ccc}
+.st .cl{position:absolute;top:calc(20px + env(safe-area-inset-top));right:12px;z-index:4;width:36px;height:36px;font-size:24px;color:#fff}
+.st iframe{position:absolute;top:calc(70px + env(safe-area-inset-top));left:0;right:0;bottom:90px;width:100%;height:calc(100% - 160px - env(safe-area-inset-top));border:0;background:#000}
+.st .tapl,.st .tapr{position:absolute;top:70px;bottom:90px;width:22%;z-index:2}.st .tapl{left:0}.st .tapr{right:0}
+.st .ft{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3}
+/* КАРТА */
+.map{position:relative;margin:6px 0}
+.map svg{width:100%;height:auto;display:block}
+.map circle.d{fill:#2a3a20;opacity:0;animation:dz .6s ease forwards}
+@keyframes dz{to{opacity:1}}
+.pin{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{r:6;opacity:.9}100%{r:22;opacity:0}}
+.dl{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.dl:first-child{border:0}
+.dl .n{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(205,239,62,.12);color:var(--lime);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px}
+.dl h4{font-size:14px}.dl p{font-size:12.5px;color:var(--mut)}.dl .ac{display:flex;gap:8px;margin-top:8px}
+.dl .ac a{font-size:12px;font-weight:700;padding:7px 11px;border-radius:20px;border:1px solid var(--line)}.dl .ac a.lime{background:var(--lime);color:#0b0d0c;border-color:var(--lime)}
+.dl.near{background:linear-gradient(90deg,rgba(205,239,62,.08),transparent);border-radius:12px;padding:14px 10px;margin:0 -10px}
+/* КЛУБНАЯ КАРТА */
+.card{position:relative;aspect-ratio:1.586;border-radius:18px;overflow:hidden;margin:10px 18px;transform-style:preserve-3d;transition:transform .2s ease-out;
+background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%,#2a2f2c 100%);box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.card .stripe{position:absolute;left:0;right:0;top:58%;height:12px;background:linear-gradient(90deg,var(--l1),var(--l2))}
+.card .shine{position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.32) 48%,rgba(255,255,255,.08) 52%,transparent 60%);transform:translateX(var(--sx,-30%));transition:transform .15s linear;pointer-events:none}
+.card .cl1{position:absolute;left:18px;top:16px}.card .cl1 b{font-weight:900;font-size:22px;letter-spacing:.05em}.card .cl1 small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.14em;opacity:.8}
+.card .club{position:absolute;right:18px;top:18px;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--lime)}
+.card .chipc{position:absolute;left:18px;top:38%;width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#d8c27a,#8d7a3c);opacity:.85}
+.card .no{position:absolute;left:18px;bottom:40px;font-weight:700;font-size:15px;letter-spacing:.12em}
+.card .nm{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.card .nm b{font-size:13px;letter-spacing:.05em;order:-1}
+.qrw{background:#fff;border-radius:16px;padding:14px;width:220px;margin:10px auto}.qrw img,.qrw svg{width:100%;display:block}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:100;max-width:92%;background:#1b201d;border:1px solid var(--lime);color:var(--ink);padding:12px 16px;border-radius:14px;font-size:13px;font-weight:600;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{display:block;animation:up .3s ease}
+/* ЧАТ */
+.msgs{padding:8px 16px;display:flex;flex-direction:column;gap:8px}
+.mg{max-width:84%;padding:10px 13px;border-radius:16px;font-size:14px}.mg.a{background:var(--c2);border-top-left-radius:4px}.mg.u{align-self:flex-end;background:var(--lime);color:#0b0d0c;border-top-right-radius:4px;font-weight:600}
+.cin{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cin input{flex:1;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0e1110;color:var(--ink);font:inherit}
+.cin button{width:46px;border-radius:14px;background:var(--c2);display:flex;align-items:center;justify-content:center}.cin button.snd{background:var(--lime)}
+.cin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.cin .snd svg{stroke:#0b0d0c}
+.cin button.rec{background:#ff5c5c;animation:ring 1s infinite}
+/* МЕНЕДЖЕР */
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px}
+.kp div{background:var(--c1);border:1px solid var(--line);border-radius:14px;padding:12px 10px}.kp b{display:block;font-size:22px;font-weight:900}.kp span{font-size:11px;color:var(--mut)}
+.ld{background:var(--c1);border:1px solid var(--line);border-radius:14px;margin:8px 16px;padding:12px 14px}
+.ld .t{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mut)}
+.ld h4{font-size:15px;margin-top:4px}.ld p{font-size:12.5px;color:var(--mut)}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:20px;background:rgba(205,239,62,.12);color:var(--lime);margin:6px 4px 0 0}
+.tag.rf{background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c}
+.tm{font-weight:800}.tm.w{color:#ffb35c}.tm.r{color:#ff6b5a}
+.st9{display:flex;gap:6px;margin-top:10px}.st9 button{flex:1;font-size:11.5px;font-weight:700;padding:8px 4px;border-radius:10px;border:1px solid var(--line)}.st9 button.on{background:var(--lime);color:#0b0d0c;border-color:var(--lime)}
+.ref{position:fixed;left:0;right:0;top:0;z-index:40;max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c;font-size:13px;font-weight:700;display:none}
+.ref.on{display:block}
 .note{font-size:11.5px;color:var(--mut);margin-top:10px}
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
-.sh{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:up .28s ease}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.sh .gr{width:40px;height:4px;background:#3a403c;border-radius:4px;margin:8px auto}
-.sh .mh{height:200px;background:radial-gradient(ellipse at 50% 85%,#2a312c,#141816 70%);display:flex;align-items:flex-end;justify-content:center;margin:0 16px;border-radius:var(--r)}
-.sh .mh img{max-width:94%;max-height:190px;object-fit:contain}
-.sh .mh.ph{background:#111;overflow:hidden}.sh .mh.ph img{width:100%;height:100%;max-height:none;max-width:none;object-fit:cover}
-.cols{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.cols i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
-.x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px 12px 0}
-.x button{width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;line-height:1}
-.f input,.f select{width:100%;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:#0e1110;font:inherit;margin-top:6px;color:var(--ink)}
-.f .l{font-size:12.5px;color:var(--mut);margin-top:12px}
-.ok{text-align:center;padding:30px 16px}.ok .c{width:64px;height:64px;border-radius:50%;background:var(--gl);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
-.ok svg{width:30px;height:30px;stroke:var(--g);fill:none;stroke-width:2.4}
-.ok h3{font-size:20px}.ok p{color:var(--mut);font-size:13.5px;margin-top:6px}
-.flow{text-align:left;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.flow div{display:flex;gap:10px;padding:6px 0;font-size:13px}.flow b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--g);color:#0b0d0c;font-size:11px;display:flex;align-items:center;justify-content:center}
-.steps div{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.steps div:first-child{border:0}
-.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-weight:800}
-.ct a{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-weight:600}.ct a:first-child{border:0}.ct a span{color:var(--mut);font-weight:500;font-size:13px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,13,12,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .in{max-width:560px;margin:0 auto;display:flex}
-.nav button{flex:1;padding:9px 0 8px;font-size:10.5px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
-.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
-.nav button.on{color:var(--g)}
-.ban{margin:12px 16px 0;border-radius:var(--r);overflow:hidden;position:relative;height:150px}
-.ban img{width:100%;height:100%;object-fit:cover}.ban div{position:absolute;inset:0;padding:16px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.7),transparent);display:flex;flex-direction:column;justify-content:flex-end}
-.ban b{font-size:17px;font-weight:900;text-transform:uppercase;background:linear-gradient(90deg,#c4ec3a,#f4f45e);-webkit-background-clip:text;background-clip:text;color:transparent}.ban span{font-size:12.5px;opacity:.85}
-.foot{text-align:center;font-size:11px;color:var(--mut);padding:22px 16px 8px}
+.pm{display:inline-flex;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:3px 7px}
+@media (min-width:700px){body{background:radial-gradient(circle at 50% 40%,#151a17,#060706)}.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="ref" id="refBar"></div>
 
-<!-- ГЛАВНАЯ -->
-<section class="view on" id="v-home">
-  <div class="top"><div class="logo">BAW<small>OFFICIAL RUSSIA</small><svg viewBox="0 0 74 14"><text x="0" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">2</text><path d="M11 9c4-7 6 5 10-1s6 5 10-1" stroke="#cdef3e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="33" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">1</text><path d="M42 9c4-7 6 5 10-1s6 5 10-1" stroke="#cdef3e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="64" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">2</text></svg></div><span class="badge">В наличии</span></div>
-  <div class="hero"><img src="h_gao.jpg" alt=""><div class="tx"><h1 class="lm">Рамные<br>внедорожники<br>для России</h1><div class="it">Увереннее. Дальше. Практичнее.</div><p>Гарантия 5 лет или 150 000 км, кредит от 9%, трейд-ин</p><svg class="ar" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></div></div>
-  <div class="qa">
-    <button onclick="go('models')"><svg viewBox="0 0 24 24"><path d="M3 15l2-6h14l2 6v3H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Модели</button>
-    <button onclick="go('credit')"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Кредит</button>
-    <button onclick="lead()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Тест-драйв</button>
-    <button onclick="go('tradein')"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>Трейд-ин</button>
+<!-- ГЛАВНАЯ — блоки с доводчиком -->
+<section class="scr deck on" id="s-home">
+  <div class="pager" id="pager"></div>
+  <div class="blk" data-b>
+    <div class="bg kb" style="background-image:url(hero2.jpg)"></div><canvas id="dust"></canvas><div class="shade"></div>
+    <div class="top"><div class="logo"><b>BAW</b><small>OFFICIAL RUSSIA</small><svg viewBox="0 0 76 14"><text x="0" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">2</text><path d="M11 9c4-7 6 5 10-1s6 5 10-1" stroke="#cdef3e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="34" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">1</text><path d="M43 9c4-7 6 5 10-1s6 5 10-1" stroke="#cdef3e" stroke-width="2" fill="none" stroke-linecap="round"/><text x="66" y="12" font-family="Montserrat" font-weight="900" font-size="13" fill="#f3f5f2">2</text></svg></div><span class="chip">№1 в России</span></div>
+    <div class="in"><div class="h1 lm">Рамные<br>внедорожники<br>для России</div><div class="it">Увереннее. Дальше. Практичнее.</div><p class="mut" style="margin-top:8px">Официальный дистрибьютор, гарантия 5 лет или 150 000 км</p>
+      <div class="row2"><button class="cta" onclick="studio('adv')">Открыть студию</button><button class="cta gh" onclick="lead('Тест-драйв')">Тест-драйв</button></div>
+      <svg class="arr" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></div>
   </div>
-  <div class="sec row"><div><h2>Модельный ряд</h2><div class="sub">9 моделей, цены от дистрибьютора</div></div><a onclick="go('models')">Все</a></div>
-  <div class="hs" id="hsModels"></div>
-  <div class="sec"><h2>Почему BAW</h2></div>
-  <div class="why">
-    <div><b>5 лет</b><span>или 150 000 км гарантии</span></div>
-    <div><b>235 мм</b><span>клиренс 212 Adventurer</span></div>
-    <div><b>от 9%</b><span>кредит ВТБ, взнос от 0%</span></div>
-    <div><b>1 день</b><span>выдача из наличия на юрлицо</span></div>
+  <div class="blk" data-b style="background:radial-gradient(ellipse at 50% 40%,#1d241f,#0b0d0c 70%)">
+    <div class="in" style="margin-bottom:auto;margin-top:auto">
+      <div class="mut" style="text-align:center">Студия 212 Adventurer RUS</div><div class="h2 lm" style="text-align:center;margin-top:4px">Выберите свой цвет</div>
+      <div class="stage" id="hStage"><div class="glow"></div><div class="shadow"></div><div class="car" id="hCar"><img src="col_cernyj.webp" class="a"><img class="b"></div>
+        <div class="float" style="left:4%;top:6%"><b>235 мм</b>просвет</div><div class="float" style="right:4%;top:2%"><b>от 4 399 000 ₽</b>или <span id="hMo">56 621</span> ₽/мес</div></div>
+      <div class="dots" id="hDots"></div><p class="mut" style="text-align:center;margin-top:10px">Наклоните телефон или ведите пальцем — машина повернётся</p>
+      <div class="row2"><button class="cta gh" onclick="studio('adv','offroad')">Проедет ли?</button><button class="cta gh" onclick="studio('adv','garage')">В мой гараж?</button></div>
+    </div>
   </div>
-  <div class="sec row"><div><h2>Видеоотзывы владельцев</h2><div class="sub">14 историй из Telegram-канала</div></div><a onclick="go('reviews')">Все</a></div>
-  <div id="rvHome"></div>
-  <div class="ban" onclick="lead()"><img src="h_salon.jpg" alt=""><div><b>Тест-драйв за 1 минуту</b><span>Оставьте заявку, менеджер перезвонит за 15 минут</span></div></div>
-  <div class="foot">BAW Official Russia, прототип приложения</div>
+  <div class="blk" data-b><div class="bg" style="background-image:url(field.jpg);opacity:.5"></div><div class="shade"></div>
+    <div class="in"><div class="h2 lm">Платёж с вашей машиной в зачёт</div><p class="mut" style="margin-top:8px">Укажите свою машину — платёж уменьшится на глазах</p>
+      <div class="box" style="margin:16px 0 0"><div class="mut">Adventurer RUS, 7 лет, ВТБ от 9%</div><div class="big" style="margin-top:6px"><span id="hPay">56 621</span> <small>₽ в месяц</small></div><span class="save" id="hSave">с трейд-ин — меньше</span></div>
+      <div class="row2"><button class="cta" onclick="go('credit')">Посчитать свой платёж</button></div></div>
+  </div>
+  <div class="blk" data-b style="background:linear-gradient(180deg,#0b0d0c,#121613)">
+    <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm">14 владельцев рассказывают</div><p class="mut" style="margin-top:6px">Видеоотзывы, как сторис — листайте пальцем</p>
+      <div class="rings" id="hRings" style="margin-top:14px"></div>
+      <div class="row2"><button class="cta" onclick="storyOpen(0)">Смотреть отзывы</button></div></div>
+  </div>
+  <div class="blk" data-b style="background:#0b0d0c">
+    <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm">5 салонов от Москвы до Магадана</div><p class="mut" style="margin-top:6px">Найдём ближайший к вам</p>
+      <div class="map" id="hMap"></div><div class="row2"><button class="cta" onclick="go('dealers');nearest()">Ближайший салон</button></div></div>
+  </div>
+  <div class="blk" data-b style="background:radial-gradient(ellipse at 50% 30%,#1a201c,#0b0d0c 70%)">
+    <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" style="text-align:center">Клуб владельцев BAW</div><p class="mut" style="text-align:center;margin-top:6px">Ваша металлическая карта. Повернёте телефон — по ней бежит блик</p>
+      <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="go('club')">Получить карту</button></div></div>
+  </div>
+  <div class="blk" data-b><div class="bg" style="background-image:url(sunset.jpg)"></div><div class="shade"></div>
+    <div class="in"><div class="h2 lm">Почувствуйте BAW сами</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
+      <div class="row2"><button class="cta" onclick="lead('Тест-драйв')">Записаться на тест-драйв</button></div>
+      <div class="row2"><a class="cta gh" href="tel:88005508463">8 800 550-84-63</a><a class="cta gh" href="https://t.me/bawofficialru">Telegram</a></div>
+      <p class="note" style="text-align:center;margin-top:14px">BAW Official Russia, прототип приложения · <a onclick="mgrOpen()" style="text-decoration:underline">Как видит отдел продаж</a></p></div>
+  </div>
 </section>
 
 <!-- МОДЕЛИ -->
-<section class="view" id="v-models">
-  <div class="sec"><h2>Модели</h2><div class="sub">Нажмите на модель, чтобы узнать цену и платёж в месяц</div></div>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="gridModels"></div>
+<section class="scr" id="s-models"><div class="sec"><div class="h2 lm">Модели</div><p class="mut">Нажмите — откроется студия модели</p></div><div class="grid" id="mGrid"></div></section>
+
+<!-- КРЕДИТ + ТРЕЙД-ИН -->
+<section class="scr" id="s-credit">
+  <div class="sec"><div class="h2 lm">Кредит и трейд-ин</div><p class="mut">Один экран, платёж считается сразу</p></div>
+  <div style="padding:6px 18px"><div class="chips" id="cModels"></div></div>
+  <div class="box"><div class="mut" id="cName"></div><div class="big" style="margin-top:6px"><span id="cPay">0</span> <small>₽ в месяц</small></div><span class="save" id="cSave" style="opacity:0">−0 ₽</span>
+    <div style="margin-top:14px" class="seg" id="cBank"></div>
+    <label class="l">Первый взнос<b id="cDpL"></b></label><input type="range" id="cDp" min="0" max="60" step="5" value="20">
+    <label class="l">Срок<b id="cYL"></b></label><input type="range" id="cY" min="1" max="7" step="1" value="7"></div>
+  <div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>Моя машина в зачёт</b><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="tiOn" style="width:22px;height:22px;accent-color:#cdef3e"></label></div>
+    <div id="tiBox" style="display:none">
+      <div class="seg" id="tiCls" style="margin-top:12px"></div>
+      <label class="l">Год выпуска<b id="tiYL"></b></label><input type="range" id="tiYr" min="2008" max="2025" step="1" value="2018">
+      <label class="l">Пробег<b id="tiKL"></b></label><input type="range" id="tiKm" min="0" max="300000" step="5000" value="90000">
+      <label class="l">Оценка<b id="tiVL"></b></label><input type="range" id="tiV" min="0" max="6000000" step="10000" value="0">
+      <p class="note">Предварительная оценка по классу, году и пробегу. Точную даст менеджер за 15 минут после осмотра.</p></div></div>
+  <div style="padding:4px 18px 20px"><button class="cta" onclick="lead('Кредит')">Получить одобрение</button><p class="note">ВТБ от 9%, взнос от 0%, до 7 лет. Совкомбанк от 9,9%, взнос от 10%, до 5 лет. Решение за 15–30 минут.</p></div>
 </section>
 
-<!-- КРЕДИТ -->
-<section class="view" id="v-credit">
-  <div class="sec"><h2>Кредит</h2><div class="sub">Платёж в месяц сразу, по условиям банков-партнёров</div></div>
-  <div class="box calc" id="calcMain"></div>
-  <div class="box"><div class="kv" style="border:0"><span>ВТБ</span><b>от 9%, взнос от 0%, до 7 лет, до 8 млн ₽</b></div><div class="kv"><span>Совкомбанк</span><b>от 9,9%, взнос от 10%, до 5 лет</b></div><div class="kv"><span>Решение</span><b>за 15–30 минут</b></div><div class="kv"><span>Документы</span><b>паспорт и права или СНИЛС</b></div></div>
-  <button class="cta" onclick="lead('Кредит')">Получить одобрение</button>
-</section>
+<!-- ДИЛЕРЫ -->
+<section class="scr" id="s-dealers"><div class="sec"><div class="h2 lm">Дилеры</div><p class="mut" id="dNear">Салоны BAW по России</p></div><div class="map" id="dMap" style="padding:0 6px"></div>
+  <div class="box" id="dList"></div><div style="padding:0 18px 20px"><button class="cta gh" onclick="nearest()">Найти ближайший ко мне</button></div></section>
 
-<!-- ОТЗЫВЫ -->
-<section class="view" id="v-reviews">
-  <div class="sec"><h2>Видеоотзывы</h2><div class="sub">Владельцы BAW рассказывают о своих машинах</div></div>
-  <div class="chips" id="rvChips"></div>
-  <div id="rvAll"></div>
-  <button class="cta" onclick="lead()">Записаться на тест-драйв</button>
-</section>
+<!-- КЛУБ -->
+<section class="scr" id="s-club"><div class="sec"><div class="h2 lm">Клуб владельцев</div><p class="mut">Карта, визитка дилера и QR для друзей</p></div>
+  <div style="padding:8px 18px"><div class="seg" id="clTabs"><button class="on" data-t="card">Карта</button><button data-t="vc">Визитка</button><button data-t="qr">QR</button></div></div>
+  <div id="clBody"></div></section>
 
-<!-- ТРЕЙД-ИН -->
-<section class="view" id="v-tradein">
-  <div class="ban" style="height:170px"><img src="h_mach.jpg" alt=""><div><b>Трейд-ин</b><span>Сдайте свой автомобиль и пересаживайтесь на BAW 212</span></div></div>
-  <div class="box steps"><div><b>1</b><span>Проводим оценку вашего автомобиля</span></div><div><b>2</b><span>Стоимость засчитывается в покупку</span></div><div><b>3</b><span>Оформляем сделку, вы уезжаете на новом BAW</span></div></div>
-  <div class="box f"><div class="l" style="margin-top:0">Ваш автомобиль</div><input id="tiCar" placeholder="Например, Toyota Land Cruiser 2015"><div class="l">Пробег, км</div><input id="tiKm" inputmode="numeric" placeholder="120 000"></div>
-  <button class="cta" onclick="lead('Трейд-ин')">Узнать стоимость</button>
-</section>
-
-<!-- КОНТАКТЫ -->
-<section class="view" id="v-contacts">
-  <div class="sec"><h2>Контакты</h2><div class="sub">Ежедневно с 09:00 до 19:00</div></div>
-  <div class="box ct">
-    <a href="tel:+79241455545" onclick="return tel(this)">Горячая линия<span>8 (924) 445-55-45</span></a>
-    <a href="tel:88005508463">Бесплатно по России<span>8 (800) 550-84-63</span></a>
-    <a href="tel:+79361212212">Отдел продаж<span>+7 (936) 121-22-12</span></a>
-    <a href="mailto:info@bawofficial.ru">Почта<span>info@bawofficial.ru</span></a>
-    <a href="https://t.me/bawofficialru" target="_blank">Telegram-канал<span>@bawofficialru</span></a>
-    <a href="https://bawofficial.ru/find-dealer" target="_blank">Дилеры в вашем городе<span>Карта →</span></a>
-  </div>
-  <div class="ban" style="height:120px"><img src="h_dealer.jpg" alt=""><div><b>Стать дилером BAW</b><span>Сеть официальных центров растёт</span></div></div>
-  <button class="cta" onclick="lead('Звонок')">Заказать звонок</button>
-</section>
+<nav class="nav" id="nav">
+  <button class="on" data-s="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</button>
+  <button data-s="models"><svg viewBox="0 0 24 24"><path d="M3 15l2-6h14l2 6v3H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Модели</button>
+  <button data-s="credit"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Кредит</button>
+  <button data-s="dealers"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Дилеры</button>
+  <button data-s="club"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 14h18"/></svg>Клуб</button>
+</nav>
+<button class="fab" onclick="chatOpen()" aria-label="Спросите BAW"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="3"/></svg></button>
 </div>
 
-<nav class="nav"><div class="in">
-  <button data-v="home" class="on" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</button>
-  <button data-v="models" onclick="go('models')"><svg viewBox="0 0 24 24"><path d="M3 15l2-6h14l2 6v3H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Модели</button>
-  <button data-v="credit" onclick="go('credit')"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Кредит</button>
-  <button data-v="reviews" onclick="go('reviews')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Отзывы</button>
-  <button data-v="contacts" onclick="go('contacts')"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"/></svg>Связь</button>
-</div></nav>
+<!-- СТУДИЯ -->
+<div class="ov" id="studio"><div class="ovh"><div><div class="mut" id="sSub"></div><div class="h2 lm" id="sName" style="font-size:20px"></div></div><button class="x" onclick="closeOv('studio')">×</button></div>
+  <div class="ovb"><div class="stage" id="sStage" style="height:250px"><div class="glow"></div><div class="shadow"></div><svg id="slope" viewBox="0 0 400 250" style="position:absolute;inset:0;width:100%;height:100%;display:none"><g id="slopeG"><rect x="-200" y="196" width="800" height="300" fill="#1f2a1a"/><line x1="-200" y1="196" x2="600" y2="196" stroke="#cdef3e" stroke-width="2"/></g></svg>
+    <div class="car" id="sCar"><img class="a"><img class="b"></div><div id="sFloats"></div></div>
+    <div class="modes" id="sModes"></div><div id="sPanel" style="padding:6px 0"></div>
+    <div style="padding:6px 16px"><button class="cta" onclick="lead('Тест-драйв',S.m.n)">Записаться на тест-драйв</button></div></div></div>
 
-<div class="sheet" id="sheet" onclick="if(event.target===this)closeS()"><div class="sh" id="shBody"></div></div>
+<!-- СТОРИС -->
+<div class="st" id="st"><div class="bars" id="stBars"></div><div class="hd"><b id="stN"></b><span id="stM"></span></div><button class="cl" onclick="storyClose()">×</button>
+  <iframe id="stF" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="tapl" onclick="storyGo(-1)"></div><div class="tapr" onclick="storyGo(1)"></div>
+  <div class="ft"><button class="cta" onclick="storyClose();lead('Тест-драйв')">Хочу такой же — тест-драйв</button></div></div>
+
+<!-- ЧАТ -->
+<div class="ov" id="chat"><div class="ovh"><div><div class="h2 lm" style="font-size:20px">Спросите BAW</div><div class="mut">Отвечаем сразу, голосом или текстом</div></div><button class="x" onclick="closeOv('chat')">×</button></div>
+  <div class="ovb"><div class="msgs" id="msgs"></div><div style="padding:6px 16px" class="chips" id="qch"></div></div>
+  <div class="cin"><input id="cIn" placeholder="Ваш вопрос" onkeydown="if(event.key==='Enter')ask()"><button id="mic" onclick="micGo()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button class="snd" onclick="ask()"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div></div>
+
+<!-- ОТДЕЛ ПРОДАЖ -->
+<div class="ov" id="mgr"><div class="ovh"><div><div class="mut">Так видит отдел продаж</div><div class="h2 lm" style="font-size:20px">Заявки из приложения</div></div><button class="x" onclick="closeOv('mgr')">×</button></div>
+  <div class="ovb"><div class="kp" id="mgrK"></div><p class="note" style="padding:0 16px">Каждая заявка сразу уходит в CRM отдела продаж и в рабочий чат. 15 минут без звонка — напоминание руководителю отдела продаж.</p><div id="mgrL"></div></div></div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sh" id="shB"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){tg.ready();tg.expand();try{tg.setHeaderColor('#0b0d0c');tg.setBackgroundColor('#0b0d0c');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+const $=id=>document.getElementById(id),fm=n=>Math.round(n).toLocaleString('ru-RU').replace(/[,\u00a0]/g,' '),hap=k=>{try{tg&&tg.HapticFeedback?tg.HapticFeedback.impactOccurred(k||'light'):navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const LS={g(k,d){try{return JSON.parse(localStorage.getItem('baw_'+k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem('baw_'+k,JSON.stringify(v))}catch(e){}}};
+const COLS=[['cernyj','#111','Чёрный'],['zelenyj','#616B2F','Хаки'],['belyj','#E8E8E6','Белый'],['seryj','#6e706e','Серый'],['lunno','#A0A7A9','Лунно-серый'],['serebr','#C4C7C9','Серебристый'],['krasnyj','#8c1c1c','Красный'],['zheltyj','#E3C95B','Жёлтый']];
 const M=[
- {id:'adv',n:'212 Adventurer RUS',k:'suv',t:'Экипирован для России',p:4399000,img:'c_adv.webp',hero:'c_adv_big.webp',f:['Просвет 235 мм, въезд 40,3°','Круглая оптика и фара-искатель','Запасное колесо на двери'],c:['#616B2F','#000','#E1E0E0','#787878','#A0A7A9','#FF2501','#E3C95B','#9E939B']},
- {id:'advd',n:'212 Adventurer Diesel',k:'suv',t:'Тянет. Едет. Экономит',p:4570000,img:'c_advd.webp',f:['Дизельный двигатель','Подготовка под лебёдку','Усиленная решётка радиатора'],c:['#616B2F','#000','#E1E0E0','#787878']},
- {id:'mach',n:'Machinist',k:'suv',t:'Новая версия 212',p:3960000,img:'h_mach.jpg',ph:1,f:['Самая доступная версия 212','Рамная конструкция','Полный привод'],c:['#E1E0E0','#000','#616B2F']},
- {id:'chf',n:'Changfeng',k:'suv',t:'Современный дизайн, внедорожный характер',p:5590000,img:'c_chf.webp',hero:'h_chf.jpg',ph:1,f:['Панорамная крыша с люком','LED-оптика и фара-искатель','Дефлекторы на все ряды'],c:['#616B2F','#000','#0983AF']},
- {id:'gao',n:'Gaodi',k:'suv',t:'Специальная серия для экспедиций',p:5390000,img:'c_gao.webp',hero:'h_gao.jpg',ph:1,f:['Короткие свесы','Узкий кузов для лесных троп','Кенгурятник в базе'],c:['#C9A86A','#000','#616B2F']},
- {id:'mav',n:'212 T10 Mavero',k:'suv',t:'Открыт приключениям. Есть дизель',p:4600000,img:'c_mav.webp',f:['Бензин от 4 600 000 ₽','Дизель от 4 650 000 ₽','Новинка 2026 года'],c:['#E1E0E0','#000','#787878']},
- {id:'pick',n:'212 Pickup',k:'work',t:'Работает как грузовик. Едет как внедорожник',p:5099000,img:'c_pick.webp',hero:'h_pick.jpg',ph:1,f:['Груз до 1 тонны','Антивандальная LED-оптика','Усиленный борт кузова'],c:['#787878','#e2c44b','#872734','#FFF','#1A1A1A','#345C8D','#EB712B']},
- {id:'mpv',n:'MPV минивэн',k:'work',t:'2, 7 или 9 мест',p:2700000,img:'c_mpv.webp',f:['2 места — 2 700 000 ₽','7 мест — 2 850 000 ₽','9 мест — 2 990 000 ₽'],c:['#FFF','#000','#787878']},
- {id:'truck',n:'Бортовой грузовик',k:'work',t:'Грузи. Вези. Не ломай',p:2900000,img:'c_truck.webp',f:['Платформа 3×2 м','Готов под манипулятор','Двускатные задние колёса'],c:['#FFF']}
-];
-const R=[[1176,'Артём','212 Pickup','Рассказал о покупке на видео','14 декабря'],[1158,'Александр и Светлана, Курская область','212 Adventurer','Брутальный рамный внедорожник','1 декабря'],[1144,'Виталий и Надежда','BAW 212','Новый внедорожник для семьи','23 ноября'],[1134,'Новый владелец','MPV','Семиместный минивэн, долгожданная выдача','18 ноября'],[1130,'Дмитрий и Светлана, Челябинск','Gaodi','Автомобиль под заказ','16 ноября'],[1127,'Владимир','Adventurer Diesel','Дизельный Adventurer','13 ноября'],[1124,'Руслан','MPV','Девятиместный минивэн','10 ноября'],[1111,'Покупатель из Челябинска','212 T01','Серый матовый внедорожник','3 ноября'],[1106,'Новый владелец','212 Adventurer','Зелёный Adventurer и первые впечатления','31 октября'],[1101,'Покупатель из Екатеринбурга','Pickup','Специально прилетел за своим пикапом','29 октября'],[1050,'Никита Дювбанов, актёр и телеведущий','212 Adventurer','Выбрал для себя 212 Adventurer','29 сентября'],[960,'Бывший владелец Land Cruiser 76','BAW 212','Почему пересел на BAW 212','6 августа'],[766,'Владелец','BAW 212','Видеообзор и опыт эксплуатации','9 июня'],[326,'Владимир, Благовещенск','BAW 212','Работа и бездорожье в Амурской области','3 февраля']];
-const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){tg.ready();tg.expand();try{tg.setHeaderColor('#0b0d0c');tg.setBackgroundColor('#0b0d0c')}catch(e){}}
-const fm=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');
-let BANK='vtb';const BK={vtb:{r:9,min:0,max:7,n:'ВТБ'},sov:{r:9.9,min:10,max:5,n:'Совкомбанк'}};
-function pay(price,dp,yrs,r){const s=price*(1-dp/100),i=r/1200,n=yrs*12;return s*i/(1-Math.pow(1+i,-n))}
-function monthFrom(p){return pay(p,20,7,9)}
-function card(m){return `<div class="mc" onclick="openM('${m.id}')"><div class="im"${m.ph?' style="background:#111;align-items:stretch"':''}><img src="${m.img}" alt=""${m.ph?' style="width:100%;max-width:none;max-height:none;object-fit:cover"':''}></div><div class="b"><h3>${m.n}</h3><div class="t">${m.t}</div><div class="pr">от ${fm(m.p)} ₽</div><div class="mo">от ${fm(monthFrom(m.p))} ₽ в месяц</div></div></div>`}
-function rv(x){return `<a class="rv" href="https://t.me/bawofficialru/${x[0]}" onclick="return openTg(this.href)"><div class="pl"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><div><div class="m">${x[2]}</div><h4>${x[1]}</h4><p>${x[3]}, ${x[4]}</p></div></a>`}
-document.getElementById('hsModels').innerHTML=M.slice(0,6).map(card).join('');
-document.getElementById('rvHome').innerHTML=R.slice(0,3).map(rv).join('');
-let MK='all';
-function chips(){const L=[['all','Все'],['suv','Внедорожники'],['work','Для работы']];document.getElementById('chips').innerHTML=L.map(c=>`<button class="chip${MK==c[0]?' on':''}" onclick="MK='${c[0]}';chips()">${c[1]}</button>`).join('');document.getElementById('gridModels').innerHTML=M.filter(m=>MK=='all'||m.k==MK).map(card).join('')}
-chips();
-let RK='Все';
-function rvChips(){const L=['Все','Adventurer','Pickup','MPV','Gaodi','BAW 212'];document.getElementById('rvChips').innerHTML=L.map(c=>`<button class="chip${RK==c?' on':''}" onclick="RK='${c}';rvChips()">${c}</button>`).join('');document.getElementById('rvAll').innerHTML=R.filter(x=>RK=='Все'||x[2].indexOf(RK)>=0).map(rv).join('')}
-rvChips();
-function calcHTML(id,price){const b=BK[BANK];return `<div class="seg">${Object.keys(BK).map(k=>`<button class="${BANK==k?'on':''}" onclick="BANK='${k}';${id=='calcMain'?'drawMain()':`openM(CUR,1)`}">${BK[k].n} от ${String(BK[k].r).replace('.',',')}%</button>`).join('')}</div>
-<label>Модель<b id="${id}N"></b></label>${id=='calcMain'?`<select class="f" id="${id}M" onchange="upd('${id}')" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit;background:#0e1110;color:var(--ink)">${M.map(m=>`<option value="${m.id}">${m.n} — от ${fm(m.p)} ₽</option>`).join('')}</select>`:''}
-<label>Первый взнос<b id="${id}D"></b></label><input type="range" id="${id}dp" min="${b.min}" max="70" step="5" value="${Math.max(20,b.min)}" oninput="upd('${id}')">
-<label>Срок<b id="${id}Y"></b></label><input type="range" id="${id}y" min="1" max="${b.max}" step="1" value="${b.max}" oninput="upd('${id}')">
-<div style="margin-top:16px;color:var(--mut);font-size:13px">Платёж в месяц</div><div class="big" id="${id}P"></div>
-<div class="note">Ориентировочный расчёт по ставке от ${String(b.r).replace('.',',')}%. Точные условия — после одобрения банка за 15–30 минут.</div>`}
-function upd(id){const sel=document.getElementById(id+'M');const m=sel?M.find(x=>x.id==sel.value):M.find(x=>x.id==CUR);const dp=+document.getElementById(id+'dp').value,y=+document.getElementById(id+'y').value,b=BK[BANK];
-document.getElementById(id+'D').textContent=dp+'%, '+fm(m.p*dp/100)+' ₽';document.getElementById(id+'Y').textContent=y+' '+(y==1?'год':y<5?'года':'лет');
-document.getElementById(id+'N').textContent=sel?'':m.n;document.getElementById(id+'P').innerHTML=fm(pay(m.p,dp,y,b.r))+' <small>₽ в месяц</small>'}
-function drawMain(){const v=document.getElementById('calcMainM');const keep=v?v.value:'adv';document.getElementById('calcMain').innerHTML=calcHTML('calcMain');document.getElementById('calcMainM').value=keep;upd('calcMain')}
-drawMain();
-let CUR='adv';
-function openM(id,keep){CUR=id;const m=M.find(x=>x.id==id);const h=m.hero||m.img,ph=/\.jpg$/.test(h);
-document.getElementById('shBody').innerHTML=`<div class="x"><button onclick="closeS()">×</button></div><div class="mh${ph?' ph':''}"><img src="${h}" alt=""></div>
-<div class="sec" style="padding-top:14px"><h2 class="lm">BAW ${m.n}</h2><div class="sub">${m.t}</div><div class="pr" style="font-size:22px">от ${fm(m.p)} ₽</div><div class="cols">${m.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
-<div class="box">${m.f.map((x,i)=>`<div class="kv"${i?'':' style="border:0"'}><span>${x}</span></div>`).join('')}</div>
-<div class="box calc" id="calcM">${calcHTML('calcM')}</div>
-<button class="cta" onclick="lead('Тест-драйв','${m.n}')">Записаться на тест-драйв</button><button class="cta lt" onclick="lead('Кредит','${m.n}')">Получить одобрение кредита</button>`;
-upd('calcM');openS(keep)}
-function openS(keep){document.getElementById('sheet').classList.add('on');if(!keep)document.getElementById('shBody').scrollTop=0;if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(closeS)}}
-function closeS(){document.getElementById('sheet').classList.remove('on');if(tg&&tg.BackButton)tg.BackButton.hide()}
-function lead(kind,model){kind=kind||'Тест-драйв';const nm=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.first_name:'';
-document.getElementById('shBody').innerHTML=`<div class="x"><button onclick="closeS()">×</button></div><div class="sec" style="padding-top:0"><h2>${kind=='Звонок'?'Заказать звонок':kind=='Кредит'?'Одобрение кредита':kind=='Трейд-ин'?'Оценка трейд-ин':'Тест-драйв'}</h2><div class="sub">Менеджер перезвонит в течение 15 минут</div></div>
-<div class="box f"><div class="l" style="margin-top:0">Имя</div><input id="fN" value="${nm}" placeholder="Как к вам обращаться"><div class="l">Телефон</div><input id="fP" type="tel" inputmode="tel" placeholder="+7 900 000-00-00">
-<div class="l">Модель</div><select id="fM">${M.map(m=>`<option${model==m.n?' selected':''}>${m.n}</option>`).join('')}</select><div class="l">Город</div><input id="fC" placeholder="Например, Москва"></div>
-<button class="cta" onclick="sendLead('${kind}')">Отправить заявку</button>`;openS()}
-function sendLead(kind){const p=document.getElementById('fP').value.replace(/\D/g,'');if(p.length<10){document.getElementById('fP').style.borderColor='#ff6b5a';document.getElementById('fP').focus();return}
-const no=Math.floor(1000+Math.random()*9000);if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');
-document.getElementById('shBody').innerHTML=`<div class="x"><button onclick="closeS()">×</button></div><div class="ok"><div class="c"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3>Заявка №${no} принята</h3><p>Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
-<div class="flow"><div><b>1</b>Заявка сразу попадает в CRM отдела продаж с моделью и городом</div><div><b>2</b>Менеджер получает уведомление в рабочий чат</div><div><b>3</b>Через 15 минут без звонка — напоминание руководителю отдела продаж</div><div><b>4</b>Раз в месяц — отчёт, сколько заявок дало приложение</div></div></div><button class="cta" onclick="closeS()">Готово</button>`}
-function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v||(v=='tradein'&&b.dataset.v=='home')));window.scrollTo(0,0)}
-function openTg(u){if(tg&&tg.openTelegramLink&&tg.initData){tg.openTelegramLink(u);return false}return true}
-function tel(a){return true}
+ {id:'adv',n:'212 Adventurer RUS',t:'Экипирован для России',p:4399000,img:'col_cernyj.webp',cols:1,dim:{L:4705,W:1895,H:1936,B:2860,C:235,A:40.3},f:[['235 мм','просвет'],['40,3°','угол въезда'],['5 лет','гарантия']]},
+ {id:'advd',n:'212 Adventurer Diesel',t:'Тянет. Едет. Экономит',p:4570000,img:'c_advd.webp',f:[['дизель','двигатель'],['лебёдка','площадка с завода'],['5 лет','гарантия']]},
+ {id:'mach',n:'Machinist',t:'Самая доступная 212',p:3960000,img:'h_mach.jpg',ph:1,f:[['рама','конструкция'],['4×4','полный привод'],['5 лет','гарантия']]},
+ {id:'chf',n:'Changfeng',t:'Городской дизайн, внедорожный характер',p:5590000,img:'c_chf.webp',f:[['люк','панорамная крыша'],['LED','оптика'],['5 лет','гарантия']]},
+ {id:'gao',n:'Gaodi',t:'Серия для экспедиций',p:5390000,img:'c_gao.webp',f:[['узкий','кузов для лесных троп'],['кенгурятник','в базе'],['5 лет','гарантия']]},
+ {id:'mav',n:'212 T10 Mavero',t:'Открыт приключениям',p:4600000,img:'c_mav.webp',f:[['бензин','от 4 600 000 ₽'],['дизель','от 4 650 000 ₽'],['2026','новинка']]},
+ {id:'pick',n:'212 Pickup',t:'Работает как грузовик',p:5099000,img:'c_pick.webp',f:[['1 т','груз в кузове'],['LED','антивандальная оптика'],['5 лет','гарантия']]},
+ {id:'mpv',n:'MPV минивэн',t:'2, 7 или 9 мест',p:2700000,img:'c_mpv.webp',f:[['9 мест','максимум'],['144 л.с.','двигатель'],['от 2,7 млн','цена']]},
+ {id:'truck',n:'Бортовой грузовик',t:'Грузи. Вези. Не ломай',p:2900000,img:'c_truck.webp',f:[['3×2 м','платформа'],['манипулятор','готов к установке'],['двускатные','задние колёса']]}];
+const R=[[1176,'Артём','212 Pickup','Рассказал о покупке','h_pick.jpg'],[1158,'Александр и Светлана','212 Adventurer','Курская область','mud.jpg'],[1144,'Виталий и Надежда','BAW 212','Машина для семьи','sunset.jpg'],[1134,'Новый владелец','MPV','Семь мест','int1.jpg'],[1130,'Дмитрий и Светлана','Gaodi','Челябинск','h_gao.jpg'],[1127,'Владимир','Adventurer Diesel','Дизель','rear.jpg'],[1124,'Руслан','MPV','Девять мест','int2.jpg'],[1111,'Покупатель','212 T01','Серый матовый','field.jpg'],[1106,'Новый владелец','Adventurer','Зелёный','h_mach.jpg'],[1101,'Из Екатеринбурга','Pickup','Прилетел за пикапом','h_pick.jpg'],[1050,'Никита Дювбанов','Adventurer','Актёр и телеведущий','hero2.jpg'],[960,'Бывший владелец LC 76','BAW 212','Почему пересел','mud.jpg'],[766,'Владелец','BAW 212','Видеообзор','field.jpg'],[326,'Владимир','BAW 212','Благовещенск','sunset.jpg']];
+const DL=[{c:'Благовещенск',n:'Атик-Авто',k:'шоурум',a:'Новотроицкое шоссе, 12/2',t:'8 (4162) 77-88-80',lat:50.29,lon:127.53,x:668,y:370,lx:-12,ly:20,la:'end'},{c:'Якутск',n:'Колми',k:'автоцентр',a:'с. Пригородный, Покровское шоссе, 6 км, д. 1',t:'8 (4112) 400-444',lat:61.98,lon:129.6,x:631,y:261,lx:-12,ly:5,la:'end'},{c:'Хабаровск',n:'Тойота Центр',k:'шоурум',a:'ул. Морозова Павла Леонтьевича, 62',t:'8 (4212) 41-77-41',lat:48.48,lon:135.07,x:719,y:365,lx:12,ly:-6,la:'start'},{c:'Артём (Владивосток)',n:'Автомир Приморье',k:'шоурум',a:'ул. Махалина, 21',t:'8 (4232) 790-109',lat:43.36,lon:132.19,x:725,y:418,lx:12,ly:5,la:'start'},{c:'Магадан',n:'Пасифик Трактор',k:'дилер',a:'ул. Речная, 79/1',t:'8 (914) 853-01-68',lat:59.57,lon:150.8,x:727,y:225,lx:12,ly:5,la:'start'},{c:'Москва',n:'Скоро открытие',k:'',a:'',t:'',lat:55.75,lon:37.62,x:204,y:205,soon:1}];
+const DOTS='3x9d449j3r8t3x9043973f833l8a3r8h3x8o438u4991jzblk7bhkfbdknb82v6y3g7r3m7y3r843x8b438i498o4f8ujvbdk3b9kbb5kib12x6m326u3i7f3n7l3s7s3y7z44854a8c4g8i4m8ok6axkeatkmap3u7g3z7n457t4a804g864m8c4s8i4y8o548uk2aqkaamkhahkoad417b467h4b7o4h7u4m804s864y8c548ik5aekdaakka5lc9n4d7c4i7i4n7o4t7u4y805486jfaijnaek1a6k8a2kf9ykm9u4j764o7c4u7i4z7o557u5a80j4aejbaajja7jqa3jx9zk49vkb9rkh9mko9il1994l6u4q704v76507c567i5b7o5h7ubcb2bjb3brb5bzb6d2bbdabbdibbf9b9fhb8fob7fwb6g4b4gjb1grazgzaxh6avimacita9j0a6j8a2jf9zjm9vjs9rjz9nk69jkd9fkj9bkw924j6d4n6j4s6p4x6v527157775c7c5h7i5n7n5s7t5y7y6r8n7a917g95aranazapb6arbeatblavbtawc0axc8azcgb0cnb0cvb1d3b2dab2dib3edb3elb2esb2f0b1f8b0ffazfnayfvaxg2awgaaughasgpargwaph4anija4iqa1ix9yj49vjb9rjh9njo9kjv9gk19ck898ke93kr8v4l614q674u6d4z6j546p586v5d715i765o7c5t7h5y7m647s697x6f826l876r8b6x8g738l798p7f8u7l8yamadauafb1ahb8ajbgakbnambuanc2apc9aqcharcoascwasd3atdbaudiaudyaue5auedauekatesatezasf7arfeaqfmapftaog1ang8algfakgnaiguagh1aeh9acif9wim9tit9qj09nj69jjd9gjk9cjq98jx94k390k98wkm8nmc74mh6y4k5k4o5q4s5w4x625168566e5a6k5f6p5k6v5p705u765z7b647g6a7l6f7q6l7v6q806w857289788e7e8i7k8m7q8qaia2apa4awa6b3a8baaabhacbpadbwafc3agcbahciaicpajcxakd4akdbaldjaldqaldxale5alecalekalerakeyajf6ajfdaifkahfsagfzaeg6adgdabgla9gsa8gza6i59ric9oii9lip9iiw9fj29bj998jf94jm91js8xjy8tk48pkh8gm56yma6t4r5f4v5l505r545x58635d685h6e5m6k5r6p5v6u607065756b7a6g7f6l7k6r7o6w7t727y77827d877j8b7p8f7v8jae9sak9uar9way9yb5a0bca2bja3bqa5bxa6c5a7cca8cja9cqaacxabd5acdcacdjacdqacdxace5acecacejaceqabeyabf5aafca9fja8fqa7fxa6g4a4gca3gja1gq9zgx9xh39vha9thh9rho9ohv9mi19ji89gif9dil9ais97iy94j590jb8xjh8tjt8lk08hkb89lz6sm36nm86h423k443q4v544z5a535g575m5b5s5f5x5j635o685s6e5x6j626o676t6c6z6h736m786r7d6w7i727m777r7d7v7i807o847u88808c868g8c8j8i8n9j969q999w9ca39eaa9hag9jan9lau9ob19pb79rbe9tbl9vbs9wbz9xc69zcda0cka1cra1cya2d5a3dca3dja3dqa4dxa4e4a4eca3eja3eqa3exa2f4a1fba0fi9zfp9yfw9xg39wga9ugg9sgn9rgu9ph19nh89lhe9ihl9ghs9dhy9bi598ib95ii92io8ziu8wj08tj78pjd8mls6mlx6hm16cm666525056555a5b5e5h5i5m5m5s5q5x5v635z68646d686i6d6n6i6s6n6x6s726x77727b777g7d7k7i7o7o7s7t7x7z8085848a888g8c8m8f8s8j8y8m948p9b8s9h8v9n8y9t91a094a696ad99aj9baq9daw9fb39hba9jbg9kbn9mbu9nc19pc79qce9rcl9scs9tcz9td69udd9udk9vdq9vdx9ve49veb9vei9uep9uew9tf39sfa9sfg9rfn9pfu9og19ng89lge9kgl9igs9ggy9eh59chb9ahi98ho95hv93i190i78xie8uik8riq8oiw8lj28hlm6glq6blv66lz61m35v534j564p5a4v5d515h565l5c5p5h5t5n5x5s625x66626a676f6c6j6h6o6m6t6r6y6v737078747d797i7d7o7h7t7l7y7p847t8a7x8f818l848r888x8b928e988h9e8k9l8n9r8q9x8ta38va98yag90am92as95az97b598bc9abi9cbp9dbw9fc29gc99hcg9icm9jct9kd09ld69ldd9mdk9mdr9mdx9me49meb9mei9leo9lev9kf29kf89jff9ifm9hfs9gfz9eg69dgc9bgj9agp98gw96h294h992hf8zhl8xhr8uhy8si48pia8mig8jim8gis8diy8aj486j983lf6alj65lo60ls5vlw5qm15k5b4f5e4l5h4q5l4w5p515s575w5c605h645m685r6d5w6h616l666q6b6u6g6z6k746p796t7e6y7j727o767t7a7y7e847i897m8e7q8k7t8p7x8v80918397879c8a9i8d9o8f9u8ia08la68nad8qaj8sap8uav8wb18yb890be92bl93br95bx96c497ca98ch99cn9acu9bd09cd79cde9ddk9ddr9ddx9de49dea9deh9deo9ceu9cf19bf79afe99fk98fr97fx96g494ga93gg91gn8zgt8xgz8vh68thc8rhi8pho8mhu8ki08hi68eic8bii88io85it82iz7zj57vja7sld5zlh5ull5plp5klt5f5f455i4a5l4g5p4l5s4r5w4w60516357675c6b5h6f5m6j5r6o5w6s606w65716a756e7a6j7f6n7k6r7o6v7t6z7y738477897b8e7f8j7i8p7m8u7p907s957w9b7z9g829m859s879y8aa48daa8fag8ham8kas8may8ob48qba8rbg8tbn8vbt8wbz8xc58zcc90ci91co92cv92d193d893de94dk94dr94dx94e494ea94eh94en93et93f092f691fc90fj8zfp8yfv8xg28wg88uge8sgk8rgq8pgx8nh38lh98jhf8ghl8ehr8chw89i286i883ie81ij7yip7uiv7rj07oj67kjb7hla5ple5kli5f5n415q465t4b5w4h604m634r674w6a516e566i5b6m5g6q5l6u5q6y5u735z77637b687g6c7l6g7p6k7u6o7z6s846w89708e748j778o7b8t7e8z7i947l9a7o9f7r9l7u9q7x9w7za182a784ad87aj89ap8bav8db18fb78hbd8jbj8lbp8mbv8nc18pc78qcd8rcj8scq8tcw8ud28ud88vde8vdl8vdr8vdx8ve48vea8veg8vem8ues8uez8tf58sfb8sfh8rfn8pfu8og08ng68lgc8kgi8igo8ggu8fh08dh68ahc88hh86hn83ht81hy7yi47wia7tif7qil7niq7kiv7gj17dj679jb76ke6aki66l85elc59lf54lj4z6147644c674h6a4m6e4r6i4w6l516p566t5b6x5f715k755o795t7d5x7i617m667r6a7v6e806i846m896p8e6t8j6x8o708t748y77937a997d9e7g9j7j9p7m9u7pa07ra57uab7wag7zam81as83ax85b387b989bf8abl8cbr8dbx8fc38gc98hcf8icl8jcr8kcx8ld38ld98mdf8mdl8mdr8ndx8ne38ne98mef8mem8mes8ley8kf48kfa8jfg8ifm8hfs8gfy8eg48dga8bgf8agl88gr86gx84h382h880he7yhk7vhp7thv7qi07oi67lib7iig7fim7cir79iw76j172j66zjb6vjg6sjl6ojp6kju6gjz6ck368k864kc60kg5vl554l84z653x68426b476e4c6i4h6l4m6p4r6s4w6w5070557359775e7b5i7f5n7k5r7o5v7s5z7w638167856b8a6f8f6i8j6m8o6p8t6t8y6w936z98739d769i799n7b9t7e9y7ha37ja97mae7oak7qap7tav7vb07xb67ybc80bh82bn83bt85bz86c487ca89cg8acm8acs8bcy8cd48dd98ddf8ddl8edr8edx8ee38ee98eef8del8der8cex8cf38bf88afe89fk88fq87fw86g284g783gd81gj80go7ygu7wh07uh57shb7qhg7nhl7lhr7ihw7gi17di77aic77ih74im71ir6yiw6vj16rj66ojb6kjf6hjk6djo69jt65jx62k25xk65tka5pke5lku53l54pl84klc4flf4ali45ll40lo3v6g3y6j436m476p4c6s4h6w4m6z4q734v764z7a547e587i5c7m5g7q5l7u5p7y5t825x87608b648g688k6b8p6f8t6i8y6m936p986s9d6v9h6y9m719s749x76a279a77bac7eai7gan7ias7kay7mb37ob97qbe7sbk7tbp7vbv7wc07yc67zcc80ch81cn82ct82cz83d484da84dg85dm85dr85dx85e385e985ee84ek84eq84ew83f182f781fd80fj7zfo7yfu7xfz7wg57ugb7tgg7rgm7pgr7ogw7mh27kh77hhd7fhi7dhn7ahs78hx75i272i870ic6xih6uim6rir6niw6kj16hj56dja6aje66jj63jn5zjr5vjw5rk05nk45jk85fkc5bkr4tky4kl14fl44al745lb41le3wlg3rlj3m6q3y6t436w47704c734g764l7a4p7d4u7h4y7l527o567s5a7w5e805i845m885q8c5u8h5x8l618p648u688y6b936e986h9c6k9h6n9m6q9r6t9w6wa16ya671ab73ag76al78aq7aav7cb17eb67gbb7ibh7jbm7lbr7mbx7oc27pc87qcd7rcj7sco7tcu7ud07ud57vdb7vdg7wdm7wds7wdx7we37we87wee7wek7vep7vev7uf07tf67tfb7sfh7rfm7qfs7ofx7ng37mg87kge7jgj7hgo7fgt7dgz7bh479h977he75hj72ho70ht6xhy6vi36si86pid6mii6jim6gir6div6aj066j463j95zjd5wjh5sjl5ojq5lju5hjy5dk159k555k950kd4wkg4skk4okn4jku4akx45l041l33wl63rl93mlb3hle3clh37lj32ll2xlo2s6y3t713y744277477a4b7d4g7h4k7k4o7n4s7r4w7v507y548258865c8a5g8e5j8i5n8m5r8r5u8v5x8z61946498679d6a9h6d9m6g9q6j9v6la06oa56raa6tae6vaj6yao70at72az74b476b978be79bj7bbo7cbu7ebz7fc47gca7hcf7jck7jcq7kcv7ld07md67mdb7ndh7ndm7nds7ndx7ne37ne87ned7nej7meo7meu7lez7lf47kfa7jff7ifl7hfq7gfv7fg07dg67cgb7agg79gl77gq75gv73h171h66zhb6xhf6uhk6shp6qhu6nhz6ki36ii86fid6cih69im66iq63iv5ziz5wj35tj75pjb5mjf5ijj5ejn5ajr57jv53jz4zk24vk64rk94mkd4ikg4ekj49kn45kq40kt3wkw3rky3nl13il43dl638l934lb2zld2u723k753o783t7b3x7k4a7n4e7r4i7u4m7y4q814u854y89528c568g598k5d8o5g8s5k8w5n905q945u995x9d609h639m669q689v6b9z6ea46ga96jad6lai6nan6qas6sax6ub26wb76xbc6zbh71bm72br74bw75c177c678cb79cg7acm7bcr7ccw7cd17dd77ddc7edh7edm7eds7edx7fe27ee87eed7eei7een7det7dey7cf37bf87afe79fj78fo77ft76fy75g373g872gd70gi6zgn6xgs6vgx6th26rh76phc6nhg6khl6ihq6fhu6dhz6ai367i864ic62ih5zil5wip5sit5piy5mj25ij65fja5bjd58jh54jl50jp4xjs4tjw4pjz4lk34hk64dk948kc44kf40ki3wkl3rko3nkr3ikt3ekw39kz34l130l32v7a3f7d3k7f3o7i3s7y4d814h844l884o8b4s8f4w8i4z8m538q568u5a8y5d925g965j9a5n9e5q9i5t9m5v9r5y9v619z64a466a869ad6bah6dam6far6iav6kb06mb56nba6pbe6rbj6tbo6ubt6vby6xc36yc86zcd70ci71cn72cs73cx74d274d775dd75di75dn76ds76dx76e276e776ec75eh75en74es74ex73f273f772fc71fh70fm6zfr6yfw6wg16vg66tgb6sgf6qgk6pgp6ngu6lgz6jh36hh86fhd6chh6ahm68hq65hu63hz60i35xi75uic5rig5oik5lio5iis5fiw5cj058j455j751jb4yjf4uji4rjm4njp4jjt4fjw4bjz47k243k53zk83vkb3rke3mkh3ikj3ekm39ko35kr30kt2wkv2rkx2ml02il22dl91ula1p7h3b7k3f7n3j7p3n7y3z81438b4f8h4m8l4q8o4t8s4w8w508z53935697599b5d9f5g9j5i9n5l9r5o9v5r9z5ta45wa85yac61ah63al65aq68au6aaz6cb36db86fbd6hbh6jbm6kbr6mbv6nc06oc56qca6rcf6sck6tcp6tct6ucy6vd36vd86wdd6wdi6xdn6xds6xdx6xe26xe76xec6xeh6wem6wer6vew6vf16uf56tfa6sff6rfk6qfp6pfu6ofy6mg36lg86kgd6igh6ggm6fgr6dgv6bh069h467h965hd62hh60hm5xhq5vhu5shy5qi35ni75kib5hif5eij5bim58iq55iu52iy4zj14vj54sj84ojc4ljf4hjj4djm4ajp46js42jv3yjy3uk13qk43mk63ik93dkc39ke35kh31kj2wkl2skn2nkp2jks2ekt2akv25kx20kz1wl01rl21ml31il51d7p367r3a7x3j7z3m823q853u883y8b428o4g8v4n8y4q924t954x99509d539g569k599o5b9s5e9w5ha05ja45ma85oac5rag5tal5vap5yat60ay62b765bb67bg69bk6abp6cbt6dby6fc26gc76hcc6icg6jcl6kcq6lcv6mcz6md46nd96nde6odj6odn6ods6odx6oe26oe76oeb6oeg6nel6neq6neu6mez6lf46lf96kfd6jfi6ifn6hfr6ffw6eg16dg56bga6age68gj66gn65gs63gw61h05zh55xh95vhd5shh5qhm5nhq5lhu5ihy5gi25di65ai957id54ih51il4yio4vis4siv4piz4lj24ij64fj94bjc48jf44ji40jl3wjo3tjr3pju3ljx3hjz3dk239k435k731k92wkb2skd2okg2kki2fkj2bkl26kn22kp1xkq1tkt1k7w327z36813a843e863h893l8c3p8f3t8u4a8x4d974n9b4q9e4t9i4w9m4z9p529t549x57a15aa55ca95fad5hah5jal5map5oat5qax5sb15ub65wbe5zbi61bn62br64bw65c066c567c969ce6aci6bcn6bcr6ccw6dd16ed56eda6fde6fdj6fdo6fds6gdx6ge26fe66feb6fef6fek6eep6eet6dey6df26cf76bfc6afg69fl68fp67fu66fy64g263g762gb60gg5ygk5xgo5vgs5tgx5rh15ph55nh95lhd5ihh5ghl5ehp5bht59hx56i053i450i84yib4vif4sij4pim4mip4iit4fiw4ciz49j245j542j93yjb3vje3rjh3njk3kjn3gjp3cjs38ju34jx30jz2wk12sk42ok62kk82gka2ckc27kd23kf1zkh1u812u842x863188358b398d3c8g3g9a4da250a955ad57ah59al5cap5eb15kb55mbl5sbq5ubu5vby5xc25yc75zcb60cg61ck62co63ct64cx64d265d666db66df66dj67do67ds67dx67e167e667ea66ef66ej66eo65es65ex64f163f563fa62fe61fj60fn5zfr5xfw5wg05vg45tg85sgc5qgh5pgl5ngp5lgt5jgx5hh15fh55dh95bhd59hg56hk54ho51hs4zhv4whz4ui24ri64oi94lid4iig4fij4cin49iq46it43iw3ziz3wj23tj53pja3ijd3fjg3bji37jl33jn30js2sju2ojw2kjy2gk02ck228k424k520aa4vax58b05ab45cb85ebg5hbk5jbo5kbs5mbx5nc15oc55qc95rcd5sch5tcm5ucq5ucu5vcy5wd35wd75xdb5xdg5ydk5ydo5ydt5ydx5ye15ye65yea5yee5yei5xen5xer5wev5wf05vf45uf85tfc5sfh5rfl5qfp5pft5ofx5ng15lg55kg95igd5hgh5fgl5dgp5bgt59gx58h155h553h851hc4zhg4xhj4uhn4shq4phu4nhx4ki14hi44fi74cia49ie46ih43ik40in3xiq3uit3qiv3njg2vjk2ojm2kjo2gjq2ca14eb151b453b854bc56bn5bbr5cbv5ebz5fc35gc75hcb5icf5jcj5kcn5lcr5mcw5nd05nd45od85odc5pdg5pdk5pdp5qdt5qdx5qe15qe55qe95ped5pei5pem5oeq5oeu5ney5mf25mf65lfa5kfe5jfi5ifm5hfq5gfu5efy5dg25cg65aga59ge57gi55gm54gp52gt50gx4yh04wh44uh74shb4phe4nhi4lhl4ihp4ghs4dhv4bhy48i145i543i840ib3xie3uig3rij3oim3lip3ia043a345a748b84vbc4xbf4ybn51bq53bu54by56c257c658c959cd5ach5bcl5ccp5dct5ecx5ed15fd55gd95gdd5gdh5hdl5hdp5hdt5hdx5he15he55he95hed5heh5gel5gep5fet5fex5ef15df55df95cfc5bfg5afk59fo58fs56fw55fz54g352g751gb4zgp4sha4ghd4ehg4chj49hn47hq44ht42hw3za93zac41bc4nbf4pbj4rbm4sbt4vc14ycc51cf52cj53cn54cr55cu55cy56d257d657da58de58dh58dl59dp59dt59dx59e159e459e858ec58eg58ek57eo57er56ev56ez55f354f754fa53fe52fi51fm50fp4yft4xfw4wg04vg44tg74sh847hb45he42hh40ah3uak3xbj4hce4tch4ucl4vcp4wcs4xcw4xd04yd34yd74zdb4zde50di50dm50dp50dt50dx50e050e450e850ec50ef50eq4yeu4yey4xf14wf54vf84vfc4ufu4ofx4ng44kh340h63yam3oap3qas3scu4ocx4pd14qd44qd84rdb4rdf4rdj4sdm4sdq4sdt4sdx4se04se44se74seb4see4rei4rel4rew4paw3laz3nb23pd24id64id94jdc4jdg4jdj4kdm4kdq4kdt4kdx4ke04ke34ke74kea4kee4jeh4jek4ieo4ier4heu4hgl3sgo3qgr3pgu3ngz3jh53eh73cha3ab93kbc3mbf3obh3pbk3rdg4bdk4cdt4cdx4ce04ce34ce64cea4ced4beg4bej4ben4aeq4aet49gk3kgp3ghc2xbr3me044e344e644e944ec43';
+/* ---------- навигация ---------- */
+function go(s){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==='s-'+s));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));hap();if(s==='credit')calc();if(s==='club')club();if(s==='dealers')drawMap('dMap',1)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+function openOv(id){$(id).classList.add('on');if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(backAll)}}
+function closeOv(id){$(id).classList.remove('on');if(tg&&tg.BackButton&&!document.querySelector('.ov.on,.sheet.on,.st.on'))tg.BackButton.hide()}
+function backAll(){const s=document.querySelector('.sheet.on');if(s)return closeSheet();if($('st').classList.contains('on'))return storyClose();const o=[...document.querySelectorAll('.ov.on')].pop();if(o)closeOv(o.id)}
+function sheet(h){$('shB').innerHTML='<div class="grab"></div>'+h;$('sheet').classList.add('on');if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(backAll)}}
+function closeSheet(){$('sheet').classList.remove('on')}
+function toast(t,ms){const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||3200)}
+/* ---------- дека: доводчик, пейджер, появление ---------- */
+const deck=$('s-home'),blks=[...deck.querySelectorAll('[data-b]')];$('pager').innerHTML=blks.map(()=>'<i></i>').join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){e.target.classList.add('vis');const i=blks.indexOf(e.target);[...$('pager').children].forEach((d,k)=>d.classList.toggle('on',k===i));hap('soft');if(i===2)heroPay()}}),{root:deck,threshold:[.55]});blks.forEach(b=>io.observe(b));
+/* ---------- пыль ---------- */
+(function(){const c=$('dust'),x=c.getContext('2d');let W,H,P=[];function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;P=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*devicePixelRatio,v:Math.random()*.4+.1,a:Math.random()*.5+.2}))}rs();addEventListener('resize',rs);
+(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.v*devicePixelRatio;p.y-=p.v*.3*devicePixelRatio;if(p.x>W)p.x=0;if(p.y<0)p.y=H;x.fillStyle='rgba(235,220,180,'+p.a+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})()})();
+/* ---------- кредит ---------- */
+const BK={vtb:{n:'ВТБ',r:9,min:0,max:7},sov:{n:'Совкомбанк',r:9.9,min:10,max:5}};let BANK='vtb',CM='adv',TICLS='suv';
+const pay=(price,dp,y,r,ti)=>{const s=Math.max(0,price*(1-dp/100)-(ti||0)),i=r/1200,n=y*12;return s<=0?0:s*i/(1-Math.pow(1+i,-n))};
+function roll(el,to){const from=Number(el.dataset.v||0);el.dataset.v=to;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=fm(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+const TIB={sed:2200000,cross:3000000,suv:4000000,pick:3500000};
+function tiEst(){const age=2026-+$('tiYr').value,km=+$('tiKm').value;return Math.round(TIB[TICLS]*Math.pow(.88,age)*Math.max(.5,1-km/600000)/10000)*10000}
+function calc(){const m=M.find(x=>x.id===CM),b=BK[BANK];$('cDp').min=b.min;if(+$('cDp').value<b.min)$('cDp').value=b.min;$('cY').max=b.max;if(+$('cY').value>b.max)$('cY').value=b.max;
+ const dp=+$('cDp').value,y=+$('cY').value,ti=$('tiOn').checked?+$('tiV').value:0;$('cName').textContent=m.n+', от '+fm(m.p)+' ₽';$('cDpL').textContent=dp+'%, '+fm(m.p*dp/100)+' ₽';$('cYL').textContent=y+' '+(y==1?'год':y<5?'года':'лет');
+ const base=pay(m.p,dp,y,b.r,0),v=pay(m.p,dp,y,b.r,ti);roll($('cPay'),v);const sv=$('cSave');sv.style.opacity=ti?1:0;sv.textContent='−'+fm(base-v)+' ₽ в месяц благодаря трейд-ин';if(ti){sv.style.transform='scale(1.08)';setTimeout(()=>sv.style.transform='',250)}
+ $('cBank').innerHTML=Object.keys(BK).map(k=>'<button class="'+(k===BANK?'on':'')+'" onclick="BANK=\''+k+'\';calc()">'+BK[k].n+' от '+String(BK[k].r).replace('.',',')+'%</button>').join('');
+ $('cModels').innerHTML=M.map(x=>'<button class="mchip '+(x.id===CM?'on':'')+'" onclick="CM=\''+x.id+'\';calc()"><img src="'+x.img+'" '+(x.ph?'style="object-fit:cover;border-radius:8px"':'')+'>'+x.n.replace('212 ','')+'</button>').join('');
+ $('tiYL').textContent=$('tiYr').value;$('tiKL').textContent=fm($('tiKm').value)+' км';$('tiVL').textContent=fm($('tiV').value)+' ₽';
+ $('tiCls').innerHTML=[['sed','Седан'],['cross','Кроссовер'],['suv','Внедорожник'],['pick','Пикап']].map(c=>'<button class="'+(c[0]===TICLS?'on':'')+'" onclick="TICLS=\''+c[0]+'\';$(\'tiV\').value=tiEst();calc()">'+c[1]+'</button>').join('')}
+['cDp','cY','tiV'].forEach(i=>$(i).oninput=()=>{hap('soft');calc()});['tiYr','tiKm'].forEach(i=>$(i).oninput=()=>{$('tiV').value=tiEst();calc()});
+$('tiOn').onchange=()=>{$('tiBox').style.display=$('tiOn').checked?'block':'none';if($('tiOn').checked)$('tiV').value=tiEst();hap('medium');calc()};
+function heroPay(){const e=$('hPay'),s=$('hSave');e.dataset.v=pay(4399000,20,7,9,0);e.textContent=fm(e.dataset.v);setTimeout(()=>{const v=pay(4399000,20,7,9,1500000);roll(e,v);s.textContent='−'+fm(pay(4399000,20,7,9,0)-v)+' ₽ с трейд-ин';s.style.transform='scale(1.1)';setTimeout(()=>s.style.transform='',300)},900)}
+$('hMo').textContent=fm(pay(4399000,20,7,9,0));
+/* ---------- наклон и палец ---------- */
+let TILT={x:0,y:0},DRAG=null;
+function applyTilt(){const rx=Math.max(-14,Math.min(14,TILT.x)),ry=Math.max(-34,Math.min(34,TILT.y));document.querySelectorAll('.car').forEach(c=>c.style.transform='rotateY('+ry+'deg) rotateX('+(-rx*.4)+'deg)');document.querySelectorAll('.card').forEach(c=>{c.style.transform='rotateY('+(ry*.5)+'deg) rotateX('+(-rx*.6)+'deg)';c.style.setProperty('--sx',(ry*3)+'%')});if(S.mode==='offroad'&&S.gyro)offroadSet(Math.abs(TILT.x*1.6))}
+function onOri(e){if(DRAG)return;TILT.x=(e.beta||0)-40;TILT.y=(e.gamma||0)*1.2;applyTilt()}
+function enableGyro(cb){const go=()=>{addEventListener('deviceorientation',onOri);S.gyro=1;cb&&cb()};if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go();else toast('Наклон выключен — ведите пальцем')}).catch(()=>toast('Наклон недоступен — ведите пальцем'))}else go()}
+document.addEventListener('pointerdown',e=>{const st=e.target.closest('.stage,.card');if(!st)return;DRAG={x:e.clientX,y:e.clientY,tx:TILT.x,ty:TILT.y}},{passive:true});
+document.addEventListener('pointermove',e=>{if(!DRAG)return;TILT.y=DRAG.ty+(e.clientX-DRAG.x)/4;TILT.x=DRAG.tx-(e.clientY-DRAG.y)/8;applyTilt()},{passive:true});
+document.addEventListener('pointerup',()=>{DRAG=null},{passive:true});
+document.addEventListener('click',function once(){if(!S.gyro&&!(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission))enableGyro()},{once:true});
+/* ---------- цвет ---------- */
+function setColor(car,k){const a=car.querySelector('.a'),b=car.querySelector('.b');b.src='col_'+k+'.webp';b.onload=()=>{b.style.opacity=1;setTimeout(()=>{a.src=b.src;b.style.opacity=0},460)};hap('medium')}
+function colorDots(el,car,cur){el.innerHTML=COLS.map(c=>'<button title="'+c[2]+'" style="background:'+c[1]+'" class="'+(c[0]===cur?'on':'')+'" data-k="'+c[0]+'"></button>').join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setColor(car,b.dataset.k);if(el.id==='sDots')$('sColName').textContent=b.title}}
+colorDots($('hDots'),$('hCar'),'cernyj');
+/* ---------- студия ---------- */
+const S={m:null,mode:'',gyro:0};
+function studio(id,mode){const m=M.find(x=>x.id===id);S.m=m;$('sName').textContent='BAW '+m.n;$('sSub').textContent=m.t+', от '+fm(m.p)+' ₽';const a=$('sCar').querySelector('.a');a.src=m.img;a.style.borderRadius=m.ph?'14px':'';$('sCar').querySelector('.b').style.opacity=0;
+ const md=[];if(m.cols)md.push(['color','Цвет']);md.push(['turn','Вращение']);if(m.dim){md.push(['offroad','Проедет ли']);md.push(['garage','В мой гараж'])}md.push(['pay','Платёж']);
+ $('sModes').innerHTML=md.map(x=>'<button data-m="'+x[0]+'">'+x[1]+'</button>').join('');$('sModes').onclick=e=>{const b=e.target.closest('button');if(b)sMode(b.dataset.m)};
+ openOv('studio');sMode(mode&&md.some(x=>x[0]===mode)?mode:md[0][0])}
+function floats(L){$('sFloats').innerHTML=L.map((f,i)=>'<div class="float" style="'+['left:3%;top:4%','right:3%;top:4%','left:50%;transform:translateX(-50%);bottom:0'][i]+'"><b>'+f[0]+'</b>'+f[1]+'</div>').join('')}
+function sMode(md){S.mode=md;hap();document.querySelectorAll('#sModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===md));const m=S.m,P=$('sPanel');$('slope').style.display=md==='offroad'?'block':'none';$('sCar').style.transformOrigin='50% 80%';
+ if(md!=='offroad'){$('sCar').style.translate='';$('slopeG').setAttribute('transform','')}
+ if(md==='color'){floats(m.f);P.innerHTML='<div class="dots" id="sDots" style="margin-top:12px"></div><p class="mut" style="text-align:center;margin-top:8px" id="sColName">Чёрный</p><p class="note" style="text-align:center">8 цветов, 3 под заказ</p>';colorDots($('sDots'),$('sCar'),'cernyj')}
+ else if(md==='turn'){floats(m.f);P.innerHTML='<div class="box"><b>Ведите пальцем или наклоните телефон</b><p class="mut" style="margin-top:6px">Машина поворачивается за вами, цифры вокруг неё</p><button class="cta gh" style="margin-top:12px" onclick="enableGyro(()=>toast(\'Наклон включён — поверните телефон\'))">Включить наклон</button><p class="note"><span class="pm">технология</span> Полные 360° — после съёмки машины на поворотном круге в салоне, 36 кадров. Эти же кадры — готовый контент для Reels.</p></div>'}
+ else if(md==='offroad'){const d=m.dim;floats([[d.C+' мм','просвет'],[String(d.A).replace('.',',')+'°','угол въезда'],['4×4','понижающая']]);P.innerHTML='<div class="box" style="text-align:center"><div class="big"><span id="angV">0</span>°</div><div class="verdict ok" id="angT" style="margin-top:6px">Проедет</div><input type="range" id="ang" min="0" max="50" value="0" style="margin-top:12px"><button class="cta gh" style="margin-top:10px" onclick="enableGyro(()=>toast(\'Наклоняйте телефон — машина наклонится так же\'))">Наклонять телефоном</button><p class="note">Угол въезда 212 Adventurer — 40,3°. Двигайте ползунок или наклоните телефон</p></div>';$('ang').oninput=e=>offroadSet(+e.target.value);offroadSet(0)}
+ else if(md==='garage'){const d=m.dim;floats([[fm(d.L)+' мм','длина'],[fm(d.W)+' мм','ширина'],[fm(d.H)+' мм','высота']]);const G=LS.g('gar',{L:5500,W:2600,H:2200});P.innerHTML='<div class="box"><svg id="gSvg" viewBox="0 0 340 150" style="width:100%"></svg><div class="verdict" id="gV" style="margin-top:8px"></div><p class="mut" id="gT"></p>'+[['L','Длина гаража',4000,8000],['W','Ширина',2000,4500],['H','Высота ворот',1800,3000]].map(x=>'<label class="l">'+x[1]+'<b id="g'+x[0]+'L"></b></label><input type="range" id="g'+x[0]+'" min="'+x[2]+'" max="'+x[3]+'" step="10" value="'+G[x[0]]+'">').join('')+'</div>';['L','W','H'].forEach(k=>$('g'+k).oninput=garage);garage()}
+ else if(md==='pay'){floats([['от '+fm(m.p)+' ₽','цена'],['от 9%','ВТБ'],['0%','взнос от']]);P.innerHTML='<div class="box"><div class="mut">7 лет, взнос 20%, ВТБ</div><div class="big" style="margin-top:6px">'+fm(pay(m.p,20,7,9,0))+' <small>₽ в месяц</small></div><button class="cta gh" style="margin-top:12px" onclick="CM=\''+m.id+'\';closeOv(\'studio\');go(\'credit\')">Посчитать с моей машиной в зачёт</button></div>'}}
+function offroadSet(a){a=Math.max(0,Math.min(50,Math.round(a)));const v=$('angV');if(!v)return;v.textContent=a;const ok=a<=40.3;$('angT').textContent=ok?(a>30?'Проедет, на пределе':'Проедет'):'Слишком круто';$('angT').className='verdict '+(ok?'ok':'no');if($('ang')&&+$('ang').value!==a)$('ang').value=a;
+ $('slopeG').setAttribute('transform','rotate('+(-a)+' 200 196)');$('sCar').style.transform='rotate('+(-a)+'deg)';if(!S.gyro&&a%5===0)hap('soft')}
+function garage(){const d=S.m.dim,G={L:+$('gL').value,W:+$('gW').value,H:+$('gH').value};LS.s('gar',G);['L','W','H'].forEach(k=>$('g'+k+'L').textContent=fm(G[k])+' мм');
+ const mL=G.L-d.L,mW=G.W-d.W,mH=G.H-d.H,ok=mL>=300&&mW>=600&&mH>=50;$('gV').textContent=ok?'Поместится':'Тесно';$('gV').className='verdict '+(ok?'ok':'no');
+ $('gT').textContent='Запас по длине '+fm(mL)+' мм, по ширине '+fm(mW)+' мм (чтобы открыть двери, нужно от 600), по высоте '+fm(mH)+' мм';
+ const sc=300/Math.max(G.L,d.L),gw=G.L*sc,gh=G.W*sc,cw=d.L*sc,ch=d.W*sc,ox=(340-gw)/2,oy=(150-gh)/2;
+ $('gSvg').innerHTML='<rect x="'+ox+'" y="'+oy+'" width="'+gw+'" height="'+gh+'" fill="none" stroke="'+(ok?'#cdef3e':'#ff8a5c')+'" stroke-width="2" stroke-dasharray="6 4" rx="4"/><rect x="'+(170-cw/2)+'" y="'+(75-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="10" fill="#2a312c" stroke="#f3f5f2" stroke-width="1.5"/><text x="170" y="80" text-anchor="middle" fill="#f3f5f2" font-size="11" font-weight="700" font-family="Montserrat">212</text>';hap('soft')}
+/* ---------- модели ---------- */
+$('mGrid').innerHTML=M.map(m=>'<div class="mc" onclick="studio(\''+m.id+'\')"><div class="im"><img src="'+m.img+'" class="'+(m.ph?'ph':'')+'"></div><div class="b"><h3>'+m.n+'</h3><div class="p">от '+fm(m.p)+' ₽</div><div class="m">от '+fm(pay(m.p,20,7,9,0))+' ₽/мес</div></div></div>').join('');
+/* ---------- сторис ---------- */
+$('hRings').innerHTML=R.map((r,i)=>'<div class="ring" onclick="storyOpen('+i+')"><div class="r"><i style="background-image:url('+r[4]+')"></i></div>'+r[1].split(' ')[0]+'</div>').join('');
+let SI=0,ST=null;
+function storyOpen(i){SI=i;$('st').classList.add('on');if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(backAll)}storyDraw()}
+function storyDraw(){const r=R[SI];$('stN').textContent=r[1];$('stM').textContent=r[2]+', '+r[3];$('stF').src='https://t.me/bawofficialru/'+r[0]+'?embed=1&mode=tme&dark=1';
+ $('stBars').innerHTML=R.map((x,k)=>'<i><b style="width:'+(k<SI?100:0)+'%"></b></i>').join('');clearTimeout(ST);const b=$('stBars').children[SI].firstChild;b.style.transition='none';b.style.width='0';requestAnimationFrame(()=>{b.style.transition='width 20s linear';b.style.width='100%'});ST=setTimeout(()=>storyGo(1),20000);hap()}
+function storyGo(d){SI+=d;if(SI<0)SI=0;if(SI>=R.length)return storyClose();storyDraw()}
+function storyClose(){clearTimeout(ST);$('st').classList.remove('on');$('stF').src='about:blank'}
+(function(){let y0=null;$('st').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});$('st').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)storyClose();y0=null},{passive:true})})();
+/* ---------- карта ---------- */
+const PTS=[];for(let i=0;i<DOTS.length;i+=4)PTS.push([parseInt(DOTS.substr(i,2),36),parseInt(DOTS.substr(i+2,2),36)]);
+function drawMap(el,big){const E=$(el);if(E.dataset.d)return;E.dataset.d=1;let s='<svg viewBox="95 40 790 395">';PTS.forEach(p=>{s+='<circle class="d" cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" style="animation-delay:'+((p[0]-100)*2.2|0)+'ms"/>'});
+ DL.forEach((d,i)=>{s+='<g onclick="dealerPick('+i+')" style="cursor:pointer">'+(d.soon?'':'<circle class="pin" cx="'+d.x+'" cy="'+d.y+'" r="6" fill="none" stroke="#cdef3e" stroke-width="2" style="animation-delay:'+(i*.35)+'s"/>')+'<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(d.soon?5:6)+'" fill="'+(d.soon?'#6b736d':'#cdef3e')+'" stroke="#0b0d0c" stroke-width="2"/>'+(big?'<text x="'+(d.x+(d.lx||10))+'" y="'+(d.y+(d.ly||-10))+'" text-anchor="'+(d.la||'start')+'" fill="#f3f5f2" font-size="15" font-weight="700" font-family="Montserrat">'+d.c.split(' ')[0]+(d.soon?' · скоро':'')+'</text>':'')+'</g>'});E.innerHTML=s+'</svg>'}
+drawMap('hMap',0);
+function dlHtml(near){return DL.map((d,i)=>'<div class="dl '+(near===i?'near':'')+'" id="dl'+i+'"><div class="n">'+(i+1)+'</div><div style="flex:1"><h4>'+d.c+'</h4><p>'+(d.soon?'Скоро открытие':d.n+(d.k?', '+d.k:'')+' — '+d.a)+'</p>'+(d.soon?'':'<div class="ac"><a class="lime" href="tel:'+d.t.replace(/\D/g,'')+'">'+d.t+'</a><a href="https://yandex.ru/maps/?text='+encodeURIComponent(d.c+' '+d.a)+'" target="_blank">Маршрут</a></div>')+(d.dist?'<p style="margin-top:6px;color:var(--lime);font-weight:700">'+d.dist+'</p>':'')+'</div></div>').join('')}
+$('dList').innerHTML=dlHtml(-1);
+function dealerPick(i){go('dealers');setTimeout(()=>{const e=$('dl'+i);e&&e.scrollIntoView({behavior:'smooth',block:'center'});$('dList').innerHTML=dlHtml(i)},60)}
+function nearest(){if(!navigator.geolocation)return toast('Геолокация недоступна');navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,hv=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+ let bi=-1,bd=1e9;DL.forEach((d,i)=>{const k=hv(la,lo,d.lat,d.lon);d.dist='≈ '+fm(k)+' км от вас';if(!d.soon&&k<bd){bd=k;bi=i}});$('dNear').textContent='Ближайший салон — '+DL[bi].c+', '+fm(bd)+' км';$('dList').innerHTML=dlHtml(bi);hap('medium')},()=>toast('Разрешите геолокацию, чтобы найти ближайший салон'),{timeout:8000})}
+/* ---------- клубная карта ---------- */
+let CT='card';const CARD=()=>LS.g('card',null);
+function cardHtml(c){c=c||{no:'BAW · 0000 · 0212',name:'Ваше имя',car:'212 Adventurer RUS'};return '<div class="card"><div class="cl1"><b>BAW</b><small>OFFICIAL RUSSIA</small></div><div class="club">OWNERS CLUB</div><div class="chipc"></div><div class="stripe"></div><div class="shine"></div><div class="no">'+c.no+'</div><div class="nm">'+c.car+'<b>'+c.name+'</b></div></div>'}
+$('hCard').innerHTML=cardHtml(CARD());
+document.querySelectorAll('#clTabs button').forEach(b=>b.onclick=()=>{CT=b.dataset.t;document.querySelectorAll('#clTabs button').forEach(x=>x.classList.toggle('on',x===b));hap();club()});
+function refLink(c){return location.origin+location.pathname+'?ref='+encodeURIComponent(c.no.replace(/\s|·/g,''))+'&n='+encodeURIComponent(c.name.split(' ')[0])}
+function club(){const c=CARD(),B=$('clBody');
+ if(CT==='card'){B.innerHTML=cardHtml(c)+(c?'<div style="padding:8px 18px"><div class="box" style="margin:6px 0"><b>Привилегии владельца</b><p class="mut" style="margin-top:6px">Приоритетный сервис, клубные выезды, подарок за каждого друга, который купит BAW по вашей карте</p></div><button class="cta" onclick="CT=\'qr\';club()">Пригласить друга</button></div>':'<div style="padding:8px 18px"><button class="cta" onclick="getCard()">Получить карту</button><p class="note" style="text-align:center">Для владельцев BAW. Номер карты приходит сразу</p></div>')}
+ else if(CT==='vc'){B.innerHTML='<div class="box"><div class="h2 lm" style="font-size:18px">BAW Official Russia</div><p class="mut">Официальный дистрибьютор</p>'+[['Горячая линия','8 (924) 445-55-45','tel:+79244455545'],['Бесплатно по России','8 (800) 550-84-63','tel:88005508463'],['Отдел продаж','+7 (936) 121-22-12','tel:+79361212212'],['Почта','info@bawofficial.ru','mailto:info@bawofficial.ru'],['Сайт','bawofficial.ru','https://bawofficial.ru'],['Telegram','@bawofficialru','https://t.me/bawofficialru']].map(x=>'<a class="dl" href="'+x[2]+'" style="display:flex"><div style="flex:1"><p>'+x[0]+'</p><h4>'+x[1]+'</h4></div><span style="color:var(--lime)">↗</span></a>').join('')+'</div><div style="padding:0 18px"><button class="cta" onclick="vcf()">Сохранить в контакты</button><button class="cta gh" style="margin-top:8px" onclick="shareRef()">Поделиться</button></div>'}
+ else{if(!c){B.innerHTML='<div class="box" style="text-align:center"><p class="mut">QR для друзей появится после получения карты</p><button class="cta" style="margin-top:12px" onclick="getCard()">Получить карту</button></div>';return}
+  const u=refLink(c);let q='';try{const g=qrcode(0,'M');g.addData(u);g.make();q=g.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){q='<p style="color:#000">QR</p>'}
+  B.innerHTML='<div class="qrw">'+q+'</div><p class="mut" style="text-align:center;padding:0 24px">Друг наводит камеру — открывается это приложение с вашим именем. Записался на тест-драйв — заявка придёт с пометкой «по рекомендации», карта '+c.no+'</p><div style="padding:12px 18px"><button class="cta" onclick="shareRef()">Отправить ссылку другу</button></div>'}}
+function getCard(){sheet('<div style="padding:0 18px"><div class="h2 lm" style="font-size:20px">Клубная карта</div><div class="f"><div class="l2">Имя и фамилия</div><input id="kN" placeholder="Алексей Смирнов"><div class="l2">Телефон</div><input id="kP" type="tel" placeholder="+7 900 000-00-00"><div class="l2">Ваш BAW</div><select id="kM">'+M.map(m=>'<option>'+m.n+'</option>').join('')+'</select></div><button class="cta" style="margin-top:16px" onclick="cardMake()">Выпустить карту</button></div>')}
+function cardMake(){const n=$('kN').value.trim()||'Владелец BAW',no='BAW · '+String(1000+Math.floor(Math.random()*9000))+' · 0212';LS.s('card',{no,name:n,car:$('kM').value});closeSheet();hap('heavy');$('hCard').innerHTML=cardHtml(CARD());CT='card';club();toast('Карта '+no+' готова — поверните телефон')}
+function vcf(){const c=CARD(),v=['BEGIN:VCARD','VERSION:3.0','N:Official Russia;BAW;;;','FN:BAW Official Russia','ORG:BAW Official Russia','TEL;TYPE=WORK,VOICE:+79244455545','TEL;TYPE=WORK:88005508463','TEL;TYPE=CELL:+79361212212','EMAIL:info@bawofficial.ru','URL:https://bawofficial.ru','NOTE:'+(c?'Клубная карта '+c.no:'Официальный дистрибьютор BAW в России'),'END:VCARD'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='BAW Official.vcf';document.body.appendChild(a);a.click();a.remove();hap('medium');toast('Визитка сохраняется в контакты')}
+function shareRef(){const c=CARD(),u=c?refLink(c):location.href.split('?')[0],t=c?c.name.split(' ')[0]+' приглашает на тест-драйв BAW':'BAW Official Russia';if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('Ссылка скопирована')}}
+/* ---------- рекомендация ---------- */
+const QS=new URLSearchParams(location.search);if(QS.get('ref')){try{sessionStorage.setItem('baw_ref',JSON.stringify({no:QS.get('ref'),n:QS.get('n')||''}))}catch(e){}}
+const REF=(()=>{try{return JSON.parse(sessionStorage.getItem('baw_ref'))}catch(e){return null}})();
+if(REF){const b=$('refBar');b.innerHTML='Вас пригласил'+(REF.n?' '+REF.n:'')+', владелец BAW — тест-драйв с приоритетом <a onclick="lead(\'Тест-драйв\')" style="text-decoration:underline;margin-left:6px">Записаться</a>';b.classList.add('on');setTimeout(()=>b.classList.remove('on'),9000)}
+/* ---------- заявка ---------- */
+function lead(kind,model){const ref=REF?'<span class="tag rf">по рекомендации'+(REF.n?' — '+REF.n:'')+', карта '+REF.no+'</span>':'';
+ sheet('<div style="padding:0 18px"><div class="h2 lm" style="font-size:20px">'+({'Кредит':'Одобрение кредита','Звонок':'Обратный звонок'}[kind]||'Тест-драйв')+'</div><p class="mut">Менеджер перезвонит за 15 минут</p>'+ref+'<div class="f"><div class="l2">Имя</div><input id="fN" value="'+(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.first_name:'')+'"><div class="l2">Телефон</div><input id="fP" type="tel" inputmode="tel" placeholder="+7 900 000-00-00"><div class="l2">Модель</div><select id="fM">'+M.map(m=>'<option'+(model===m.n?' selected':'')+'>'+m.n+'</option>').join('')+'</select><div class="l2">Ближайший салон</div><select id="fC">'+DL.filter(d=>!d.soon).map(d=>'<option>'+d.c+'</option>').join('')+'</select></div><button class="cta" style="margin-top:16px" onclick="leadSend(\''+kind+'\')">Отправить заявку</button></div>')}
+function leadSend(kind){const p=$('fP').value.replace(/\D/g,'');if(p.length<10){$('fP').style.borderColor='#ff6b5a';$('fP').focus();hap('heavy');return}
+ const L=LS.g('leads',[]),no=1000+L.length+Math.floor(Math.random()*90);L.unshift({no,kind,n:$('fN').value||'Без имени',m:$('fM').value,c:$('fC').value,t:Date.now(),st:0,ref:REF||null});LS.s('leads',L);hap('heavy');
+ $('shB').innerHTML='<div class="grab"></div><div style="padding:16px 18px;text-align:center"><div style="width:68px;height:68px;border-radius:50%;background:rgba(205,239,62,.14);margin:0 auto;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#cdef3e" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg></div><div class="h2 lm" style="margin-top:12px;font-size:20px">Заявка №'+no+' принята</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут</p>'+(REF?'<span class="tag rf">по рекомендации, карта '+REF.no+'</span>':'')+'<div class="box" style="margin:16px 0;text-align:left"><p>1. Заявка сразу в CRM отдела продаж</p><p>2. Уведомление менеджеру в рабочий чат</p><p>3. 15 минут без звонка — напоминание руководителю</p><p>4. Раз в месяц — отчёт, сколько продаж дало приложение и рекомендации</p></div><button class="cta" onclick="closeSheet();mgrOpen()">Как это видит отдел продаж</button><button class="cta gh" style="margin-top:8px" onclick="closeSheet()">Готово</button></div>'}
+/* ---------- отдел продаж ---------- */
+const SAMPLE=[{no:'пример',kind:'Тест-драйв',n:'Игорь',m:'212 Adventurer RUS',c:'Хабаровск',t:Date.now()-11*60e3,st:0,ref:{no:'BAW·4821·0212',n:'Алексей'}},{no:'пример',kind:'Кредит',n:'Марина',m:'MPV минивэн',c:'Благовещенск',t:Date.now()-40*60e3,st:1},{no:'пример',kind:'Консультант',n:'Сергей',m:'212 Pickup',c:'Якутск',t:Date.now()-3*36e5,st:3,ref:{no:'BAW·1907·0212',n:'Дмитрий'}}];
+const STS=['Новая','Позвонили','Тест-драйв','Продажа'];
+function mgrOpen(){openOv('mgr');mgrDraw()}
+function mgrDraw(){const L=LS.g('leads',[]).concat(SAMPLE),ag=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+' мин назад':Math.round(m/60)+' ч назад'};
+ $('mgrK').innerHTML='<div><b>'+L.length+'</b><span>заявок из приложения</span></div><div><b>'+L.filter(x=>x.ref).length+'</b><span>по рекомендациям</span></div><div><b>'+L.filter(x=>x.ref&&x.st===3).length+'</b><span>продаж по картам</span></div>';
+ $('mgrL').innerHTML=L.map((x,i)=>{const mn=(Date.now()-x.t)/6e4,tm=x.st?'':mn>=15?'<span class="tm r">пора звонить</span>':mn>=10?'<span class="tm w">'+Math.round(15-mn)+' мин до напоминания</span>':'<span class="tm">'+Math.round(15-mn)+' мин на звонок</span>';
+  return '<div class="ld"><div class="t"><span>№'+x.no+', '+ag(x.t)+'</span>'+tm+'</div><h4>'+x.n+' — '+x.m+'</h4><p>'+x.c+'</p><span class="tag">'+x.kind+'</span>'+(x.ref?'<span class="tag rf">по рекомендации '+x.ref.n+', карта '+x.ref.no+'</span>':'')+'<div class="st9">'+STS.map((s,k)=>'<button class="'+(x.st===k?'on':'')+'" onclick="mgrSt('+i+','+k+')">'+s+'</button>').join('')+'</div></div>'}).join('')}
+function mgrSt(i,k){const L=LS.g('leads',[]);if(i<L.length){L[i].st=k;LS.s('leads',L)}else SAMPLE[i-L.length].st=k;hap();mgrDraw()}
+/* ---------- консультант ---------- */
+const QCH=['Сколько стоит Adventurer?','Какой платёж в кредит?','Что в наличии?','Где ближайший салон?','Записаться на тест-драйв'];
+let ASKED=0,VOICE=0;
+function chatOpen(){openOv('chat');if(!$('msgs').children.length)bot('Здравствуйте! Я консультант BAW. Спросите про модели, цены, кредит, трейд-ин или салоны — отвечу сразу');$('qch').innerHTML=QCH.map(q=>'<button onclick="ask(\''+q+'\')">'+q+'</button>').join('')}
+function addMsg(t,u){const d=document.createElement('div');d.className='mg '+(u?'u':'a');d.innerHTML=t;$('msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
+function bot(t){setTimeout(()=>{addMsg(t);hap('soft');if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},450)}
+function ask(q){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').value='';addMsg(t,1);ASKED++;const l=t.toLowerCase(),m=M.find(x=>l.indexOf(x.n.toLowerCase().replace('212 ','').split(' ')[0])!==-1)||(/adventur|адвенч|212/.test(l)?M[0]:null);
+ const ph=t.replace(/\D/g,'');if(ph.length>=10){const L=LS.g('leads',[]);L.unshift({no:1000+L.length,kind:'Консультант',n:'Из чата',m:(m||M[0]).n,c:'—',t:Date.now(),st:0,ref:REF||null});LS.s('leads',L);return bot('✓ Заявка в CRM принята. Менеджер перезвонит в течение 15 минут'+(REF?', с пометкой «по рекомендации»':''))}
+ let a;if(/цен|стоит|стоимост|сколько/.test(l)&&!/плат|кредит/.test(l))a=m?'BAW '+m.n+' — от '+fm(m.p)+' ₽. В кредит от '+fm(pay(m.p,20,7,9,0))+' ₽ в месяц':'Цены от 2 700 000 ₽ (MPV) до 5 590 000 ₽ (Changfeng). Какая модель интересует?';
+ else if(/кредит|плат|рассроч|ипотек/.test(l))a='ВТБ от 9%, взнос от 0%, до 7 лет. Совкомбанк от 9,9%. '+(m?m.n+' — около '+fm(pay(m.p,20,7,9,0))+' ₽ в месяц при взносе 20%':'Например, Adventurer — около '+fm(pay(4399000,20,7,9,0))+' ₽ в месяц')+'. Решение за 15–30 минут';
+ else if(/налич/.test(l))a='Adventurer, Diesel, Changfeng, Gaodi, Pickup, MPV и грузовик — в наличии. Точное наличие в вашем городе уточнит менеджер — оставьте номер';
+ else if(/салон|дилер|где|адрес|город/.test(l))a='Салоны — Благовещенск, Якутск, Хабаровск, Артём (Владивосток), Магадан, скоро Москва. <a onclick="closeOv(\'chat\');go(\'dealers\');nearest()" style="color:var(--lime);font-weight:700">Найти ближайший →</a>';
+ else if(/трейд|сдать|зачёт|зачет/.test(l))a='Оцениваем вашу машину, сумма идёт в зачёт, уезжаете на новом BAW в тот же день. <a onclick="closeOv(\'chat\');go(\'credit\')" style="color:var(--lime);font-weight:700">Посчитать платёж →</a>';
+ else if(/гаранти/.test(l))a='Гарантия 5 лет или 150 000 км';
+ else if(/просвет|клиренс|проход|бездорож|угол/.test(l))a='212 Adventurer — просвет 235 мм, угол въезда 40,3°. <a onclick="closeOv(\'chat\');studio(\'adv\',\'offroad\')" style="color:var(--lime);font-weight:700">Проверить наклоном телефона →</a>';
+ else if(/тест|драйв|запис/.test(l)){a='Отлично! Напишите номер телефона — менеджер перезвонит за 15 минут и подберёт время'}
+ else a='Уточню у менеджера. Оставьте номер — перезвоним в течение 15 минут';
+ if(ASKED===2&&!/номер/.test(a))a+='<br><br>Хотите, менеджер перезвонит? Напишите номер телефона';bot(a)}
+let REC=null;function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Голос в этом браузере недоступен — напишите текстом');if(REC){REC.stop();return}
+ REC=new SR();REC.lang='ru-RU';REC.interimResults=false;$('mic').classList.add('rec');REC.onresult=e=>{VOICE=1;ask(e.results[0][0].transcript)};REC.onend=()=>{$('mic').classList.remove('rec');REC=null};REC.onerror=()=>toast('Не расслышал — попробуйте ещё раз');REC.start();hap('medium')}
+calc();blks[0].classList.add('vis');
 </script>
 </body>
 </html>
