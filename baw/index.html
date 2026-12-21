@@ -430,6 +430,7 @@ html:not(.rdy) .scr{visibility:hidden}
 #cModels{overflow:hidden!important;display:block!important;margin:0 -18px;padding:0!important;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}#cModels .mq{gap:6px;padding:2px 0}#cModels.ps .mq{animation-play-state:paused}
 #cModels .mchip img{width:78px!important;height:30px;object-fit:contain}
 .nav{background:#0b0d0c!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hv{height:52%!important;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.hs{background:linear-gradient(180deg,#0b0d0c,rgba(11,13,12,.05) 14%,rgba(11,13,12,0) 30%,rgba(11,13,12,.6) 44%,#0b0d0c 54%)!important}.hero{background:#0b0d0c!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -847,7 +848,7 @@ function bgFor(u){const v=$('hVid');if(!v||!SEG[u]||SEGK===u)return;const first=
 let POD=[],PODK=-1,PODSW=LS.g('podsw',0);
 function podSet(k){const x=POD[k];if(!x)return;if(k>0&&!PODSW&&!window.PEEK){PODSW=1;LS.s('podsw',1)}[...$('qAll').querySelectorAll('.pdi')].forEach((e,j)=>e.classList.toggle('on',j===k));if(PODK!==k){PODK=k;hap('soft')}podTop();
  const rv=RVM&&x.m.id===RVM.m.id;$('pdL').innerHTML=(rv?'<span class="rvt">после отзыва '+RVM.who.split(' ')[0]+'</span>':(k===0?'<span class="rvt">вам подходит</span>':'<span class="rvt" style="color:var(--mut)">'+(x.ok?'в бюджете':'чуть выше бюджета')+'</span>'))+'<b>BAW '+x.m.n+'</b> <span class="lime2">'+fm(mo(x.m))+' ₽/мес</span>'}
-function podTop(){const e=$('pdTop');if(e)e.innerHTML='<span>Листайте — ещё '+(POD.length-1)+' '+(POD.length-1>4?'моделей':'модели')+' <i>→</i></span><span>'+(PODK+1)+' из '+POD.length+'</span>'}
+function podTop(){const e=$('pdTop');if(e)e.innerHTML='<span>Все модели? Листай <i>→</i></span><span>'+(PODK+1)+' из '+POD.length+'</span>'}
 function podScroll(){const P=$('qAll'),c=P.scrollLeft+P.clientWidth/2;let best=0,bd=1e9;P.querySelectorAll('.pdi').forEach((e,j)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=j}});podSet(best)}
 function quiz(){const B=+$('qB').value;$('qBv').textContent=B>=150000?'больше 150 000 ₽':'до '+fm(B)+' ₽';
  const sc=M.map(m=>{let s=0;QU.forEach(u=>s+=(FIT[m.id]||{})[u]||0);const ok=mo(m)<=B;return{m,s:s+(ok?2:-4),ok}}).sort((a,b)=>b.s-a.s||a.m.p-b.m.p);
