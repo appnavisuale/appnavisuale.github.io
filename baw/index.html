@@ -408,7 +408,7 @@ background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%
 .ld h4{font-size:15px;margin-top:4px}.ld p{font-size:12.5px;color:var(--mut)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:20px;background:rgba(205,239,62,.12);color:var(--lime);margin:6px 4px 0 0}
 .tag.rf{background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c}
-.tm{font-weight:800}.tm.w{color:#ffb35c}.tm.r{color:#ff6b5a}
+.tm{font-weight:800}.tm.w{color:var(--lime)}.tm.r{color:#fff}
 .st9{display:flex;gap:6px;margin-top:10px}.st9 button{flex:1;font-size:11.5px;font-weight:700;padding:8px 4px;border-radius:10px;border:1px solid var(--line)}.st9 button.on{background:var(--lime);color:#0b0d0c;border-color:var(--lime)}
 .ref{position:fixed;left:0;right:0;top:0;z-index:40;max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c;font-size:13px;font-weight:700;display:none}
 .ref.on{display:block}
@@ -913,6 +913,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .fab2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bottom:calc(14px + var(--sab))}
 .bgv9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease}.bgv9.on9{opacity:1}
+
+/* «Так видит отдел продаж» — список листается до конца, ровные плитки */
+#mgr .ovb{overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;display:block!important}
+#mgrK{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}#mgrK>div{padding:12px 12px!important;min-height:0!important}#mgrK b{font-size:26px!important;line-height:1.1;display:block}#mgrK span{font-size:11.5px!important;line-height:1.3;display:block;margin-top:4px;color:var(--mut)}
+#mgr .st9{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}#mgr .st9 button{white-space:nowrap;font-size:11.5px!important;padding:0 4px!important;height:40px;min-height:0!important;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -1238,7 +1243,7 @@ const SAMPLE=[{no:'пример',kind:'Тест-драйв',n:'Игорь',m:'21
 const STS=['Новая','Позвонили','Тест-драйв','Продажа'];
 function mgrOpen(){openOv('mgr');mgrDraw()}
 function mgrDraw(){const L=LS.g('leads',[]).concat(SAMPLE),ag=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+' мин назад':Math.round(m/60)+' ч назад'};
- $('mgrK').innerHTML='<div><b>'+L.length+'</b><span>заявок из приложения</span></div><div><b>'+L.filter(x=>x.ref).length+'</b><span>по рекомендациям</span></div><div><b>'+L.filter(x=>x.ref&&x.st===3).length+'</b><span>продаж по картам</span></div>';
+ $('mgrK').innerHTML='<div><b>'+L.length+'</b><span>заявки</span></div><div><b>'+L.filter(x=>x.ref).length+'</b><span>по рекомендации</span></div><div><b>'+L.filter(x=>x.ref&&x.st===3).length+'</b><span>продажи по картам</span></div>';
  $('mgrL').innerHTML=L.map((x,i)=>{const mn=(Date.now()-x.t)/6e4,tm=x.st?'':mn>=15?'<span class="tm r">пора звонить</span>':mn>=10?'<span class="tm w">'+Math.round(15-mn)+' мин до напоминания</span>':'<span class="tm">'+Math.round(15-mn)+' мин на звонок</span>';
   return '<div class="ld"><div class="t"><span>№'+x.no+', '+ag(x.t)+'</span>'+tm+'</div><h4>'+x.n+' — '+x.m+'</h4><p>'+x.c+'</p><span class="tag">'+x.kind+'</span>'+(x.ref?'<span class="tag rf">по рекомендации '+x.ref.n+', карта '+x.ref.no+'</span>':'')+(x.rv?'<p class="mut" style="margin-top:6px">Смотрел отзыв '+x.rv.who+' про '+x.rv.model+'</p>':'')+(x.rv?'<p style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(205,239,62,.1);font-size:12px">Начните со слов «Вы смотрели отзыв '+x.rv.who.split(' ')[0]+' про '+x.rv.model.replace('212 ','')+'»</p>':'')+(x.q?'<p class="mut" style="margin-top:6px">Подбор — '+x.q.use.join(', ')+', до '+fm(x.q.budget)+' ₽/мес, подошла '+x.q.model+'</p>':'')+'<div class="st9">'+STS.map((s,k)=>'<button class="'+(x.st===k?'on':'')+'" onclick="mgrSt('+i+','+k+')">'+s+'</button>').join('')+'</div></div>'}).join('')}
 function mgrSt(i,k){const L=LS.g('leads',[]);if(i<L.length){L[i].st=k;LS.s('leads',L)}else SAMPLE[i-L.length].st=k;hap();mgrDraw()}
