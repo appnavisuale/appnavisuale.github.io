@@ -17,12 +17,236 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://appnavisuale.github.io/baw/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/mont-cyrillic-n.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mont-latin-n.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-i.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-i.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-i.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-i.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="qr.js"></script>
 <style>
-:root{--l1:#c4ec3a;--l2:#f2f45c;--lime:#cdef3e;--bg:#0b0d0c;--c1:#141816;--c2:#1b201d;--line:#262c28;--ink:#f3f5f2;--mut:#98a19a;--nav:64px}
+:root{--l1:#c4ec3a;--l2:#f2f45c;--lime:#cdef3e;--bg:#0b0d0c;--c1:#141816;--c2:#1b201d;--line:#262c28;--ink:#f3f5f2;--mut:#98a19a;--nav:64px;--sab:max(0px,calc(env(safe-area-inset-bottom) - 16px))}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#0b0d0c;color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.4;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
@@ -30,7 +254,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;background:linear-gradient(90deg,var(--l1),var(--l2));color:#0b0d0c;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:14px}
 .cta.gh{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.14);text-transform:none;letter-spacing:0;font-weight:700}
 .wrap{position:fixed;inset:0;max-width:520px;margin:0 auto}
-.scr{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.scr{position:absolute;inset:0 0 calc(var(--nav) + var(--sab)) 0;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
 .scr.on{display:block}
 .scr:not(.deck)::after{content:'';display:block;height:84px}
 /* ДЕКА С ДОВОДЧИКОМ */
@@ -88,10 +312,10 @@ input[type=range]{width:100%;accent-color:var(--lime);height:28px}
 .f input,.f select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:#0e1110;color:var(--ink);font:inherit;margin-top:6px}
 .f .l2{font-size:12.5px;color:var(--mut);margin-top:12px}
 /* НАВИГАЦИЯ */
-.nav{position:absolute;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(11,13,12,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:0;display:flex}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav) + var(--sab));padding-bottom:var(--sab);background:rgba(11,13,12,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:0;display:flex}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--mut)}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}.nav button.on{color:var(--lime)}
-.fab{position:absolute;right:16px;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--l1),var(--l2));color:#0b0d0c;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(205,239,62,.25)}
+.fab{position:absolute;right:16px;bottom:calc(var(--nav) + 14px + var(--sab));z-index:31;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--l1),var(--l2));color:#0b0d0c;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(205,239,62,.25)}
 .fab svg{width:26px;height:26px;fill:none;stroke:#0b0d0c;stroke-width:2.2}
 .fab::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(205,239,62,.4);animation:ring 2.4s ease-out infinite}
 @keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
@@ -356,7 +580,7 @@ html,body{overscroll-behavior:none;touch-action:pan-y}
 .shs .fx{display:flex;gap:8px;margin-top:12px}.shs .fx div{flex:1;background:rgba(20,24,22,.7);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.shs .fx b{display:block;color:var(--lime);font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shs .fx span{font-size:11px;color:var(--mut)}
 .shs .pr{margin-top:10px;font-size:14px}.shs .pr b{color:var(--lime)}
 .shd{display:flex;gap:5px;padding:12px 18px 0}.shd i{width:6px;height:4px;border-radius:4px;background:#3a423c;transition:all .3s}.shd i.on{width:18px;background:var(--lime)}
-html:not(.rdy) .scr{visibility:hidden}
+html:not(.rdy) .scr{visibility:hidden}html:not(.fok) .wrap{opacity:0}html.fok .wrap{opacity:1;transition:opacity .45s ease}
 .cin{border-top:0!important}
 .vwv em{position:absolute;left:30px;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;pointer-events:none}
 .vwv em:not(:empty)+*,.vwv:has(em:not(:empty)) span{opacity:.18}
@@ -411,7 +635,7 @@ html:not(.rdy) .scr{visibility:hidden}
 .shs .car:after{bottom:11%!important;left:12%!important;right:12%!important}
 .sdock{position:sticky;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,12,0),#0b0d0c 35%)}
 #studio .ovb{padding-bottom:0;display:flex;flex-direction:column}#studio .ovb>*{flex:none}#studio .sdock{margin-top:auto}
-#studio{bottom:calc(var(--nav) + env(safe-area-inset-bottom))!important;animation:none!important}
+#studio{bottom:calc(var(--nav) + var(--sab))!important;animation:none!important}
 #studio .ovb{overflow:hidden!important}
 #studio #sPanel{flex:1 1 auto!important;min-height:0;overflow:hidden}
 .srow{display:flex;gap:8px;padding:2px 16px 8px}.srow div{flex:1;min-width:0;background:rgba(20,24,22,.7);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.srow b{display:block;color:var(--lime);font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow span{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}
@@ -584,7 +808,7 @@ html:not(.rdy) .scr{visibility:hidden}
 .sg9{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sg9 .vt9{text-align:left!important;padding:12px!important;min-height:64px!important}.sg9 .vt9 span{display:block!important;font-size:10.5px!important}.sg9 .vt9 i{display:block!important;font-size:13px!important}.sg9 .vt9.big{grid-column:span 2!important}
 .ct9{display:flex;flex-direction:column;gap:0;margin-top:6px}.ct9 a{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);color:inherit;text-decoration:none}.ct9 a:last-child{border:0}.ct9 span{font-size:11px;color:var(--mut)}.ct9 b{font-size:14px}
 #clTabs button{flex:1}
-#clBody:has(.sc9){justify-content:flex-start}.vnote9{font-size:11px;color:var(--mut);margin:12px 0 0;text-align:center}.scr>.sec:first-child,.scr>.dhead>.sec:first-child{padding-top:calc(14px + env(safe-area-inset-top))!important}.pwa .ov,.pwa .sheet,.pwa .st{bottom:auto;height:var(--appH,100%)}
+#clBody:has(.sc9){justify-content:flex-start}.vnote9{font-size:11px;color:var(--mut);margin:12px 0 0;text-align:center}.scr>.sec:first-child,.scr>.dhead>.sec:first-child{padding-top:calc(14px + env(safe-area-inset-top))!important}html.pwa,html.pwa body{height:calc(100% + env(safe-area-inset-top))}.pwa #wrap9,.pwa .ov,.pwa .sheet,.pwa .st{bottom:auto!important;height:calc(100% + env(safe-area-inset-top))!important}
 #ptr9{position:fixed;left:50%;top:0;z-index:120;width:min(520px,130vw);height:calc(170px + env(safe-area-inset-top));margin-left:calc(min(520px,130vw) / -2);pointer-events:none;opacity:0;transform:scale(.6,.4);transform-origin:50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(205,239,62,.42),rgba(205,239,62,.2) 45%,rgba(205,239,62,.06) 75%,rgba(205,239,62,0))}
 #ptr9.go{animation:ptr9 1.8s ease-in-out infinite}@keyframes ptr9{0%,100%{opacity:.55;transform:scale(1,1)}50%{opacity:1;transform:scale(1.08,1.15)}}
 #ptr9.out{transition:opacity 3.2s cubic-bezier(.3,0,.2,1),transform 3.2s cubic-bezier(.3,0,.2,1);opacity:0!important;transform:scale(1.1,1.2)!important}
@@ -643,6 +867,16 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .dock .cta{width:calc(100% - 70px);height:56px;padding:0 10px;font-size:13px;border-radius:16px;box-shadow:0 8px 24px rgba(205,239,62,.18)}
 #s-credit::after{display:none}
 #s-credit .chips{scroll-padding:0}
+
+/* все телефоны: высокие Android и iPhone — машина растёт, узкие (320–360) — всё влезает в строку */
+.shs .car{max-height:min(46vh,480px)!important}@media (min-height:860px){.shs h3{font-size:22px;margin-top:14px}.shs .t{font-size:13.5px}.shs .fx{margin-top:16px}.shs .fx div{padding:12px}.shs .fx b{font-size:16px}.shs .fx span{font-size:12px}.shs .pr{font-size:15px;margin-top:14px}}
+@media (max-width:360px){.shs .ser{font-size:9.5px;letter-spacing:.1em}.shs .bgn{font-size:28px!important}.shs .fx{gap:6px}.shs .fx div{padding:7px 8px}.shs .fx b{font-size:12.5px}.shs .fx span{font-size:10px;white-space:nowrap}.shs .pr{font-size:12.5px;white-space:nowrap}.cta{font-size:12.5px!important;letter-spacing:.01em!important;white-space:nowrap}.shs h3{font-size:18px}}
+@media (max-height:600px){.shs .car{min-height:90px!important}.shs .sub2{display:none}.shs .t{display:none}.shs .pr{display:none}.shs .fx{margin-top:8px}.shs h3{margin-top:6px}}
+
+/* без свечения у кнопок — везде (руководитель 21.12.2026) */
+.cta,.dock .cta,.hero .hcta,.crt button,.crt button.on,.fab,.stu,.stu9,.seg button,.chips span,.mchip,.mchip.on,#sModes button,.fin9b,.sc9 .so9:active,.sc9 .so9.pr9,.sg9 .vt9:active,.sg9 .vt9.pr9{box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.fab::after,.fab::before{display:none!important}
+.crt button.on{transform:none!important}
 </style>
 </head>
 <body>
@@ -1158,7 +1392,7 @@ setInterval(()=>{const e=$('tiSv');if(!e||!$('s-credit').classList.contains('ti'
  $('shCta').onclick=()=>lead('Тест-драйв',M[cur].n)})();
 
 /* «Обновить» оставляет тот же раздел, без прыжков */
-document.addEventListener('click',e=>{const a=e.target.closest('#clBody a.vt9,#clBody a.so9');if(!a)return;const u=a.getAttribute('href');a.classList.add('pr9');setTimeout(()=>a.classList.remove('pr9'),450);hap();const T=window.Telegram&&Telegram.WebApp;if(T&&T.initData){e.preventDefault();if(/^https:\/\/t\.me\//.test(u))T.openTelegramLink(u);else T.openLink(u,{try_instant_view:false});return}if(/^https:\/\/t\.me\/([\w]+)$/.test(u)&&/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();const d=u.split('/').pop();let gone=0;const f=()=>{gone=1};addEventListener('pagehide',f,{once:true});location.href='tg://resolve?domain='+d;setTimeout(()=>{if(!gone&&!document.hidden)location.href=u},900)}},true);(function(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!sa)return;document.documentElement.classList.add('pwa');const f=()=>{const w=$('wrap9');if(!w)return;const port=innerHeight>=innerWidth,sh=port?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);const h=Math.max(innerHeight,sh);w.style.bottom='auto';w.style.height=h+'px';document.documentElement.style.setProperty('--appH',h+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
+document.addEventListener('click',e=>{const a=e.target.closest('#clBody a.vt9,#clBody a.so9');if(!a)return;const u=a.getAttribute('href');a.classList.add('pr9');setTimeout(()=>a.classList.remove('pr9'),450);hap();const T=window.Telegram&&Telegram.WebApp;if(T&&T.initData){e.preventDefault();if(/^https:\/\/t\.me\//.test(u))T.openTelegramLink(u);else T.openLink(u,{try_instant_view:false});return}if(/^https:\/\/t\.me\/([\w]+)$/.test(u)&&/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();const d=u.split('/').pop();let gone=0;const f=()=>{gone=1};addEventListener('pagehide',f,{once:true});location.href='tg://resolve?domain='+d;setTimeout(()=>{if(!gone&&!document.hidden)location.href=u},900)}},true);(function(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!sa)return;document.documentElement.classList.add('pwa');const f=()=>{const w=$('wrap9');if(!w)return;const port=innerHeight>=innerWidth,sh=port?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);const h=Math.max(innerHeight,sh);document.documentElement.style.setProperty('--appH',h+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
 (function(){const v=$('hVid'),i=document.querySelector('.hvp');if(!v||!i)return;const off=()=>{if(v.currentTime>0.05&&!v.paused)i.classList.add('off9')};v.addEventListener('playing',()=>setTimeout(off,120));v.addEventListener('timeupdate',off);v.addEventListener('error',()=>i.classList.remove('off9'))})();
 (function(){const d=document.createElement('div');d.id='ptr9';document.body.appendChild(d);try{if(sessionStorage.getItem('baw_ptr')){sessionStorage.removeItem('baw_ptr');d.style.opacity=1;d.style.transform='scale(1,1)';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('out')));setTimeout(()=>{d.classList.remove('out');d.style.opacity=0},3400)}}catch(e){}let y0=null,x0=0,on=false,dy=0;const T=80;
 const blocked=t=>document.querySelector('.ov.on,.sheet.on,.st.on')||t.closest('input,textarea,select,#rot9,.map,#slope');
@@ -1167,6 +1401,10 @@ addEventListener('touchstart',e=>{if(e.touches.length!==1||blocked(e.target)||!t
 addEventListener('touchmove',e=>{if(y0===null)return;const t=e.touches[0];dy=t.clientY-y0;const dx=Math.abs(t.clientX-x0);if(!on){if(dy>12&&dy>dx*1.6)on=true;else if(dx>12||dy<-6){y0=null;return}else return}const k=Math.min(dy,T);d.style.transition='none';d.style.opacity=Math.min(1,k/T);d.style.transform='scale('+(.6+k/T*.4)+','+(.4+k/T*.6)+')'},{passive:true,capture:true});
 addEventListener('touchend',()=>{if(y0===null)return;y0=null;d.style.transition='transform .3s ease,opacity .3s ease';if(on&&dy>=T){d.style.transition='none';d.style.opacity='';d.style.transform='';d.classList.add('go');try{hap('light')}catch(e){}try{sessionStorage.setItem('baw_ptr','1')}catch(e){}setTimeout(()=>location.reload(),900)}else{d.style.opacity=0;d.style.transform='scale(.6,.4)'}on=false},{capture:true})})();
 addEventListener('hashchange',()=>{const H=(location.hash||'').slice(1).split(':');if(H[0]&&$('s-'+H[0])){if(H[1]&&['card','soc','vc','qr'].includes(H[1]))CT=H[1];go(H[0])}});(()=>{const H9=(location.hash||'').slice(1).split(':');if(H9[1]&&['card','soc','vc','qr'].includes(H9[1])){CT=H9[1];try{sessionStorage.setItem('baw_ct',CT)}catch(e){}}const h=H9[0]||(()=>{try{return sessionStorage.getItem('baw_scr')}catch(e){return ''}})();if(h&&h!=='home'&&$('s-'+h)){go(h)}try{const si=sessionStorage.getItem('baw_stu'),sm=sessionStorage.getItem('baw_stm');if(si&&M.find(x=>x.id===si)){studio(si);if(sm&&document.querySelector('#sModes [data-m="'+sm+'"]'))sMode(sm)}}catch(e){}document.documentElement.classList.add('rdy')})();
+/* v: шрифт и первые картинки готовы — экран проявляется целиком, без прыжков кнопок и мерцания */
+(function(){const de=document.documentElement;let done=0;const go=()=>{if(done)return;done=1;requestAnimationFrame(()=>de.classList.add('fok'))};
+ const imgs=[...document.querySelectorAll('.scr.on img')].slice(0,8).filter(i=>!i.complete).map(i=>new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
+ Promise.all([document.fonts?document.fonts.ready:Promise.resolve()].concat(imgs)).then(go);setTimeout(go,900)})();
 
 /* шоурум: наклон телефона чуть поворачивает машину (мягко) */
 (()=>{let tx=0,cx=0,run=false,asked=false;
