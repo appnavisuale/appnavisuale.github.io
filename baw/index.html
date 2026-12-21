@@ -891,6 +891,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 /* низ экрана и меню — один фон, без салатового свечения (руководитель 21.12.2026) */
 .nav{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:0!important}.dock{background:var(--bg)}#s-home .dock,.hero .dock{background:transparent}
+
+/* клубная карта — по ширине блоков, выше (руководитель 21.12.2026) */
+#clBody .card{width:calc(100% - 36px)!important;max-width:484px;margin:2px auto 0!important}#clBody:has(.card){justify-content:flex-start!important}
 </style>
 </head>
 <body>
