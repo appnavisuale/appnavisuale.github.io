@@ -1302,11 +1302,11 @@ function sugg(){const m=CX.m||QF||M[0],n=m.n.replace('212 ',''),o=[];
  ['price','pay','dl','stock','ti','td','war','off'].forEach(k=>{const Q={price:'Сколько стоит '+n+'?',pay:'Какой платёж в кредит?',dl:'Где ближайший салон?',stock:'Что в наличии?',ti:'Сдать свою машину в зачёт',td:'Записаться на тест-драйв',war:'Какая гарантия?',off:'Проедет ли по бездорожью?'};if(o.length<3)add(k,Q[k])});
  const seen=new Set();$('qch').innerHTML=o.filter(x=>!seen.has(x[0])&&seen.add(x[0])).slice(0,3).map(x=>'<button data-k="'+x[0]+'">'+x[1]+'</button>').join('');
  $('qch').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent,b.dataset.k))}
-function chatOpen(){openOv('chat');if(!$('msgs').children.length&&QOPEN){addMsg(QOPEN);QOPEN='';sugg();return}if(!$('msgs').children.length&&!window.NOGR9&&!$('msgs').querySelector('.ty')){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
+function chatOpen(){openOv('chat');if(!$('msgs').children.length&&QOPEN){GR9=1;addMsg(QOPEN);QOPEN='';sugg();return}if(!$('msgs').children.length&&!window.NOGR9&&!$('msgs').querySelector('.ty')){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
  bot(g+'! Я консультант BAW.'+(QF?' Вижу, вам подходит '+QF.n+' — '+fm(mo(QF))+' ₽ в месяц.':'')+(RVM?' Вы смотрели отзыв '+RVM.who.split(' ')[0]+' про '+RVM.m.n+'.':'')+' Что подсказать?',1)}sugg()}
 function addMsg(t,u){const d=document.createElement('div');d.className='mg '+(u?'u':'a');d.innerHTML=t;$('msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
-let BQ9=Promise.resolve(),BL9='';
-function bot(t,gr){if(t===BL9)return;BL9=t;setTimeout(()=>{if(BL9===t)BL9=''},4000);const a0=ASKED;BQ9=BQ9.then(()=>new Promise(res=>{if(gr&&ASKED>a0)return res();bot0(t);setTimeout(res,BT9+60)}))}
+let BQ9=Promise.resolve(),BL9='';let GR9=0;const GRW9=()=>{const h=new Date().getHours();return h>=19||h<5?'Добрый вечер':h<12?'Доброе утро':'Добрый день'};
+function bot(t,gr){if(t===BL9)return;BL9=t;setTimeout(()=>{if(BL9===t)BL9=''},4000);const a0=ASKED;BQ9=BQ9.then(()=>new Promise(res=>{if(gr&&ASKED>a0)return res();if(gr)GR9=1;bot0(t);setTimeout(res,BT9+60)}))}
 let BT9=0;
 function bot0(t){const n=t.replace(/<[^>]+>/g,'').length,r=Math.random(),ms=n<80?600+r*400:n<180?900+r*500:1300+r*600;BT9=ms;const ty=document.createElement('div');ty.className='mg a ty';ty.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(ty);ty.scrollIntoView({behavior:'smooth'});setTimeout(()=>{ty.remove();addMsg(t);hap('soft');try{sugg()}catch(e){}if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},ms)}
 /* умные ответы на подсказки и частые вопросы */
@@ -1368,6 +1368,7 @@ function ask(q,key){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').val
  else if(/хочу|купить|покупк|беру/.test(l)){k='buy';a='Отличный выбор!'+(CX.city?'':' Из какого вы города? Подскажу ближайший салон.')+' Или сразу оставьте номер — менеджер оформит всё за один звонок'}
  else a='Хороший вопрос — точно ответит менеджер. Оставьте номер, перезвоним в течение 15 минут';
  if(k){CX.asked.add(k);CX.topic=k}
+ if(!GR9){GR9=1;if(!/^Здравствуйте/.test(a))a=GRW9()+'! '+a}
  if(ASKED===3&&!CX.phone&&!/номер/.test(a))a+='<br><br>Хотите, менеджер перезвонит и ответит на всё сразу? Напишите номер';bot(a);$('qch').innerHTML=''}
 let VWT=null,VWA=null;
 function vwOn(){const w=$('vWv'),sp=w.querySelector('span');const n=Math.max(12,Math.floor((w.offsetWidth||220)/9));sp.innerHTML='<i></i>'.repeat(n);let em=w.querySelector('em');if(!em){em=document.createElement('em');w.appendChild(em)}em.textContent='';w.classList.add('on');const bars=[...sp.children];
