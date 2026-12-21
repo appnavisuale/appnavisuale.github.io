@@ -578,6 +578,10 @@ html:not(.rdy) .scr{visibility:hidden}
 .sg9 .vt9{height:76px!important;min-height:76px!important;box-sizing:border-box}.sg9 .vt9.big b{font-size:15px!important}
 #sPanel.pin9{animation:pin9 .32s cubic-bezier(.2,.8,.2,1)}@keyframes pin9{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .dimx img{content-visibility:auto}.scr{will-change:opacity}
+/* «Модели»: экран стоит, двигается только листание машин */
+#s-models{overflow:hidden!important;overscroll-behavior:none;touch-action:pan-x}
+.shw{overscroll-behavior:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}.shs{scroll-snap-stop:always;overflow:hidden;touch-action:pan-x}
+.shs{padding-top:calc(98px + env(safe-area-inset-top))!important}#mModels{top:calc(10px + env(safe-area-inset-top))!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -1140,6 +1144,10 @@ document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX
 /* всё заранее в памяти: машины, габариты, цвета — переключения без подгрузки */
 (()=>{const L=[];const add=u=>{if(u&&L.indexOf(u)<0)L.push(u)};try{Object.values(PIMG).forEach(add);M.forEach(m=>{add(m.img);add('d_'+m.id+'_f.webp');add('d_'+m.id+'_s.webp')});COLS.forEach(c=>add('col_'+c[0]+'.webp'))}catch(e){}
  window.IMGKEEP=[];const go9=()=>{let i=0;const n=()=>{if(i>=L.length)return;const im=new Image();im.decoding='async';im.src=L[i++];IMGKEEP.push(im);(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(n,30))};n();n()};window.requestIdleCallback?requestIdleCallback(go9,{timeout:1500}):setTimeout(go9,600)})();
+
+/* «Модели»: после листания всегда ровно на машине (если браузер не довёл) */
+(()=>{const w=$('shw');if(!w)return;let t;w.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const W=w.clientWidth||1,i=Math.round(w.scrollLeft/W);if(Math.abs(w.scrollLeft-i*W)>2)w.scrollTo({left:i*W,behavior:'smooth'})},140)},{passive:true});
+ document.getElementById('s-models').addEventListener('touchmove',e=>{if(!e.target.closest('.shw,#mModels'))e.preventDefault()},{passive:false})})();
 </script>
 </body>
 </html>
