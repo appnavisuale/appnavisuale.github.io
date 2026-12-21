@@ -233,7 +233,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 #clBody .box .dl{padding:9px 0}#clBody .box .dl h4{font-size:14px}
 .dock .gl{position:absolute;right:88px;top:-30px;font-size:12px;font-weight:700;color:var(--mut)}
 /* подиум */
-.pod{position:relative;margin:0 -20px 0;height:112px}.pdi{height:94px!important}
+.pod{position:relative;margin:-6px -20px 0;height:112px}.pdi{height:94px!important}
 .pdw{position:relative;z-index:2;display:flex;align-items:flex-end;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:16px}.pdw::-webkit-scrollbar{display:none}
 .pdsp{flex:none;width:30%}
 .pdi{flex:none;width:40%;height:74px;scroll-snap-align:center;transform:scale(.62) translateY(14px);opacity:.42;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;cursor:pointer}
@@ -248,7 +248,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .pdl .rvt{display:block;font-size:10px;margin:0 0 1px;text-transform:uppercase;letter-spacing:.06em}
 /* бегущие плашки */
 .hero .pc{overflow:hidden!important;display:block!important;padding:0!important;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mq{display:flex;gap:6px;width:max-content;animation:mq 26s linear infinite;will-change:transform}
+.mq{display:flex;gap:6px;width:max-content;animation:mq 48s linear infinite;will-change:transform}
 .mq button{flex:none}
 .pc.ps .mq{animation-play-state:paused}
 @keyframes mq{from{transform:translate3d(calc(-50% - 3px),0,0)}to{transform:translate3d(0,0,0)}}
@@ -263,6 +263,13 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 @keyframes brr{0%{r:6;opacity:1;stroke-width:2.2}65%{opacity:.25}100%{r:50;opacity:0;stroke-width:.8}}
 .brh{animation:brh 4.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes brh{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.25);opacity:1}}
+.hq9{margin-bottom:12px}
+.qb9{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:rgba(20,24,22,.66);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;font-weight:700;min-height:40px;cursor:pointer}
+.qb9 .dt{display:inline-flex;gap:4px}.qb9 .dt i{width:6px;height:6px;border-radius:50%;background:#98a19a;animation:tyb 1.2s infinite}.qb9 .dt i:nth-child(2){animation-delay:.2s}.qb9 .dt i:nth-child(3){animation-delay:.4s}
+.qc9{display:flex;gap:6px;margin-top:8px;opacity:0;transform:translateY(6px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.hq9.rd .qc9{opacity:1;transform:none}
+.qc9 button{padding:8px 13px;border-radius:18px;border:1px solid rgba(205,239,62,.5);color:var(--lime);background:rgba(205,239,62,.08);font-size:12.5px;font-weight:800}
+.pdtop{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:11.5px;color:var(--mut)}.pdtop i{font-style:normal;color:var(--lime);display:inline-block;animation:pdn 1.4s ease-in-out infinite}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,rgba(11,13,12,.55) 7%,rgba(11,13,12,.05) 18%,rgba(11,13,12,.25) 30%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
@@ -297,13 +304,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero_poster.jpg"><source src="hero.mp4" type="video/mp4"></video><div class="shade hs"></div>
     <div class="top tops"><div class="rings sm" id="hRings0"></div></div>
     <div class="in">
-      <div class="hi" id="hHi"></div>
+      <div class="hi" id="hHi"></div><div class="hq9" id="hQ"></div>
       <div class="h2 lm hq">Для чего вам BAW?</div>
       <div class="pc" id="qUse"></div>
       <div class="qb"><div class="mut">Бюджет в месяц</div><b id="qBv">до 70 000 ₽</b></div>
       <input type="range" class="rg" id="qB" min="30000" max="150000" step="5000" value="70000">
       <div class="fit" id="qFit" style="display:none"></div>
-      <div class="pod"><div class="pdfl"></div><div class="pdgl"></div><div class="pdw" id="qAll"></div></div><div class="pdl" id="pdL"></div>
+      <div class="pdtop" id="pdTop"></div><div class="pod"><div class="pdfl"></div><div class="pdgl"></div><div class="pdw" id="qAll"></div></div><div class="pdl" id="pdL"></div>
       <button class="cta hcta" onclick="lead('Тест-драйв',QF&&QF.n)">Записаться на тест-драйв</button>
     </div>
   </div>
@@ -563,7 +570,7 @@ function mgrDraw(){const L=LS.g('leads',[]).concat(SAMPLE),ag=t=>{const m=Math.r
 function mgrSt(i,k){const L=LS.g('leads',[]);if(i<L.length){L[i].st=k;LS.s('leads',L)}else SAMPLE[i-L.length].st=k;hap();mgrDraw()}
 /* ---------- консультант ---------- */
 /* консультант: помнит разговор, понимает города, подсказки по смыслу */
-let ASKED=0,VOICE=0;const CX={m:null,city:null,topic:null,asked:new Set(),phone:0};
+let ASKED=0,VOICE=0,QOPEN='';const CX={m:null,city:null,topic:null,asked:new Set(),phone:0};
 const CITY_RE=[[/москв|подмосков/,'Москва'],[/благовещ|амур/,'Благовещенск'],[/якут|саха/,'Якутск'],[/хабаров/,'Хабаровск'],[/владивост|артём|артем|примор/,'Артём (Владивосток)'],[/магадан|колым/,'Магадан'],[/петербург|питер|спб/,'Санкт-Петербург'],[/новосиб/,'Новосибирск'],[/екатеринб/,'Екатеринбург'],[/краснодар|кубан/,'Краснодар'],[/иркутск/,'Иркутск'],[/красноярск/,'Красноярск']];
 const LNK=(t,js)=>' <a onclick="'+js+'" style="color:var(--lime);font-weight:700">'+t+' →</a>';
 function cxModel(l){return M.find(x=>{const k=x.n.toLowerCase().replace('212 ','').split(' ')[0];return l.indexOf(k)!==-1})||(/дизел/.test(l)?M.find(x=>x.id==='advd'):null)||(/пикап|pickup/.test(l)?M.find(x=>x.id==='pick'):null)||(/минивэн|мпв|mpv|7 мест|9 мест|семь мест/.test(l)?M.find(x=>x.id==='mpv'):null)||(/грузовик|борт/.test(l)?M.find(x=>x.id==='truck'):null)||(/гаоди|гауди/.test(l)?M.find(x=>x.id==='gao'):null)||(/чанфен|changf/.test(l)?M.find(x=>x.id==='chf'):null)||(/маверо|т10|t10/.test(l)?M.find(x=>x.id==='mav'):null)||(/машинист/.test(l)?M.find(x=>x.id==='mach'):null)||(/adventur|адвенч|эдвенч/.test(l)?M[0]:null)}
@@ -573,11 +580,13 @@ function sugg(){const m=CX.m||QF||M[0],n=m.n.replace('212 ',''),o=[];
  else if(CX.topic==='pay'){add('td','Записаться на тест-драйв');add('ti','А если сдать свою машину?');add('stock','Есть в наличии?')}
  else if(CX.topic==='city'){add('td','Записаться на тест-драйв');add('call','Пусть менеджер перезвонит');add('stock','Что в наличии?')}
  else if(CX.topic==='off'){add('cmp','Чем отличается Diesel?');add('price','Сколько стоит '+n+'?');add('td','Записаться на тест-драйв')}
- else{add('price','Сколько стоит '+n+'?');add('pay','Какой платёж в кредит?');add('dl','Где ближайший салон?');add('off','Проедет ли по бездорожью?')}
+ else if(CX.topic==='fam'||CX.topic==='cityuse'||CX.topic==='first'){add('nodp','А без первого взноса?');add('td','Записаться на тест-драйв');add('wait','Сколько ждать машину?')}
+ else if(CX.topic==='ti'||CX.topic==='nodp'){add('td','Записаться на тест-драйв');add('wait','Сколько ждать машину?');add('svc','Где обслуживать?')}
+ else{add('nodp','Можно без первого взноса?');add('off','Проедет по нашим дорогам?');add('wait','Сколько ждать машину?');add('price','Сколько стоит '+n+'?')}
  ['price','pay','dl','stock','ti','td','war','off'].forEach(k=>{const Q={price:'Сколько стоит '+n+'?',pay:'Какой платёж в кредит?',dl:'Где ближайший салон?',stock:'Что в наличии?',ti:'Сдать свою машину в зачёт',td:'Записаться на тест-драйв',war:'Какая гарантия?',off:'Проедет ли по бездорожью?'};if(o.length<3)add(k,Q[k])});
  const seen=new Set();$('qch').innerHTML=o.filter(x=>!seen.has(x[0])&&seen.add(x[0])).slice(0,3).map(x=>'<button data-k="'+x[0]+'">'+x[1]+'</button>').join('');
  $('qch').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent,b.dataset.k))}
-function chatOpen(){openOv('chat');if(!$('msgs').children.length){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
+function chatOpen(){openOv('chat');if(!$('msgs').children.length&&QOPEN){addMsg(QOPEN);QOPEN='';sugg();return}if(!$('msgs').children.length){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
  bot(g+'! Я консультант BAW.'+(QF?' Вижу, вам подходит '+QF.n+' — '+fm(mo(QF))+' ₽ в месяц.':'')+(RVM?' Вы смотрели отзыв '+RVM.who.split(' ')[0]+' про '+RVM.m.n+'.':'')+' Что подсказать?')}sugg()}
 function addMsg(t,u){const d=document.createElement('div');d.className='mg '+(u?'u':'a');d.innerHTML=t;$('msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
 function bot(t){const n=t.replace(/<[^>]+>/g,'').length,r=Math.random(),ms=n<80?1000+r*1000:n<180?2000+r*1200:3200+r*1800;const ty=document.createElement('div');ty.className='mg a ty';ty.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(ty);ty.scrollIntoView({behavior:'smooth'});setTimeout(()=>{ty.remove();addMsg(t);hap('soft');try{sugg()}catch(e){}if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},ms)}
@@ -592,6 +601,12 @@ function ask(q,key){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').val
   if(d&&!d.soon)a='В '+(c==='Артём (Владивосток)'?'Артёме':c.replace(/а$/,'е').replace(/ск$/,'ске').replace(/н$/,'не'))+' есть салон — '+d.n+', '+d.a+', '+d.t+'.'+LNK('Маршрут',"window.open('https://yandex.ru/maps/?text='+encodeURIComponent('"+d.c+" "+d.a+"'))");
   else if(c==='Москва')a='Салон в Москве откроется скоро. Купить можно уже сейчас — менеджер расскажет, как оформить и получить машину. Оставьте номер, перезвоним за 15 минут';
   else a='В '+c+' салона пока нет. Ближайшие — Хабаровск, Благовещенск, Якутск, Артём и Магадан, скоро Москва. Менеджер подскажет, как удобнее купить из вашего города — оставьте номер'}
+ else if(/по городу|город[ау]?$/.test(l)){k='cityuse';CX.m=M.find(x=>x.id==='chf');a='Для города и выездов на выходные — Changfeng: городской дизайн, панорамная крыша, а рама и полный привод остаются. Или Machinist — самая доступная 212, от 3 960 000 ₽. Показать платёж?'}
+ else if(/впервые|первая машин|нет машин/.test(l)){k='first';a='Отличный повод начать с надёжной машины. Взнос можно от 0%, решение банка за 15–30 минут. '+M0.n+' — около '+fm(pay(M0.p,0,7,9,0))+' ₽ в месяц без первого взноса'}
+ else if(/пятеро|нас \d|большая семья|двое|трое/.test(l)){k='fam';const big=/пятеро|больше/.test(l);CX.m=M.find(x=>x.id===(big?'mpv':'adv'));a=big?'Для большой семьи — MPV на 7 или 9 мест, от 2 700 000 ₽, около '+fm(mo(CX.m))+' ₽ в месяц. Хотите посмотреть вживую?':'Для двоих-троих — 212 Adventurer: 5 мест, рама, багажник на всё снаряжение. Около '+fm(mo(CX.m))+' ₽ в месяц'}
+ else if(/без (первого )?взнос|без денег/.test(l)){k='nodp';a='Да, у ВТБ взнос от 0%. '+M0.n+' без взноса — около '+fm(pay(M0.p,0,7,9,0))+' ₽ в месяц на 7 лет.'+LNK('Посчитать',"closeOv('chat');CM='"+M0.id+"';go('credit')")}
+ else if(/ждать|срок|когда (смогу|можно)|сразу забрать/.test(l)){k='wait';a='Модели в наличии забирают сразу после оформления. Под заказ срок назовёт менеджер — оставьте номер, он проверит по вашему городу'}
+ else if(/обслуж|сервис|то\b|запчаст/.test(l)){k='svc';a='Обслуживание — у официальных дилеров BAW в Благовещенске, Якутске, Хабаровске, Артёме и Магадане. Гарантия 5 лет или 150 000 км'}
  else if(/сравн|отлича|разниц|чем.*луч/.test(l)){k='cmp';a='212 Adventurer RUS — бензин, от 4 399 000 ₽. Adventurer Diesel — дизель и площадка под лебёдку с завода, от 4 570 000 ₽. Gaodi — узкий кузов для лесных троп, Changfeng — городской дизайн и панорамная крыша. Для чего машина — подберу точнее'}
  else if(/цен|стоит|стоимост|сколько/.test(l)&&!/плат|кредит|мес/.test(l)){k='price';a=m||CX.m?'BAW '+M0.n+' — от '+fm(M0.p)+' ₽. В кредит от '+fm(mo(M0))+' ₽ в месяц.'+LNK('Открыть студию',"closeOv('chat');studio('"+M0.id+"')"):'Цены от 2 700 000 ₽ (MPV) до 5 590 000 ₽ (Changfeng). Какая модель интересует?'}
  else if(/кредит|плат|рассроч|в месяц|ежемес/.test(l)){k='pay';a=M0.n+' — около '+fm(mo(M0))+' ₽ в месяц при взносе 20% на 7 лет, ВТБ от 9%. Взнос можно от 0%. Решение за 15–30 минут.'+LNK('Посчитать свой',"closeOv('chat');CM='"+M0.id+"';go('credit')")}
@@ -635,8 +650,9 @@ function bgFor(u){const v=$('hVid');if(!v||!SEG[u]||SEGK===u)return;const first=
 /* подиум моделей */
 const PIMG={adv:'t_col_cernyj.webp',advd:'t_c_advd.webp',mach:'t_mach.webp',chf:'t_c_chf.webp',gao:'t_c_gao.webp',mav:'t_c_mav.webp',pick:'t_c_pick.webp',mpv:'t_c_mpv.webp',truck:'t_c_truck.webp'};
 let POD=[],PODK=-1,PODSW=LS.g('podsw',0);
-function podSet(k){const x=POD[k];if(!x)return;if(k>0&&!PODSW&&!window.PEEK){PODSW=1;LS.s('podsw',1)}[...$('qAll').querySelectorAll('.pdi')].forEach((e,j)=>e.classList.toggle('on',j===k));if(PODK!==k){PODK=k;hap('soft')}
- const rv=RVM&&x.m.id===RVM.m.id;$('pdL').innerHTML=(rv?'<span class="rvt">после отзыва '+RVM.who.split(' ')[0]+'</span>':(k===0?'<span class="rvt">вам подходит</span>':'<span class="rvt" style="color:var(--mut)">'+(x.ok?'в бюджете':'чуть выше бюджета')+'</span>'))+'<b>BAW '+x.m.n+'</b> <span class="lime2">'+fm(mo(x.m))+' ₽/мес</span>'+(PODSW?'':'<span class="pdh">Листайте — ещё '+(POD.length-1)+' '+(POD.length-1>4?'моделей':'модели')+' <i>→</i></span>')}
+function podSet(k){const x=POD[k];if(!x)return;if(k>0&&!PODSW&&!window.PEEK){PODSW=1;LS.s('podsw',1)}[...$('qAll').querySelectorAll('.pdi')].forEach((e,j)=>e.classList.toggle('on',j===k));if(PODK!==k){PODK=k;hap('soft')}podTop();
+ const rv=RVM&&x.m.id===RVM.m.id;$('pdL').innerHTML=(rv?'<span class="rvt">после отзыва '+RVM.who.split(' ')[0]+'</span>':(k===0?'<span class="rvt">вам подходит</span>':'<span class="rvt" style="color:var(--mut)">'+(x.ok?'в бюджете':'чуть выше бюджета')+'</span>'))+'<b>BAW '+x.m.n+'</b> <span class="lime2">'+fm(mo(x.m))+' ₽/мес</span>'}
+function podTop(){const e=$('pdTop');if(e)e.innerHTML='<span>Листайте — ещё '+(POD.length-1)+' '+(POD.length-1>4?'моделей':'модели')+' <i>→</i></span><span>'+(PODK+1)+' из '+POD.length+'</span>'}
 function podScroll(){const P=$('qAll'),c=P.scrollLeft+P.clientWidth/2;let best=0,bd=1e9;P.querySelectorAll('.pdi').forEach((e,j)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=j}});podSet(best)}
 function quiz(){const B=+$('qB').value;$('qBv').textContent=B>=150000?'больше 150 000 ₽':'до '+fm(B)+' ₽';
  const sc=M.map(m=>{let s=0;QU.forEach(u=>s+=(FIT[m.id]||{})[u]||0);const ok=mo(m)<=B;return{m,s:s+(ok?2:-4),ok}}).sort((a,b)=>b.s-a.s||a.m.p-b.m.p);
@@ -662,7 +678,7 @@ quiz();
  if(REF){t='Вас пригласил'+(REF.n?' '+REF.n:'')+' — тест-драйв с приоритетом'}
  else if(CITY){t='Тест-драйв в '+({'Хабаровск':'Хабаровске','Магадан':'Магадане'}[CITY]||CITY);w=1}
  else if(night){t='Добрый вечер, перезвоним утром';w=1}
- if(t){hi.textContent=t;hi.className='hi on'+(w?' w':'')}
+ if(t&&REF){hi.textContent=t;hi.className='hi on'+(w?' w':'')}
  if(REF){const rb=$('refBar');rb&&(rb.style.display='none')}})();
 
 /* v4: заливка бегунков */
@@ -681,6 +697,14 @@ function drift(el){if(!el)return;let hold=0,dir=-1,x=null;const stop=()=>{hold=D
 
 /* подиум сам показывает, что листается — один раз */
 setTimeout(()=>{if(PODSW)return;const P=$('qAll'),it=P.querySelectorAll('.pdi')[1];if(!it)return;window.PEEK=1;P.style.scrollSnapType='none';P.scrollTo({left:it.offsetWidth*0.55,behavior:'smooth'});setTimeout(()=>{P.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{P.style.scrollSnapType='';window.PEEK=0;podSet(0)},700)},900)},2600);
+
+/* приветствие с быстрыми ответами — нажал, и чат открыт */
+(()=>{const Q=[['Что важнее в машине?',['Проходимость','Платёж в месяц']],['Куда чаще ездите?',['За город и в лес','По городу']],['Есть машина на обмен?',['Да, сдам в зачёт','Покупаю впервые']],['Сколько вас в семье?',['Нас пятеро и больше','Двое-трое']]];
+ const h=(new URLSearchParams(location.search).has('h')?+new URLSearchParams(location.search).get('h'):new Date().getHours()),g=h>=19||h<5?'Добрый вечер':h<12?'Доброе утро':'Добрый день';let n=LS.g('qn',0);LS.s('qn',n+1);const q=Q[n%Q.length];
+ const B=$('hQ');B.innerHTML='<div class="qb9"><span class="tx"></span><span class="dt"><i></i><i></i><i></i></span></div><div class="qc9">'+q[1].map(a=>'<button>'+a+'</button>').join('')+'</div>';
+ setTimeout(()=>{B.querySelector('.dt').remove();const tx=B.querySelector('.tx'),full=g+'. '+q[0];let i=0;const iv=setInterval(()=>{tx.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(iv);B.classList.add('rd')}},28)},1300);
+ B.querySelector('.qb9').onclick=()=>{chatOpen()};
+ B.querySelectorAll('.qc9 button').forEach(b=>b.onclick=()=>{hap('medium');QOPEN=g+'. '+q[0];chatOpen();setTimeout(()=>ask(b.textContent),300)})})();
 </script>
 </body>
 </html>
