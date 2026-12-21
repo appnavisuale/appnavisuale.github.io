@@ -932,6 +932,19 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
 #cModels .mchip{flex:none;width:86px!important;height:62px!important;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}
 #cModels .mchip img{width:78px!important;height:28px!important;flex:none}
 #s-credit.swp9 #cModels{animation:none!important}
+#hMap svg,.map svg{overflow:visible!important}#hMap{margin:6px 0 34px!important}
+/* «Наверх» — круг со стрелкой */
+.top9{width:46px;height:46px;padding:0!important;justify-content:center;border-radius:50%!important;border:0!important;background:rgba(11,13,12,.42)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(205,239,62,.55),inset 0 1px 0 rgba(255,255,255,.14);font-size:0!important;color:var(--lime)!important;transition:transform .2s}
+.top9:active{transform:scale(.92)}
+.top9 svg{width:20px;height:20px;display:block}
+/* гараж: аккуратный вид */
+#studio.gar #gSvg{max-height:50px!important;margin:0}
+#studio.gar .stage{overflow:visible!important}
+#studio.gar #sCar img{object-fit:contain!important;max-height:100%}
+#gT{margin:4px 0 0!important;font-size:11.5px!important}.g9s{font-style:normal;font-size:11px;font-weight:700;margin-left:4px}.g9s.ok{color:var(--lime)}.g9s.no{color:#f3f5f2;opacity:.7}
+.g9r{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:rgba(243,245,242,.6)}
+.g9r b{font-weight:700;white-space:nowrap}.g9r b.ok{color:var(--lime)}.g9r b.no{color:#f3f5f2}
+#studio.gar #sPanel .l{margin-top:6px!important}#studio.gar #sPanel input[type=range]{margin:6px 0 2px!important}
 .rv9c{flex:none;width:150px;scroll-snap-align:start;text-align:left;background:none;border:0;color:inherit;padding:0}
 .rv9i{position:relative;display:block;height:clamp(200px,32vh,260px);border-radius:14px;background-size:cover;background-position:center;overflow:hidden}
 .rv9i svg{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px}
@@ -990,7 +1003,7 @@ body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bott
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" style="text-align:center">Клуб владельцев BAW</div><p class="mut" style="text-align:center;margin-top:6px">Металлическая карта владельца — скидки на сервис, клубные выезды и подарки друзьям</p>
       <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="getCard()">Получить карту</button></div></div>
   </div>
-  <div class="blk" data-b id="bLast"><button class="top9" onclick="(function(){const H=document.getElementById('s-home');try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}})()">Наверх <span>↑</span></button><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><div class="bg" style="background-image:url(sunset.jpg)"></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="sunset.jpg"><source src="hero.mp4?v=2#t=6" type="video/mp4"></video><div class="shade"></div>
+  <div class="blk" data-b id="bLast"><button class="top9" aria-label="Наверх" onclick="(function(){const H=document.getElementById('s-home');try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}})()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><div class="bg" style="background-image:url(sunset.jpg)"></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="sunset.jpg"><source src="hero.mp4?v=2#t=6" type="video/mp4"></video><div class="shade"></div>
     <div class="in"><div class="h2 lm">Почувствуйте BAW сами</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
       <div class="row2"><button class="cta" onclick="lead('Тест-драйв')">Записаться на тест-драйв</button></div>
       <div class="row2"><a class="cta gh" href="tel:88005508463">8 800 550-84-63</a><a class="cta gh" href="https://t.me/bawofficialru">Telegram</a></div>
@@ -1161,7 +1174,7 @@ function sMode(md){S.mode=md;if(md!=='turn')rotOff();if(S.m&&S.m.cols){const a9=
   P.innerHTML='<div class="box sl9"><div class="big"><span id="angV">0</span>°</div><div class="mut" id="angN">Выберите склон</div><div class="pl9">'+SL.map(x=>'<button data-a="'+x[1]+'" data-n="'+x[0]+'"><b>'+x[2]+'</b><small>'+x[1]+'°</small></button>').join('')+'</div><div class="verdict ok" id="angT" style="margin-top:10px">Проедет</div><button class="cta gh" style="margin-top:10px" onclick="enableGyro(()=>toast(\'Наклоняйте телефон — машина наклонится так же\'))">Наклонять телефоном</button></div>';
   P.querySelector('.pl9').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.querySelectorAll('.pl9 button').forEach(x=>x.classList.toggle('on',x===b));$('angN').textContent=b.dataset.n;hap();const to=+b.dataset.a,fr=+$('angV').textContent||0,t0=performance.now(),st=n=>{const k=Math.min(1,(n-t0)/600),e2=1-Math.pow(1-k,3);offroadSet(Math.round(fr+(to-fr)*e2));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
   offroadSet(0)}
- else if(md==='garage'){const d=m.dim;floats([[fm(d.L)+' мм','длина'],[fm(d.W)+' мм','ширина'],[fm(d.H)+' мм','высота']]);const G=LS.g('gar',{L:5500,W:2600,H:2200});P.innerHTML='<div class="box"><svg id="gSvg" viewBox="0 0 340 150" style="width:100%"></svg><div class="verdict" id="gV" style="margin-top:8px"></div><p class="mut" id="gT"></p>'+[['L','Длина гаража',4000,8000],['W','Ширина',2000,4500],['H','Высота ворот',1800,3000]].map(x=>'<label class="l">'+x[1]+'<b id="g'+x[0]+'L"></b></label><input type="range" id="g'+x[0]+'" min="'+x[2]+'" max="'+x[3]+'" step="10" value="'+G[x[0]]+'">').join('')+'</div>';['L','W','H'].forEach(k=>$('g'+k).oninput=garage);garage()}
+ else if(md==='garage'){const d=m.dim;floats([[fm(d.L)+' мм','длина'],[fm(d.W)+' мм','ширина'],[fm(d.H)+' мм','высота']]);const G=LS.g('gar',{L:5500,W:2600,H:2200});P.innerHTML='<div class="box"><svg id="gSvg" viewBox="0 0 340 150" style="width:100%"></svg><div class="verdict" id="gV" style="margin-top:8px"></div><p class="mut" id="gT"></p>'+[['L','Длина гаража',4000,8000],['W','Ширина',2000,4500],['H','Высота ворот',1800,3000]].map(x=>'<label class="l"><span>'+x[1]+' <i class="g9s" id="g'+x[0]+'S"></i></span><b id="g'+x[0]+'L"></b></label><input type="range" id="g'+x[0]+'" min="'+x[2]+'" max="'+x[3]+'" step="10" value="'+G[x[0]]+'">').join('')+'</div>';['L','W','H'].forEach(k=>$('g'+k).oninput=garage);garage()}
  else if(md==='pay'){floats([[String(Math.round(m.p/1e5)/10).replace('.',',')+' млн ₽','цена от'],['от 9%','ВТБ'],['0%','взнос от']]);P.innerHTML='<div class="box"><div class="mut">7 лет, взнос 20%, ВТБ</div><div class="big" style="margin-top:6px">'+fm(pay(m.p,20,7,9,0))+' <small>₽ в месяц</small></div><button class="cta gh" style="margin-top:12px" onclick="CM=\''+m.id+'\';closeOv(\'studio\');go(\'credit\')">Посчитать с моей машиной в зачёт</button></div>'}}
 /* «Проедет ли»: колёса стоят ровно на линии склона — машина и склон поворачиваются вокруг одной точки; чем круче, тем машина чуть меньше, чтобы не обрезалась */
 /* «Вращение» по кадрам: спереди — 3/4 — сбоку, мягкий переход за пальцем */
@@ -1182,7 +1195,7 @@ function offroadSet(a){a=Math.max(0,Math.min(50,Math.round(a)));const v=$('angV'
  $('slopeG').setAttribute('transform','translate('+(-a*2.4).toFixed(1)+','+(a*0.2).toFixed(1)+') rotate('+(-a)+' 200 196)');offroadCar(a);$('ang')&&rgFill($('ang'));if(!S.gyro&&a%5===0)hap('soft')}
 function garage(){const d=S.m.dim,G={L:+$('gL').value,W:+$('gW').value,H:+$('gH').value};LS.s('gar',G);['L','W','H'].forEach(k=>$('g'+k+'L').textContent=fm(G[k])+' мм');
  const mL=G.L-d.L,mW=G.W-d.W,mH=G.H-d.H,ok=mL>=300&&mW>=600&&mH>=50;$('gV').textContent=ok?'Поместится':'Тесно';$('gV').className='verdict '+(ok?'ok':'no');
- $('gT').textContent='Запас по длине '+fm(mL)+' мм, по ширине '+fm(mW)+' мм (чтобы открыть двери, нужно от 600), по высоте '+fm(mH)+' мм';
+ const gx=(n,v,need,w)=>'<div class="g9r"><span>'+n+'</span><b class="'+(v>=need?'ok':'no')+'">'+(v>=need?'запас '+fm(v)+' мм':'не хватает '+fm(Math.max(need-v,1))+' мм')+'</b></div>';const gs=(k,v,need)=>{const e=$('g'+k+'S');e.className='g9s '+(v>=need?'ok':'no');e.textContent=v>=need?'запас '+fm(v):'не хватает '+fm(Math.max(need-v,1))};gs('L',mL,300);gs('W',mW,600);gs('H',mH,50);$('gT').textContent=ok?'Двери открываются свободно, ворота проходят':'Чтобы открыть двери, по ширине нужен запас от 600 мм';
  const sc=Math.min(300/Math.max(G.L,d.L),128/Math.max(G.W,d.W)),gw=G.L*sc,gh=G.W*sc,cw=d.L*sc,ch=d.W*sc,ox=(340-gw)/2,oy=(150-gh)/2;
  $('gSvg').innerHTML='<rect x="'+ox+'" y="'+oy+'" width="'+gw+'" height="'+gh+'" fill="none" stroke="'+(ok?'#cdef3e':'#8a918c')+'" stroke-width="2" stroke-dasharray="6 4" rx="4"/><rect x="'+(170-cw/2)+'" y="'+(75-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="10" fill="#2a312c" stroke="#f3f5f2" stroke-width="1.5"/><text x="170" y="80" text-anchor="middle" fill="#f3f5f2" font-size="11" font-weight="700" font-family="Montserrat">212</text>';hap('soft')}
 /* ---------- модели ---------- */
@@ -1289,16 +1302,45 @@ function sugg(){const m=CX.m||QF||M[0],n=m.n.replace('212 ',''),o=[];
  ['price','pay','dl','stock','ti','td','war','off'].forEach(k=>{const Q={price:'Сколько стоит '+n+'?',pay:'Какой платёж в кредит?',dl:'Где ближайший салон?',stock:'Что в наличии?',ti:'Сдать свою машину в зачёт',td:'Записаться на тест-драйв',war:'Какая гарантия?',off:'Проедет ли по бездорожью?'};if(o.length<3)add(k,Q[k])});
  const seen=new Set();$('qch').innerHTML=o.filter(x=>!seen.has(x[0])&&seen.add(x[0])).slice(0,3).map(x=>'<button data-k="'+x[0]+'">'+x[1]+'</button>').join('');
  $('qch').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent,b.dataset.k))}
-function chatOpen(){openOv('chat');if(!$('msgs').children.length&&QOPEN){addMsg(QOPEN);QOPEN='';sugg();return}if(!$('msgs').children.length){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
- bot(g+'! Я консультант BAW.'+(QF?' Вижу, вам подходит '+QF.n+' — '+fm(mo(QF))+' ₽ в месяц.':'')+(RVM?' Вы смотрели отзыв '+RVM.who.split(' ')[0]+' про '+RVM.m.n+'.':'')+' Что подсказать?')}sugg()}
+function chatOpen(){openOv('chat');if(!$('msgs').children.length&&QOPEN){addMsg(QOPEN);QOPEN='';sugg();return}if(!$('msgs').children.length&&!window.NOGR9&&!$('msgs').querySelector('.ty')){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
+ bot(g+'! Я консультант BAW.'+(QF?' Вижу, вам подходит '+QF.n+' — '+fm(mo(QF))+' ₽ в месяц.':'')+(RVM?' Вы смотрели отзыв '+RVM.who.split(' ')[0]+' про '+RVM.m.n+'.':'')+' Что подсказать?',1)}sugg()}
 function addMsg(t,u){const d=document.createElement('div');d.className='mg '+(u?'u':'a');d.innerHTML=t;$('msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
-function bot(t){const n=t.replace(/<[^>]+>/g,'').length,r=Math.random(),ms=n<80?1000+r*1000:n<180?2000+r*1200:3200+r*1800;const ty=document.createElement('div');ty.className='mg a ty';ty.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(ty);ty.scrollIntoView({behavior:'smooth'});setTimeout(()=>{ty.remove();addMsg(t);hap('soft');try{sugg()}catch(e){}if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},ms)}
+let BQ9=Promise.resolve(),BL9='';
+function bot(t,gr){if(t===BL9)return;BL9=t;setTimeout(()=>{if(BL9===t)BL9=''},4000);const a0=ASKED;BQ9=BQ9.then(()=>new Promise(res=>{if(gr&&ASKED>a0)return res();bot0(t);setTimeout(res,BT9+60)}))}
+let BT9=0;
+function bot0(t){const n=t.replace(/<[^>]+>/g,'').length,r=Math.random(),ms=n<80?600+r*400:n<180?900+r*500:1300+r*600;BT9=ms;const ty=document.createElement('div');ty.className='mg a ty';ty.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(ty);ty.scrollIntoView({behavior:'smooth'});setTimeout(()=>{ty.remove();addMsg(t);hap('soft');try{sugg()}catch(e){}if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},ms)}
+/* умные ответы на подсказки и частые вопросы */
+const ANS9=[
+ [/в цвете|цвет.*наличи|какие цвета/,(M0,l)=>{const c=(l.match(/«([^»]+)»/)||[])[1];return (c?'«'+c+'» — ':'')+'наличие по цветам меняется каждый день, поэтому точно скажет менеджер по складу ближайшего салона. Оставьте номер — пришлём, что есть сейчас и когда можно забрать.'+LNK('Выбрать цвет в студии',"closeOv('chat');studio('adv')")},'col'],
+ [/практичн|грязь|сколы/,()=>'Практичнее всего серые оттенки — «Серый», «Лунно-серый» и «Серебристый»: на них меньше видно пыль, грязь и мелкие сколы. Хаки тоже хорошо прячет дорожную грязь. Чёрный и белый — самые эффектные, но требуют чаще мойки.'+LNK('Посмотреть цвета',"closeOv('chat');studio('adv')"),'col'],
+ [/чаще всего|популярн|берут/,()=>'Чаще всего 212 берут в чёрном и хаки — это классика внедорожника. Посмотрите, как машина выглядит в каждом цвете, прямо в студии.'+LNK('Открыть студию',"closeOv('chat');studio('adv')"),'col'],
+ [/цвет.*цен|влияет на цену/,()=>'Цена указана за машину, точную стоимость конкретного цвета подтвердит менеджер — оставьте номер.','col'],
+ [/сколько дадут|оценк|моей машин/,()=>'Оценим вашу машину, и вся сумма пойдёт в зачёт новой — платёж сразу станет меньше. Укажите марку, год и пробег в калькуляторе — увидите, на сколько снизится платёж.'+LNK('Посчитать с моей машиной',"closeOv('chat');go('credit');$('crTab').querySelector('[data-t=ti]').click()"),'ti'],
+ [/доплатить|доплата/,M0=>'Возьмём ваш автомобиль в зачёт по оценке, остаток можно оформить в кредит — ВТБ от 9%, срок до 7 лет. Например, '+M0.n+' без зачёта — около '+fm(pay(M0.p,20,7,9,0))+' ₽ в месяц, с вашей машиной будет меньше.'+LNK('Посчитать доплату',"closeOv('chat');go('credit');$('crTab').querySelector('[data-t=ti]').click()"),'ti'],
+ [/старше 10|после дтп|какие машины берёте|какие берёте/,()=>'Берём в зачёт машины любых марок. Возраст, пробег и состояние, в том числе после ДТП, влияют на сумму — окончательную оценку даст специалист в салоне после осмотра. Пришлите марку, год и пробег — сделаем предварительную оценку.','ti'],
+ [/один день|за день|сколько времени.*оценк/,()=>'Да, осмотр и оценка — в день визита, обычно около часа. Можно оставить свою машину и уехать на новой в тот же день, если кредит одобрен заранее — решение банка за 15–30 минут.','ti'],
+ [/мороз|зим|греется/,M0=>M0.n+' создан для сурового климата: салоны BAW работают в Якутске и Магадане, машины ездят там круглый год. Про подготовку к морозам, подогревы и комплектацию под ваш регион расскажет менеджер.','win'],
+ [/жар|кондиционер/,()=>'Кондиционер есть во всех комплектациях. Подробности по версии подскажет менеджер.','hot'],
+ [/расход/,M0=>'Расход зависит от версии и режима: бензин или дизель, город или трасса. Самый экономичный вариант для дальних поездок — 212 Adventurer Diesel. Точные цифры по '+M0.n+' пришлёт менеджер вместе с расчётом платежа.','fuel'],
+ [/запчаст|сервис/,()=>'Обслуживание — в официальных сервисах салонов BAW, гарантия 5 лет или 150 000 км. Сроки по конкретным запчастям уточнит сервис ближайшего салона.'+LNK('Найти ближайший',"closeOv('chat');go('dealers');nearest()"),'srv'],
+ [/трасс/,M0=>M0.n+' уверенно держит трассу: рама и полный привод. Лучше всего — проверить на тест-драйве.'+LNK('Записаться на тест-драйв',"closeOv('chat');lead('Тест-драйв')"),'td'],
+ [/тест-драйв.*салон|тест-драйв.*сегодня/,M0=>'Да, тест-драйв '+M0.n+' — в любом салоне, около 30–40 минут. Напишите номер — менеджер подберёт время сегодня или завтра.','td'],
+ [/ближайш.*салон|салон.*ближайш|салон baw в городе|где салон/,()=>'Салоны BAW — Хабаровск, Благовещенск, Якутск, Артём (Владивосток) и Магадан, скоро Москва. Найду ближайший к вам по геолокации.'+LNK('Найти ближайший',"closeOv('chat');go('dealers');nearest()"),'city'],
+ [/открыты сегодня|выходн/,()=>'Салоны работают ежедневно, с 09:00 до 19:00 по местному времени. Перед визитом лучше позвонить — менеджер подготовит машину к тест-драйву.','time'],
+ [/завтра утром|перезвоните мне|перезвоните/,()=>'Конечно! Напишите номер телефона — менеджер перезвонит'+(new Date().getHours()>=19||new Date().getHours()<9?' завтра с 09:00':' в течение 15 минут')+'.','call'],
+ [/доставк/,()=>'Да, привезём машину в ваш город. Срок и стоимость доставки рассчитает менеджер — оставьте номер и город.','dlv'],
+ [/что даёт|клубная карта|моя клубная|бонус/,()=>'Клубная карта владельца — скидки на сервис, клубные выезды и подарки за друзей, которые купят BAW по вашей рекомендации. Оформить можно за минуту.'+LNK('Получить карту',"closeOv('chat');getCard()"),'club'],
+ [/выезд/,()=>'Клубные выезды — поездки владельцев BAW по бездорожью с инструкторами. Ближайшие даты появятся в клубе, а владельцам с картой пришлём приглашение.'+LNK('Открыть клуб',"closeOv('chat');go('club')"),'club'],
+ [/друг|рекоменд/,()=>'Поделитесь своей клубной ссылкой: друг получит заявку с пометкой «по рекомендации», а вы — подарок, когда он купит BAW.'+LNK('Моя ссылка',"closeOv('chat');location.hash='#club:soc'"),'club'],
+ [/в наличии|наличи/,M0=>'Наличие меняется каждый день. Напишите номер и город — менеджер пришлёт, какие '+M0.n+' есть сейчас и когда можно забрать.','stock'],
+ [/цена то|стоит то|обслуживан/,M0=>'Стоимость ТО '+M0.n+' зависит от пробега и региона — расчёт пришлёт сервис ближайшего салона. Гарантия 5 лет или 150 000 км.','srv']
+];
 function ask(q,key){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').value='';addMsg(t,1);ASKED++;const l=t.toLowerCase();
  const m=cxModel(l);if(m)CX.m=m;const M0=CX.m||QF||M[0];const cityHit=CITY_RE.find(c=>c[0].test(l));if(cityHit)CX.city=cityHit[1];
  const ph=t.replace(/\D/g,'');if(ph.length>=10){CX.phone=1;const L=LS.g('leads',[]);L.unshift({no:1000+L.length,kind:'Консультант',n:'Из чата',m:M0.n,c:CX.city||'—',t:Date.now(),st:0,ref:REF||null,q:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_quiz'))}catch(e){return null}})(),rv:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_rev'))}catch(e){return null}})(),chat:[...$('msgs').querySelectorAll('.mg.u')].map(x=>x.textContent).slice(-5)});LS.s('leads',L);CX.asked.add('call');CX.asked.add('td');
   bot('Готово, заявка у менеджера: '+M0.n+(CX.city?', '+CX.city:'')+'. Перезвоним в течение 15 минут'+(REF?', с пометкой «по рекомендации»':'')+(new Date().getHours()>=19?' — или утром с 09:00, если сейчас поздно':''));return}
- let a,k=key||'';
- if(/^(привет|здравств|добр)/.test(l))a='Здравствуйте! Подскажу по моделям, цене, кредиту и салонам. С чего начнём?';
+ let a,k=key||'';const A9=ANS9.find(x=>x[0].test(l));if(A9){a=A9[1](M0,t);k=A9[2]}
+ if(a);else if(/^(привет|здравств|добр)/.test(l))a='Здравствуйте! Подскажу по моделям, цене, кредиту и салонам. С чего начнём?';
  else if(/спасиб|благодар/.test(l))a='Пожалуйста! Если удобно, оставьте номер — менеджер ответит на всё остальное за 15 минут';
  else if(cityHit&&!/цен|стоит|плат|кредит/.test(l)){k='city';const c=cityHit[1],d=DL.find(x=>x.c.indexOf(c.split(' ')[0])===0);
   if(d&&!d.soon)a='В '+(c==='Артём (Владивосток)'?'Артёме':c.replace(/а$/,'е').replace(/ск$/,'ске').replace(/н$/,'не'))+' есть салон — '+d.n+', '+d.a+', '+d.t+'.'+LNK('Маршрут',"window.open('https://yandex.ru/maps/?text='+encodeURIComponent('"+d.c+" "+d.a+"'))");
@@ -1501,7 +1543,7 @@ function lqDraw(k){const BL=document.querySelectorAll('#s-home .blk'),b=BL[k];if
  const h=lqSet(k).map(q=>'<button data-a="'+q[1].replace(/"/g,'&quot;')+'">'+q[0]+'</button>').join('');if(d._h!==h){d._h=h;d.innerHTML=h}lqFit(d)}
 function lqAll(){for(let k=1;k<=6;k++)lqDraw(k)}
 lqAll();
-$('s-home').addEventListener('click',e=>{const x=e.target.closest('.lq9 button');if(!x)return;hap('medium');chatOpen();setTimeout(()=>ask(x.dataset.a),300)});
+$('s-home').addEventListener('click',e=>{const x=e.target.closest('.lq9 button');if(!x)return;hap('medium');window.NOGR9=1;chatOpen();window.NOGR9=0;setTimeout(()=>ask(x.dataset.a),250)});
 $('hDots').addEventListener('click',()=>setTimeout(()=>lqDraw(1),30));
 try{const BLS=[...document.querySelectorAll('#s-home .blk')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lqDraw(BLS.indexOf(e.target))}),{threshold:.5});BLS.slice(1).forEach(b=>io.observe(b))}catch(e){}
 addEventListener('resize',()=>document.querySelectorAll('.lq9').forEach(lqFit));
