@@ -233,7 +233,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 #clBody .box .dl{padding:9px 0}#clBody .box .dl h4{font-size:14px}
 .dock .gl{position:absolute;right:88px;top:-30px;font-size:12px;font-weight:700;color:var(--mut)}
 /* подиум */
-.pod{position:relative;margin:4px -20px 0;height:118px}.pdi{height:94px!important}
+.pod{position:relative;margin:0 -20px 0;height:112px}.pdi{height:94px!important}
 .pdw{position:relative;z-index:2;display:flex;align-items:flex-end;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:16px}.pdw::-webkit-scrollbar{display:none}
 .pdsp{flex:none;width:30%}
 .pdi{flex:none;width:40%;height:74px;scroll-snap-align:center;transform:scale(.62) translateY(14px);opacity:.42;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;cursor:pointer}
@@ -243,7 +243,9 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .pdfl{position:absolute;left:6%;right:6%;bottom:15px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(205,239,62,.75),transparent)}
 .pdgl{position:absolute;left:30%;right:30%;bottom:6px;height:22px;background:radial-gradient(closest-side,rgba(205,239,62,.32),transparent);animation:pdg 4s ease-in-out infinite}
 @keyframes pdg{50%{opacity:.55;transform:scaleX(.85)}}
-.pdl{text-align:center;font-size:13px;margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdl b{font-weight:800}.pdl .lime2{color:var(--lime);font-weight:800}.pdl .rvt{display:block;font-size:10px;margin:0 0 1px;text-transform:uppercase;letter-spacing:.06em}
+.pdl{text-align:center;font-size:13px;margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdl b{font-weight:800}.pdl .lime2{color:var(--lime);font-weight:800}.pdh{display:block;font-size:11px;color:var(--mut);margin-top:3px}.pdh i{display:inline-block;font-style:normal;color:var(--lime);animation:pdn 1.4s ease-in-out infinite}
+@keyframes pdn{50%{transform:translateX(5px)}}
+.pdl .rvt{display:block;font-size:10px;margin:0 0 1px;text-transform:uppercase;letter-spacing:.06em}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,rgba(11,13,12,.6) 0%,rgba(11,13,12,.05) 16%,rgba(11,13,12,.25) 30%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
@@ -582,9 +584,9 @@ const SEG={off:[4.2,9],hunt:[9,12.5],fam:[9,12.5],work:[13,17.2],biz:[0.7,4],cit
 function bgFor(u){const v=$('hVid');if(!v||!SEG[u]||SEGK===u)return;const first=!SEGK;SEGK=u;const go=()=>{try{v.currentTime=SEG[u][0]}catch(e){}};if(first){v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true});return}
  v.classList.add('sw');setTimeout(()=>{go();v.classList.remove('sw')},450)}
 /* подиум моделей */
-let POD=[],PODK=-1;
-function podSet(k){const x=POD[k];if(!x)return;[...$('qAll').querySelectorAll('.pdi')].forEach((e,j)=>e.classList.toggle('on',j===k));if(PODK!==k){PODK=k;hap('soft')}
- const rv=RVM&&x.m.id===RVM.m.id;$('pdL').innerHTML=(rv?'<span class="rvt">после отзыва '+RVM.who.split(' ')[0]+'</span>':(k===0?'<span class="rvt">вам подходит</span>':'<span class="rvt" style="color:var(--mut)">'+(x.ok?'в бюджете':'чуть выше бюджета')+'</span>'))+'<b>BAW '+x.m.n+'</b> <span class="lime2">'+fm(mo(x.m))+' ₽/мес</span>'}
+let POD=[],PODK=-1,PODSW=LS.g('podsw',0);
+function podSet(k){const x=POD[k];if(!x)return;if(k>0&&!PODSW&&!window.PEEK){PODSW=1;LS.s('podsw',1)}[...$('qAll').querySelectorAll('.pdi')].forEach((e,j)=>e.classList.toggle('on',j===k));if(PODK!==k){PODK=k;hap('soft')}
+ const rv=RVM&&x.m.id===RVM.m.id;$('pdL').innerHTML=(rv?'<span class="rvt">после отзыва '+RVM.who.split(' ')[0]+'</span>':(k===0?'<span class="rvt">вам подходит</span>':'<span class="rvt" style="color:var(--mut)">'+(x.ok?'в бюджете':'чуть выше бюджета')+'</span>'))+'<b>BAW '+x.m.n+'</b> <span class="lime2">'+fm(mo(x.m))+' ₽/мес</span>'+(PODSW?'':'<span class="pdh">Листайте — ещё '+(POD.length-1)+' '+(POD.length-1>4?'моделей':'модели')+' <i>→</i></span>')}
 function podScroll(){const P=$('qAll'),c=P.scrollLeft+P.clientWidth/2;let best=0,bd=1e9;P.querySelectorAll('.pdi').forEach((e,j)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=j}});podSet(best)}
 function quiz(){const B=+$('qB').value;$('qBv').textContent=B>=150000?'больше 150 000 ₽':'до '+fm(B)+' ₽';
  const sc=M.map(m=>{let s=0;QU.forEach(u=>s+=(FIT[m.id]||{})[u]||0);const ok=mo(m)<=B;return{m,s:s+(ok?2:-4),ok}}).sort((a,b)=>b.s-a.s||a.m.p-b.m.p);
@@ -625,6 +627,9 @@ drift($('qUse'));drift($('cModels'));
 /* подиум — листание и нажатие */
 (()=>{const P=$('qAll');let t;P.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(podScroll)},{passive:true});
  P.addEventListener('click',e=>{const d=e.target.closest('.pdi');if(!d)return;const k=+d.dataset.k;if(k===PODK)studio(POD[k].m.id);else d.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})})})();
+
+/* подиум сам показывает, что листается — один раз */
+setTimeout(()=>{if(PODSW)return;const P=$('qAll'),it=P.querySelectorAll('.pdi')[1];if(!it)return;window.PEEK=1;P.style.scrollSnapType='none';P.scrollTo({left:it.offsetWidth*0.55,behavior:'smooth'});setTimeout(()=>{P.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{P.style.scrollSnapType='';window.PEEK=0;podSet(0)},700)},900)},2600);
 </script>
 </body>
 </html>
