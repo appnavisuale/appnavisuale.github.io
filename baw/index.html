@@ -519,6 +519,18 @@ html:not(.rdy) .scr{visibility:hidden}
 #sCar img.vis,#sCar img.a{-webkit-box-reflect:below -10px linear-gradient(transparent 72%,rgba(255,255,255,.24))!important}
 #sStage:before{left:24%!important;right:24%!important;bottom:13px!important;height:22px!important;background:radial-gradient(closest-side,rgba(205,239,62,.26),transparent)!important;animation:pdg 4s ease-in-out infinite!important;filter:none!important}
 #sStage:after{left:14%!important;right:14%!important;bottom:23px!important;height:1.5px!important;background:linear-gradient(90deg,transparent,rgba(205,239,62,.3) 30%,rgba(205,239,62,.42) 50%,rgba(205,239,62,.3) 70%,transparent)!important;filter:blur(.8px)}
+/* «Модели»: без самодельного отражения (оно рисовалось поверх кузова), машина прижата к низу блока, полоска ровно под колёсами */
+.shs .car:before{content:none!important;display:none!important}
+.shs .car{background-position:center bottom!important}
+.shs .car .flr{bottom:-6px!important}
+/* «Модели»: сверху лента всех моделей, как в «Кредите»; заголовок выше */
+#mModels{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));z-index:6;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+#mModels .mq{gap:6px;padding:2px 0}#mModels.ps .mq{animation-play-state:paused}
+#mModels .mchip{width:86px;padding:6px 4px 5px;border-radius:12px;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--c1);color:var(--ink)}
+#mModels .mchip img{width:78px;height:30px;object-fit:contain}
+#mModels .mchip.on{border-color:var(--lime);background:rgba(205,239,62,.1);color:var(--lime)}
+.shs{padding-top:calc(82px + env(safe-area-inset-top))!important}.shs .n{display:none!important}
+.shs>*:not(.car){flex-shrink:0!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 8%,rgba(11,13,12,0.977) 10.4%,rgba(11,13,12,0.910) 12.8%,rgba(11,13,12,0.806) 15.2%,rgba(11,13,12,0.675) 17.6%,rgba(11,13,12,0.530) 20.0%,rgba(11,13,12,0.385) 22.4%,rgba(11,13,12,0.254) 24.8%,rgba(11,13,12,0.150) 27.2%,rgba(11,13,12,0.083) 29.6%,rgba(11,13,12,0.060) 32.0%,rgba(11,13,12,0.072) 42.1%,rgba(11,13,12,0.107) 44.3%,rgba(11,13,12,0.163) 46.4%,rgba(11,13,12,0.237) 48.6%,rgba(11,13,12,0.326) 50.7%,rgba(11,13,12,0.425) 52.9%,rgba(11,13,12,0.530) 55.0%,rgba(11,13,12,0.635) 57.1%,rgba(11,13,12,0.734) 59.3%,rgba(11,13,12,0.823) 61.4%,rgba(11,13,12,0.897) 63.6%,rgba(11,13,12,0.953) 65.7%,rgba(11,13,12,0.988) 67.9%,rgba(11,13,12,1.000) 70.0%,#0b0d0c 100%)!important}
@@ -1063,6 +1075,13 @@ window.MQFIX=()=>document.querySelectorAll('.mq,.tr').forEach(el=>{const a=el.ge
 document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;const cur=LS.g('col','cernyj'),i=COLS.findIndex(c=>c[0]===cur),n=COLS[(i+(dx<0?1:-1)+COLS.length)%COLS.length];const b=document.querySelector('#sDots [data-k="'+n[0]+'"]');if(b)b.click();else setColor($('sCar'),n[0])},{passive:true})})();
 /* «Модели»: лёгкий параллакс — заголовок и подписи чуть отстают при листании */
 (()=>{const w=$('shw');if(!w)return;let r=0;const f=()=>{r=0;const W=w.clientWidth||1;w.querySelectorAll('.shs').forEach(sl=>{const o=(sl.offsetLeft-w.scrollLeft)/W;if(Math.abs(o)>1.2)return;const t=o*W*.18;sl.querySelector('.bgn').style.transform='translate3d('+t+'px,0,0)';sl.querySelector('.ser').style.transform='translate3d('+t*.6+'px,0,0)';sl.querySelector('.sub2').style.transform='translate3d('+t*.4+'px,0,0)'})};w.addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(f)},{passive:true});f()})();
+
+/* «Модели»: лента всех моделей сверху — нажал, и шоурум листается к этой машине; листаешь шоурум — подсвечивается своя */
+(()=>{const w=$('shw');if(!w)return;const box=document.createElement('div');box.id='mModels';const h=M.map((x,i)=>'<button class="mchip" data-i="'+i+'"><img src="'+PIMG[x.id]+'">'+x.n.replace('212 ','').replace('Adventurer','Adv.')+'</button>').join('');box.innerHTML='<div class="mq" id="mMq">'+h+h+'</div>';$('s-models').insertBefore(box,w);
+ requestAnimationFrame(()=>{const m=$('mMq');m.style.animationDuration=Math.max(20,m.scrollWidth/2/PACE)+'s'});
+ box.addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;hap();w.scrollTo({left:(+b.dataset.i)*w.clientWidth,behavior:'smooth'})});
+ let t;['touchstart','pointerdown'].forEach(x=>box.addEventListener(x,()=>{box.classList.add('ps');clearTimeout(t);t=setTimeout(()=>box.classList.remove('ps'),5000)},{passive:true}));
+ const on=()=>{const i=Math.round(w.scrollLeft/(w.clientWidth||1));box.querySelectorAll('.mchip').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};let r=0;w.addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;on()})},{passive:true});on()})();
 </script>
 </body>
 </html>

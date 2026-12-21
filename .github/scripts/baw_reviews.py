@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys, urllib.request, html, hashlib
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'baw', 'st')
 NEW = os.path.join(ROOT, 'new.json')
 TG_FROM, RT_FROM = 1185, '2026-12-16'          # всё, что вышло раньше, уже в прототипе
-REV = re.compile(r'владел|нашёл своего|нашел своего|поздравля|выдач|отзыв|счастлив', re.I)
+REV = re.compile(r'владел|нашёл своего|нашел своего|поздравля|выдач|отзыв|счастлив|owner|happy story|congratulat', re.I)
 MODELS = [('Pickup', '212 Pickup'), ('Пикап', '212 Pickup'), ('ChangFeng', 'Changfeng'), ('Changfeng', 'Changfeng'), ('Gaodi', 'Gaodi'), ('Mavero', 'T10 Mavero'), ('MPV', 'MPV'), ('Machinist', 'Machinist'), ('Diesel', 'Adventurer Diesel'), ('Adventurer', '212 Adventurer'), ('X03', '212 X03')]
 UA = {'User-Agent': 'Mozilla/5.0'}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode('utf-8', 'replace')
@@ -50,14 +50,22 @@ def main():
             if v['created_ts'][:10] >= RT_FROM and REV.search(v['title'] + ' ' + (v.get('description') or '')) and 'rt:' + v['id'] not in seen:
                 found.append(('rt', v['id'], v['title'] + '\n' + (v.get('description') or ''), 'https://rutube.ru/video/' + v['id'] + '/'))
     except Exception as e: print('Rutube:', e)
+    # 3) YouTube Shorts — Алина выкладывает отзыв шортсом (Rutube бывает позже)
+    try:
+        out = subprocess.run(['yt-dlp', '--flat-playlist', '--print', '%(id)s\t%(title)s', 'https://www.youtube.com/@bawofficialru/shorts'], capture_output=True, text=True, timeout=120).stdout
+        for ln in out.strip().split('\n')[:6]:
+            if '\t' not in ln: continue
+            vid, t = ln.split('\t', 1)
+            if REV.search(t) and 'yt:' + vid not in seen: found.append(('yt', vid, t, 'https://www.youtube.com/shorts/' + vid))
+    except Exception as e: print('YouTube:', e)
     heads = {re.sub(r'\W+', '', x.get('head', '')).lower()[:40] for x in L}
     added = 0
-    for src, vid, t, url in sorted(found, key=lambda x: 0 if x[0] == 'tg' else 1):
+    for src, vid, t, url in sorted(found, key=lambda x: {'tg': 0, 'rt': 1, 'yt': 2}[x[0]]):
         head = re.sub(r'\W+', '', t.strip().split('\n')[0]).lower()[:40]
         if head and head in heads: L.append({'src': src, 'id': vid, 'dup': 1, 'head': t.strip().split('\n')[0][:80]}); continue
         stem = 'n' + hashlib.md5((src + str(vid)).encode()).hexdigest()[:7]
         try:
-            dur = save(stem, ['yt-dlp', '-q', '-f', 'best[height<=1080]/best', url] if src == 'rt' else ['curl', '-sL', '--max-time', '300', '-o', os.path.join(ROOT, stem + '.mp4.src'), url])
+            dur = save(stem, ['yt-dlp', '-q', '-f', 'best[height<=1080][ext=mp4]/best[height<=1080]/best', url] if src in ('rt', 'yt') else ['curl', '-sL', '--max-time', '300', '-o', os.path.join(ROOT, stem + '.mp4.src'), url])
         except Exception as e: print('Скачать не вышло', src, vid, e); continue
         L.insert(0, {'src': src, 'id': vid, 'k': stem, 'name': name_of(t), 'model': model_of(t), 'dur': dur, 'head': t.strip().split('\n')[0][:80]})
         heads.add(head); added += 1; print('Новый отзыв', src, vid, name_of(t))
