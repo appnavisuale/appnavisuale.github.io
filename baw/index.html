@@ -170,9 +170,9 @@ background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%
 .hs{background:linear-gradient(180deg,rgba(11,13,12,.7) 0%,rgba(11,13,12,.05) 16%,rgba(11,13,12,.3) 30%,rgba(11,13,12,.8) 40%,rgba(11,13,12,.94) 56%,#0b0d0c 76%)}
 body.night .hs{background:linear-gradient(180deg,rgba(5,7,6,.8) 0%,rgba(5,7,6,.35) 24%,rgba(5,7,6,.55) 48%,rgba(5,7,6,.95) 72%,#050706 100%)}
 body.night .hv{filter:brightness(.72) saturate(.85)}
-.top.tops{padding:calc(8px + env(safe-area-inset-top)) 0 0 12px}
-.rings.sm{gap:10px;padding:4px 12px 4px 4px;width:100%}
-.rings.sm .ring{width:58px;font-size:10px;color:#e7ebe6;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.top.tops{padding:calc(10px + env(safe-area-inset-top)) 0 0 0}
+.rings.sm{gap:10px;padding:4px 16px;width:100%;scroll-padding:0 16px}
+.rings.sm .ring{width:62px;white-space:nowrap;font-size:10px;color:#e7ebe6;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .rings.sm .ring .r{width:56px;height:56px;margin-bottom:4px;padding:2px}
 .rings.sm .ring .r i{border-width:2px}
 .rings.sm .ring.seen .r{background:rgba(255,255,255,.28)}
@@ -258,7 +258,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .hi{font-size:11.5px!important;padding:5px 11px!important}
 /* v4: правки главной и кредита */
 .pager{display:none}
-.hs{background:linear-gradient(180deg,rgba(11,13,12,.6) 0%,rgba(11,13,12,.05) 16%,rgba(11,13,12,.25) 30%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
+.hs{background:linear-gradient(180deg,#0b0d0c 0%,rgba(11,13,12,.55) 7%,rgba(11,13,12,.05) 18%,rgba(11,13,12,.25) 30%,rgba(11,13,12,.62) 42%,rgba(11,13,12,.74) 60%,rgba(11,13,12,.8) 100%)!important}
 .hero .fit{height:84px;overflow:hidden}.hero .fit>div:last-child{min-width:0;flex:1}
 .hero .fit h4,.hero .fit .why{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .mc{margin:8px 0 0;padding:0;gap:8px;scroll-padding:0}
@@ -614,8 +614,9 @@ const WHY={fam:'семья',off:'бездорожье',work:'работа и г�
 let QU=new Set(LS.g('use',['off'])),QF=null;
 const mo=m=>pay(m.p,20,7,9,0);
 function mCard(m,small){return '<button class="mcd" data-m="'+m.id+'" onclick="studio(\''+m.id+'\')"><div class="im'+(m.ph?' ph':'')+'" style="background-image:url('+m.img+')"></div><h4>'+m.n+'</h4>'+(small?'':'<p>'+m.t+'</p>')+'<div class="pr">от '+fm(m.p)+' ₽'+(small?'':'<br><span style="color:#e7ebe6;font-weight:700">или '+fm(mo(m))+' ₽ в месяц</span>')+'</div></button>'}
+const LAB={1158:'Александр',1144:'Виталий',1134:'MPV',1130:'Дмитрий',1127:'Владимир',1124:'Руслан',1111:'T01',1101:'Пикап',1050:'Никита',960:'Был LC 76',766:'Обзор',326:'Владимир'};
 const thumb=r=>'st/'+RT[r[0]][0].slice(0,8)+'.jpg';
-$('hRings0').innerHTML=R.map((r,i)=>'<div class="ring'+(SEEN.has(r[0])?' seen':'')+'" onclick="storyOpen('+i+');this.classList.add(\'seen\')"><div class="r"><i style="background-image:url('+thumb(r)+')"></i></div>'+r[1].split(' ')[0]+'</div>').join('');
+$('hRings0').innerHTML=R.map((r,i)=>'<div class="ring'+(SEEN.has(r[0])?' seen':'')+'" onclick="storyOpen('+i+');this.classList.add(\'seen\')"><div class="r"><i style="background-image:url('+thumb(r)+')"></i></div>'+(LAB[r[0]]||r[1].split(' ')[0])+'</div>').join('');
 if(QU.size>1)QU=new Set([[...QU][0]]);const chipH=()=>USE.map(u=>'<button data-u="'+u[0]+'"'+(QU.has(u[0])?' class="on"':'')+'>'+u[1]+'</button>').join('');$('qUse').innerHTML='<div class="mq" id="qMq">'+chipH()+chipH()+'</div>';
 $('qUse').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;QU=new Set([u]);$('qUse').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.u===u));LS.s('use',[u]);hap();quiz()};
 (()=>{const q=$('qUse');let t;const hold=()=>{q.classList.add('ps');clearTimeout(t);t=setTimeout(()=>q.classList.remove('ps'),4000)};['touchstart','pointerdown'].forEach(x=>q.addEventListener(x,hold,{passive:true}))})();
