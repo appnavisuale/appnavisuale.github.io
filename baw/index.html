@@ -391,6 +391,15 @@ html:not(.rdy) .scr{visibility:hidden}
 .card.mtl .club{top:30px;right:22px}
 .card.mtl .no{left:26px;bottom:48px;font-weight:300;font-size:19px;letter-spacing:.28em;color:#dfe4de}
 .card.mtl .nm{left:26px;right:22px;bottom:22px;display:block;font-size:10px;font-weight:600;letter-spacing:.2em;color:#98a19a;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov,.ovb{overflow-x:hidden;overscroll-behavior:none}
+.ov .stage{margin:4px 0!important;overflow:hidden}
+#sStage{align-items:flex-end;padding-bottom:34px}
+#sStage .glow{left:12%;right:12%;bottom:14px;height:46px;background:radial-gradient(closest-side,rgba(205,239,62,.42),transparent)}
+#sStage .shadow{left:20%;right:20%;bottom:28px;height:16px}
+#sStage .float{max-width:46%;white-space:normal}
+.shs .car:after{bottom:11%!important}
+.sdock{position:sticky;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,12,0),#0b0d0c 35%)}
+#studio .ovb{padding-bottom:0;display:flex;flex-direction:column}#studio .ovb>*{flex:none}#studio .sdock{margin-top:auto}
 /* v4: правки главной и кредита */
 .pager{display:none}
 .hs{background:linear-gradient(180deg,#0b0d0c 0%,#0b0d0c 9%,rgba(11,13,12,0.984) 11.9%,rgba(11,13,12,0.938) 14.8%,rgba(11,13,12,0.865) 17.8%,rgba(11,13,12,0.770) 20.7%,rgba(11,13,12,0.659) 23.6%,rgba(11,13,12,0.540) 26.5%,rgba(11,13,12,0.421) 29.4%,rgba(11,13,12,0.310) 32.3%,rgba(11,13,12,0.215) 35.2%,rgba(11,13,12,0.142) 38.2%,rgba(11,13,12,0.096) 41.1%,rgba(11,13,12,0.080) 44.0%,rgba(11,13,12,0.105) 46.8%,rgba(11,13,12,0.177) 49.5%,rgba(11,13,12,0.284) 52.2%,rgba(11,13,12,0.410) 55.0%,rgba(11,13,12,0.536) 57.8%,rgba(11,13,12,0.643) 60.5%,rgba(11,13,12,0.715) 63.2%,rgba(11,13,12,0.740) 66.0%,rgba(11,13,12,.8) 100%)!important}
@@ -515,10 +524,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 <!-- СТУДИЯ -->
 <div class="ov" id="studio"><div class="ovh"><div><div class="mut" id="sSub"></div><div class="h2 lm" id="sName" style="font-size:20px"></div></div><button class="x" onclick="closeOv('studio')">×</button></div>
-  <div class="ovb"><div class="stage" id="sStage" style="height:clamp(220px,46vh,440px)"><div class="glow"></div><div class="shadow"></div><svg id="slope" viewBox="0 0 400 250" style="position:absolute;inset:0;width:100%;height:100%;display:none"><g id="slopeG"><rect x="-200" y="196" width="800" height="300" fill="#1f2a1a"/><line x1="-200" y1="196" x2="600" y2="196" stroke="#cdef3e" stroke-width="2"/></g></svg>
+  <div class="ovb"><div class="stage" id="sStage" style="height:clamp(210px,36vh,330px)"><div class="glow"></div><div class="shadow"></div><svg id="slope" viewBox="0 0 400 250" style="position:absolute;inset:0;width:100%;height:100%;display:none"><g id="slopeG"><rect x="-200" y="196" width="800" height="300" fill="#1f2a1a"/><line x1="-200" y1="196" x2="600" y2="196" stroke="#cdef3e" stroke-width="2"/></g></svg>
     <div class="car" id="sCar"><img class="a"><img class="b"></div><div id="sFloats"></div></div>
     <div class="modes" id="sModes"></div><div id="sPanel" style="padding:6px 0"></div>
-    <div style="padding:6px 16px"><button class="cta" onclick="lead('Тест-драйв',S.m.n)">Записаться на тест-драйв</button></div></div></div>
+    <div class="sdock"><button class="cta" onclick="lead('Тест-драйв',S.m.n)">Записаться на тест-драйв</button></div></div></div>
 
 <!-- СТОРИС -->
 <div class="st" id="st"><div class="bars" id="stBars"></div><div class="hd"><b id="stN"></b><span id="stM"></span></div><button class="cl" onclick="storyClose()">×</button>
@@ -617,7 +626,7 @@ function floats(L){$('sFloats').innerHTML=L.map((f,i)=>'<div class="float" style
 function sMode(md){S.mode=md;hap();document.querySelectorAll('#sModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===md));const m=S.m,P=$('sPanel');$('slope').style.display=md==='offroad'?'block':'none';$('sCar').style.transformOrigin='50% 80%';
  if(md!=='offroad'){$('sCar').style.translate='';$('slopeG').setAttribute('transform','')}
  if(md==='color'){floats(m.f);P.innerHTML='<div class="dots" id="sDots" style="margin-top:12px"></div><p class="mut" style="text-align:center;margin-top:8px" id="sColName">'+((COLS.find(c=>c[0]===LS.g('col','cernyj'))||COLS[0])[2])+'</p><p class="note" style="text-align:center">8 цветов, 3 под заказ</p>';colorDots($('sDots'),$('sCar'),LS.g('col','cernyj'))}
- else if(md==='turn'){floats(m.f);P.innerHTML='<div class="box"><b>Ведите пальцем или наклоните телефон</b><p class="mut" style="margin-top:6px">Машина поворачивается за вами, цифры вокруг неё</p><button class="cta gh" style="margin-top:12px" onclick="enableGyro(()=>toast(\'Наклон включён — поверните телефон\'))">Включить наклон</button><p class="note"><span class="pm">технология</span> Полные 360° — после съёмки машины на поворотном круге в салоне, 36 кадров. Эти же кадры — готовый контент для Reels.</p></div>'}
+ else if(md==='turn'){floats(m.f);P.innerHTML='<div class="box" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Ведите пальцем</b><p class="mut" style="margin-top:2px">Машина мягко повернётся за вами</p></div><button class="cta gh" style="width:auto;padding:12px 14px;font-size:12.5px" onclick="enableGyro(()=>toast(\'Наклон включён\'))">Наклон</button></div>'}
  else if(md==='offroad'){const d=m.dim;floats([[d.C+' мм','просвет'],[String(d.A).replace('.',',')+'°','угол въезда'],['4×4','понижающая']]);P.innerHTML='<div class="box" style="text-align:center"><div class="big"><span id="angV">0</span>°</div><div class="verdict ok" id="angT" style="margin-top:6px">Проедет</div><input type="range" id="ang" min="0" max="50" value="0" style="margin-top:12px"><button class="cta gh" style="margin-top:10px" onclick="enableGyro(()=>toast(\'Наклоняйте телефон — машина наклонится так же\'))">Наклонять телефоном</button><p class="note">Угол въезда 212 Adventurer — 40,3°. Двигайте ползунок или наклоните телефон</p></div>';$('ang').oninput=e=>offroadSet(+e.target.value);offroadSet(0)}
  else if(md==='garage'){const d=m.dim;floats([[fm(d.L)+' мм','длина'],[fm(d.W)+' мм','ширина'],[fm(d.H)+' мм','высота']]);const G=LS.g('gar',{L:5500,W:2600,H:2200});P.innerHTML='<div class="box"><svg id="gSvg" viewBox="0 0 340 150" style="width:100%"></svg><div class="verdict" id="gV" style="margin-top:8px"></div><p class="mut" id="gT"></p>'+[['L','Длина гаража',4000,8000],['W','Ширина',2000,4500],['H','Высота ворот',1800,3000]].map(x=>'<label class="l">'+x[1]+'<b id="g'+x[0]+'L"></b></label><input type="range" id="g'+x[0]+'" min="'+x[2]+'" max="'+x[3]+'" step="10" value="'+G[x[0]]+'">').join('')+'</div>';['L','W','H'].forEach(k=>$('g'+k).oninput=garage);garage()}
  else if(md==='pay'){floats([['от '+fm(m.p)+' ₽','цена'],['от 9%','ВТБ'],['0%','взнос от']]);P.innerHTML='<div class="box"><div class="mut">7 лет, взнос 20%, ВТБ</div><div class="big" style="margin-top:6px">'+fm(pay(m.p,20,7,9,0))+' <small>₽ в месяц</small></div><button class="cta gh" style="margin-top:12px" onclick="CM=\''+m.id+'\';closeOv(\'studio\');go(\'credit\')">Посчитать с моей машиной в зачёт</button></div>'}}
