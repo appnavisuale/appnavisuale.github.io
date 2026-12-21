@@ -1,0 +1,479 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAW OFFICIAL RUSSIA — официальное приложение</title><meta name="description" content="Официальное приложение BAW OFFICIAL RUSSIA с ИИ-менеджером. Демо работает на телефоне.">
+<link rel="icon" href="icon-192.png">
+<style>@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-i.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-i.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-i.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-i.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-ext-n.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-cyrillic-n.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-latin-ext-n.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(fonts/mont-latin-n.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}body{margin:0;background:#0B0D0C}section{width:1920px;height:1080px;position:relative;overflow:hidden;box-sizing:border-box;}:root{--bg:#0B0D0C;--bg2:#141815;--card:#1A1F1B;--line:#2A312C;--lime:#CDEF3E;--lime2:#E8F77A;--ink:#F3F5F2;--mut:#A3ABA5}
+body{font-family:'Montserrat',Arial,sans-serif;color:var(--ink)}
+section{background:var(--bg);padding:128px;box-sizing:border-box;display:flex;flex-direction:column;color:var(--ink);font-family:'Montserrat',Arial,sans-serif}
+section.alt{background:var(--bg2)}
+section.limebg{background:#CDEF3E;color:#0B0D0C;--lime:#0B0D0C;--ink:#0B0D0C;--mut:#2A3108}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 20px}
+.limebg .eyebrow{color:#0B0D0C;opacity:.7}
+h1{font-family:'Montserrat',Arial,sans-serif;font-size:112px;line-height:.96;font-weight:800;letter-spacing:-0.04em;text-transform:uppercase;margin:0;color:var(--lime)}
+h2{font-family:'Montserrat',Arial,sans-serif;font-size:68px;line-height:.98;font-weight:800;letter-spacing:-0.04em;text-transform:uppercase;margin:0;color:var(--lime)}
+.limebg h2{color:#0B0D0C}
+h3{font-size:34px;line-height:1.2;font-weight:800;margin:0 0 10px;color:var(--ink)}
+.lead{font-size:34px;line-height:1.4;font-weight:400;color:var(--mut);margin:24px 0 0}
+.limebg .lead{color:#2A3108}
+.body{font-size:28px;line-height:1.45;color:var(--mut);margin:0}
+.split{display:flex;gap:72px;align-items:center;flex:1}
+.split .txt{flex:1;display:flex;flex-direction:column}
+.phone{height:900px;width:441px;object-fit:contain;margin:-38px 0}
+.phones{display:flex;gap:32px;align-items:flex-end}
+.phones .phone{height:900px;width:441px}
+.pts{display:flex;flex-direction:column;gap:26px;margin-top:44px}
+.pt{display:flex;gap:22px;align-items:flex-start}
+.pt .dot{width:14px;height:14px;border-radius:7px;background:var(--lime);flex:none;margin-top:14px}
+.pt p{font-size:30px;line-height:1.4;margin:0;color:var(--ink)}
+.pt p b{color:var(--lime)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-sizing:border-box}
+.card .num{font-size:64px;font-weight:900;color:var(--lime);margin:0 0 8px;line-height:1}
+.card .cap{font-size:26px;line-height:1.35;color:var(--mut);margin:0}
+.big{font-family:'Montserrat',Arial,sans-serif;font-size:180px;font-weight:800;letter-spacing:-0.04em;line-height:.9;color:var(--lime);margin:0}
+.pill{font-size:26px;font-weight:700;color:#0B0D0C;background:var(--lime);border-radius:40px;padding:10px 26px;margin:0}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--mut);margin:0}
+section{counter-increment:page}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms)}
+
+
+/* салатовые слайды: карточки и плашки остаются тёмными с салатовым */
+.limebg .card{--lime:#CDEF3E;--ink:#F3F5F2;--mut:#A3ABA5;--line:#2A312C}
+.limebg .pill{background:#0B0D0C;color:#CDEF3E}
+.limebg .card .pill{background:#CDEF3E;color:#0B0D0C}
+.limebg .logo9{filter:brightness(0)}
+.limebg .pt .dot{background:#0B0D0C}
+aside{display:none!important}.rise{opacity:1!important;transform:none!important;animation:none!important}
+html,body{margin:0;height:100%;background:#0b0d0c;overflow:hidden}
+#deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.sl{position:relative;height:100vh;width:100vw;scroll-snap-align:start;overflow:hidden;background:#0b0d0c}
+.sl:has(section.limebg){background:#CDEF3E}
+.sl section{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,.75));transform-origin:center center}
+/* проявление при входе */
+.sl section .eyebrow,.sl section h1,.sl section h2,.sl section .lead,.sl section .body,.sl section .pt,.sl section .card,.sl section .pill,.sl section img,.sl section .big,.sl section [class*=rise]{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.sl:not(.on) section .eyebrow,.sl:not(.on) section h1,.sl:not(.on) section h2,.sl:not(.on) section .lead,.sl:not(.on) section .body,.sl:not(.on) section .pt,.sl:not(.on) section .card,.sl:not(.on) section .big,.sl:not(.on) section .rise{opacity:0;transform:translateY(28px)}
+.sl:not(.on) section img{opacity:0;transform:translateY(40px) scale(.97)}
+.sl.on section h1,.sl.on section h2{transition-delay:.08s}.sl.on section .lead{transition-delay:.18s}.sl.on section .pt:nth-child(1),.sl.on section .card:nth-child(1){transition-delay:.26s}.sl.on section .pt:nth-child(2),.sl.on section .card:nth-child(2){transition-delay:.34s}.sl.on section .pt:nth-child(3),.sl.on section .card:nth-child(3){transition-delay:.42s}.sl.on section .pt:nth-child(4),.sl.on section .card:nth-child(4){transition-delay:.5s}.sl.on section .card:nth-child(5){transition-delay:.58s}.sl.on section .card:nth-child(6){transition-delay:.66s}.sl.on section img{transition-delay:.22s}
+.sl.on section .phones img:nth-child(2),.sl.on section [style*="display:flex"]>div:nth-child(2) img{transition-delay:.34s}.sl.on section [style*="display:flex"]>div:nth-child(3) img{transition-delay:.46s}.sl.on section [style*="display:flex"]>div:nth-child(4) img{transition-delay:.58s}
+@media (prefers-reduced-motion:reduce){.sl section *{transition:none!important;opacity:1!important;transform:none!important}}
+/* точки */
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+#dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(163,171,165,.45);cursor:pointer;transition:height .3s,background .3s}
+#dots button.on{height:26px;border-radius:5px;background:#cdef3e}
+body.lime #dots button{background:rgba(11,13,12,.3)}body.lime #dots button.on{background:#0b0d0c}
+/* QR */
+#qr{position:fixed;right:52px;bottom:28px;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:18px;background:rgba(11,13,12,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);color:#f3f5f2;font:600 13px/1.35 Montserrat,sans-serif;transition:opacity .4s,transform .4s}
+#qr img{width:84px;height:84px;border-radius:10px;display:block}
+#qr b{display:block;font-size:15px;font-weight:800;color:#cdef3e;margin-bottom:2px}
+#qr span{color:#a3aba5}
+#qr.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+/* подсказка листания */
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;font:600 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b0d0c;opacity:.6;transition:opacity .5s;pointer-events:none}
+#hint.off{opacity:0}
+#hint i{display:block;width:1px;height:26px;margin:8px auto 0;background:currentColor;animation:hd 1.6s ease-in-out infinite}
+@keyframes hd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style></head><body class="lime">
+<div id="deck"><div class="sl" data-i="0"><section id="cover" lang="ru" class="limebg">
+<div class="split">
+<div class="txt">
+<img class="logo9" src="pres/60339f6925.webp" alt="Логотип BAW" style="width:165px;height:52px;margin:0 0 28px 0;padding:0;display:block;align-self:flex-start;max-width:none;object-fit:fill">
+<p class="eyebrow rise" style="--i:0">Официальное приложение</p>
+<h1 class="rise" style="--i:1;color:var(--ink);margin-left:-7px">BAW OFFICIAL RUSSIA</h1>
+<p class="lead rise" style="--i:2;max-width:900px">Самое передовое приложение автодилера в России — №1. С ИИ-менеджером, который продаёт сам — днём и ночью, во всех часовых поясах страны</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;max-width:1100px" class="rise">
+<p class="pill">iPhone</p><p class="pill">Android</p><p class="pill">Веб-приложение</p><p class="pill">Сайт</p><p class="pill">Telegram</p><p class="pill">Vk</p><p class="pill">WhatsApp</p><p class="pill">Max</p><p class="pill">CRM</p><p class="pill">ИИ-менеджер</p>
+</div>
+<p class="lead rise" style="--i:3;margin-top:32px">Рост конверсии <b style="color:var(--lime);font-weight:800">+18–45%</b></p>
+</div>
+<img class="phone" src="pres/c6a8ee6052.webp" alt="Главный экран приложения BAW">
+</div>
+<aside>Коротко: мы сделали для BAW собственное приложение — оно уже работает, его можно открыть по ссылке и поставить на телефон.</aside>
+</section></div><div class="sl" data-i="1"><section id="task" lang="ru" class="alt">
+<div style="display:flex;gap:80px;align-items:center;flex:1">
+<p class="rise" style="--i:0;font-size:460px;font-weight:900;line-height:.8;letter-spacing:-0.06em;color:var(--lime);margin:0;font-family:'Montserrat',Arial,sans-serif;white-space:nowrap">№1</p>
+<div style="flex:1;display:flex;flex-direction:column">
+<p class="eyebrow rise" style="--i:1">Задача веб-приложения и ИИ-менеджера</p>
+<h2 class="rise" style="--i:1;color:var(--ink)">Покупают у тех, кто первый во всём</h2>
+<p class="lead rise" style="--i:2">Покупатель выбирает не только машину, а эмоцию: где его быстро поняли, ответили лично и помогли сделать правильный выбор</p>
+<div style="display:flex;flex-direction:column;gap:18px;margin-top:44px">
+<div class="rise" style="--i:3;display:flex;gap:20px;align-items:baseline"><p style="font-size:28px;color:var(--mut);margin:0;width:330px;flex:none">Обычный сайт</p><p style="font-size:28px;color:var(--mut);margin:0">не общается с человеком в моменте, неудобен на телефоне, ждёт звонка — заявки теряются ночью и в выходные</p></div>
+<div class="rise" style="--i:4;display:flex;gap:20px;align-items:baseline"><p style="font-size:28px;color:var(--mut);margin:0;width:330px;flex:none">Разработка в студии</p><p style="font-size:28px;color:var(--mut);margin:0">команда программистов, годы работы и миллионы рублей</p></div>
+<div class="rise" style="--i:5;display:flex;gap:20px;align-items:baseline"><p style="font-size:28px;color:var(--lime);font-weight:800;margin:0;width:330px;flex:none">BAW OFFICIAL RUSSIA</p><p style="font-size:28px;color:var(--ink);font-weight:600;margin:0">своё приложение с ИИ-менеджером, который продаёт по всей стране 24/7</p></div>
+</div>
+</div>
+</div>
+<aside>Главный запрос BAW — выглядеть и быть самым официальным, №1. Приложение решает это с первого экрана.</aside>
+</section></div><div class="sl" data-i="2"><section id="ai" lang="ru" class="limebg">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">ИИ-менеджер BAW</p>
+<h2>Отвечает за секунды. Ночью, в выходные, всегда</h2>
+<p class="lead" style="max-width:900px">Покупатель уходит к тому, кто ответил первым. ИИ-менеджер отвечает мгновенно, доводит до заявки и заменяет часть живых менеджеров — меньше расходов, больше продаж</p>
+<p class="lead" style="max-width:900px;margin-top:20px;color:#0B0D0C;font-weight:700">Расширяет границы — охватывает всю страну и масштабирует продажи</p>
+<div style="display:flex;gap:56px;margin-top:44px;align-items:flex-end">
+<div><p class="big" style="color:#0B0D0C;font-size:128px">+18–45%</p><p style="font-size:26px;margin:8px 0 0;color:#2A3108">прирост конверсии, приблизительно</p></div>
+<div><p class="big" style="color:#0B0D0C;font-size:128px">24/7</p><p style="font-size:26px;margin:8px 0 0;color:#2A3108">менеджер на связи</p></div>
+</div>
+</div>
+<img class="phone" src="pres/b72da487d7.webp" alt="Диалог с ИИ-менеджером BAW">
+</div>
+<aside>Люди отвечают не сразу: заняты, ночь, выходной, забыли перезвонить. ИИ-менеджер не теряет ни одной заявки. 18–45% — приблизительная оценка Navisuale, проверим на цифрах BAW после запуска.</aside>
+</section></div><div class="sl" data-i="3"><section id="aiwhere" lang="ru" class="alt">
+<p class="eyebrow">ИИ-менеджер — индивидуальная разработка</p>
+<h2 style="max-width:1500px">Обучен под BAW и работает везде, где есть покупатель</h2>
+<div class="cards" style="grid-template-columns:repeat(3,1fr)">
+<div class="card rise" style="--i:0"><h3>Везде одним менеджером</h3><p class="cap">Сайт, приложение, Telegram, WhatsApp, Vk, Max и другие мессенджеры — один ИИ-менеджер с одной памятью</p></div>
+<div class="card rise" style="--i:1"><h3>Учится на BAW</h3><p class="cap">Скрипты продаж, ответы на возражения, акции и наличие — загружаем и дообучаем каждый месяц</p></div>
+<div class="card rise" style="--i:2"><h3>Уровень топ-компаний мира</h3><p class="cap">Самые передовые ИИ-технологии — обученные именно под ваши продажи</p></div>
+</div>
+<div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:24px">
+<div class="card rise" style="--i:3"><h3>Знает контекст</h3><p class="cap">Видит, какую модель, цвет и платёж человек смотрел в приложении, и продолжает с этого места</p></div>
+<div class="card rise" style="--i:4"><h3>Понимает голос</h3><p class="cap">Не нужно печатать — покупатель спрашивает голосом прямо в чате, как в разговоре с живым консультантом</p></div>
+<div class="card rise" style="--i:5"><h3>Растёт каждый месяц</h3><p class="cap">Разбираем диалоги и усиливаем ответы — конверсия растёт от месяца к месяцу</p></div>
+</div>
+</section></div><div class="sl" data-i="4"><section id="showroom" lang="ru" class="limebg">
+<p class="eyebrow">Шоурум в кармане</p>
+<h2>Каждый экран ведёт к заявке</h2>
+<p class="lead" style="margin-top:8px;font-size:30px">Покупатель сам выбирает, смотрит, общается, получает ответ и сразу оставляет заявку — днём и ночью, во всех часовых поясах страны</p>
+<div style="display:flex;gap:48px;margin-top:32px;align-items:flex-start;justify-content:space-between">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center" class="rise">
+<img src="pres/c6a8ee6052.webp" alt="Подбор модели по задаче и бюджету" style="width:276px;height:562px;object-fit:contain">
+<p class="body" style="text-align:center;margin-top:16px"><b style="color:var(--ink)">Подбор</b> — задача и бюджет в месяц</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center" class="rise">
+<img src="pres/1cee2fda23.webp" alt="Студия цвета 212 Adventurer" style="width:276px;height:562px;object-fit:contain">
+<p class="body" style="text-align:center;margin-top:16px"><b style="color:var(--ink)">Цвет</b> — машина поворачивается за пальцем</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center" class="rise">
+<img src="pres/fa76a92e88.webp" alt="Видеоотзывы владельцев" style="width:276px;height:562px;object-fit:contain">
+<p class="body" style="text-align:center;margin-top:16px"><b style="color:var(--ink)">Отзывы</b> — владельцы, как сторис</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center" class="rise">
+<img src="pres/a3a60be443.webp" alt="Запись на тест-драйв" style="width:276px;height:562px;object-fit:contain">
+<p class="body" style="text-align:center;margin-top:16px"><b style="color:var(--ink)">Тест-драйв</b> — номер, цвет, город</p>
+</div>
+</div>
+</section></div><div class="sl" data-i="5"><section id="club" lang="ru">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">Клуб владельцев BAW</p>
+<h2>Карта, которая сама приводит покупателей</h2>
+<div class="pts">
+<div class="pt rise" style="--i:0"><div class="dot"></div><p><b>Металлическая карта владельца</b> в телефоне — приоритетный сервис и скидки на ТО</p></div>
+<div class="pt rise" style="--i:1"><div class="dot"></div><p><b>«Подарок за друга»</b> — личная ссылка и QR: друг пришёл и купил, владелец получил подарок</p></div>
+<div class="pt rise" style="--i:2"><div class="dot"></div><p><b>Клубные выезды</b> — бездорожье, рыбалка, путешествия с владельцами</p></div>
+<div class="pt rise" style="--i:3"><div class="dot"></div><p><b>Визитка BAW</b> одной кнопкой сохраняется в контакты телефона</p></div>
+</div>
+</div>
+<div class="phones">
+<img class="phone" src="pres/5db433b5fc.webp" alt="Клубная карта на главной">
+<img class="phone" src="pres/7455c153c1.webp" alt="Раздел клуба: карта, соцсети, визитка, QR">
+</div>
+</div>
+<aside>Это система лояльности и рекомендаций: каждый владелец становится каналом продаж.</aside>
+</section></div><div class="sl" data-i="6"><section id="sales" lang="ru" class="limebg">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">Отдел продаж</p>
+<h2>Каждая заявка — на виду</h2>
+<div class="pts">
+<div class="pt rise" style="--i:0"><div class="dot"></div><p><b>Личный кабинет продаж</b> — заявки, кто ответил, через сколько минут, чем закончилось</p></div>
+<div class="pt rise" style="--i:1"><div class="dot"></div><p><b>Отчётность для руководителя</b> — заявки, продажи по рекомендациям и клубным картам</p></div>
+<div class="pt rise" style="--i:2"><div class="dot"></div><p><b>Настроим CRM</b> — подключим вашу или настроим новую: заявки сразу уходят туда, команда работает в привычной системе</p></div>
+<div class="pt rise" style="--i:3"><div class="dot"></div><p><b>Напоминания</b> — заявка без ответа 15 минут, руководитель узнает</p></div>
+</div>
+</div>
+<img class="phone" src="pres/bdb041d422.webp" alt="Кабинет отдела продаж: заявки из приложения">
+</div>
+</section></div><div class="sl" data-i="7"><section id="everywhere" lang="ru">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">Одно приложение — везде</p>
+<h2 style="color:var(--ink);font-size:60px">ИИ-менеджер, сайт, приложение, CRM и продажи — в одной системе</h2>
+<div class="pts">
+<div class="pt rise" style="--i:0"><div class="dot"></div><p><b style="color:var(--ink)">iPhone и Android</b> — иконка BAW на экране, открывается на весь экран, обновляется само</p></div>
+<div class="pt rise" style="--i:1"><div class="dot"></div><p><b style="color:var(--ink)">Установка за 10 секунд</b> — «Поделиться» → «На экран Домой»</p></div>
+<div class="pt rise" style="--i:2"><div class="dot"></div><p><b style="color:var(--ink)">Сайт в браузере и Telegram</b> — на компьютере, планшете и прямо в канале BAW</p></div>
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b style="color:var(--ink)">Дальше — App Store и Google Play</b>. Отдельный сложный этап, и он реализуем</p></div>
+</div>
+</div>
+<div class="phones">
+<img class="phone" src="pres/3246784d3e.webp" alt="Иконка BAW на рабочем столе iPhone">
+<img class="phone" src="pres/555c4eb31a.webp" alt="Экран дилеров BAW с картой салонов">
+</div>
+</div>
+</section></div><div class="sl" data-i="8"><section id="price" lang="ru" class="alt">
+<p class="eyebrow">Стоимость</p>
+<h2>Два варианта запуска</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px">
+<div class="card rise" style="--i:0;border:2px solid var(--lime);padding:48px">
+<p class="pill" style="align-self:flex-start;display:inline-block">Выгоднее</p>
+<p style="font-size:96px;font-weight:900;color:var(--lime);margin:28px 0 0;line-height:1">149 000 ₽</p>
+<p class="cap" style="margin-top:10px">разработка, запуск и публикация</p>
+<p style="font-size:52px;font-weight:800;color:var(--ink);margin:32px 0 0">+ 30 000 ₽ <span style="font-size:30px;color:var(--mut);font-weight:500">в месяц</span></p>
+<p class="cap" style="margin-top:28px">Первый год — 509 000 ₽</p>
+</div>
+<div class="card rise" style="--i:1;padding:48px">
+<p class="pill" style="display:inline-block;background:var(--line);color:var(--ink)">Меньше на старте</p>
+<p style="font-size:96px;font-weight:900;color:var(--ink);margin:28px 0 0;line-height:1">70 000 ₽</p>
+<p class="cap" style="margin-top:10px">разработка, запуск и публикация</p>
+<p style="font-size:52px;font-weight:800;color:var(--ink);margin:32px 0 0">+ 45 000 ₽ <span style="font-size:30px;color:var(--mut);font-weight:500">в месяц</span></p>
+<p class="cap" style="margin-top:28px">Первый год — 610 000 ₽</p>
+</div>
+</div>
+<p class="lead" style="margin-top:32px;color:var(--ink);font-weight:700">Запуск и публикация за 7 дней — приложение и ИИ-менеджер BAW уже готовы на 85%</p>
+<p class="lead" style="margin-top:12px"><b style="color:var(--lime)">Экономия 101 000 ₽</b> в первый год и 180 000 ₽ каждый следующий</p>
+<p class="body" style="margin-top:16px">В ежемесячное сопровождение входит развитие ИИ-менеджера, новые функции, поддержка 24/7, серверы и все инструменты</p>
+</section></div><div class="sl" data-i="9"><section id="next" lang="ru" style="justify-content:center">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">Следующий шаг</p>
+<h1 style="font-size:96px">Посмотрите сами</h1>
+<p class="lead" style="max-width:900px">Демо-версия уже работает — откройте ссылку на телефоне и добавьте BAW на экран «Домой»</p>
+<p style="font-size:40px;font-weight:800;color:var(--lime);margin:40px 0 0"><a href="https://baw.appstoreone.online" style="color:inherit;text-decoration:none">baw.appstoreone.online</a></p>
+<p style="font-size:24px;font-weight:600;color:var(--mut);margin:10px 0 0">Демо-режим работает на мобильных устройствах — iPhone и Android</p>
+<p class="lead" style="max-width:900px;margin-top:40px;color:var(--ink);font-weight:700">Мы уже ведём BAW в соцсетях — знаем бренд, модели и покупателей изнутри</p>
+<p class="lead" style="max-width:900px;margin-top:20px">Предлагаем созвониться с вами и командой: покажем вживую и обсудим запуск</p>
+<p style="font-size:24px;line-height:1.4;color:var(--mut);margin:40px 0 0;max-width:900px">Это демо-режим: возможны неточности и недоработки. Нет ничего невозможного — по вашим материалам и идеям доведём всё до идеала</p>
+</div>
+<img class="phone" src="pres/f84eb2a440.webp" alt="Платёж с вашей машиной в зачёт">
+</div>
+</section></div></div>
+<div id="dots"></div>
+<div id="qr"><img src="pres/qr.png" alt="QR-код демо BAW"><div><b>Откройте на телефоне</b>Наведите камеру на код<br><span>baw.appstoreone.online</span></div></div>
+<div id="hint">Листайте<i></i></div>
+<script>
+(function(){if(window.top!==window){document.getElementById('qr').style.display='none'}})();
+(function(){var D=document.getElementById('deck'),S=[].slice.call(D.querySelectorAll('.sl')),dots=document.getElementById('dots'),cur=-1;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);document.documentElement.style.setProperty('--k',k)}fit();addEventListener('resize',fit);
+S.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Слайд '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)});
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth'})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55){var i=+e.target.dataset.i;e.target.classList.add('on');cur=i;[].forEach.call(dots.children,function(b,j){b.classList.toggle('on',j===i)});var lime=!!e.target.querySelector('section.limebg');document.body.classList.toggle('lime',lime);document.getElementById('hint').classList.toggle('off',i>0);document.getElementById('qr').classList.toggle('hide',i===S.length-1)}})},{root:D,threshold:[.55,.8]});
+S.forEach(function(s){io.observe(s)});
+addEventListener('keydown',function(e){if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
+})();
+</script></body></html>
