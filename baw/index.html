@@ -146,7 +146,15 @@ background:linear-gradient(135deg,#3a3f3c 0%,#1d211f 30%,#2c312e 55%,#151816 80%
 .cin input{flex:1;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0e1110;color:var(--ink);font:inherit}
 .cin button{width:46px;border-radius:14px;background:var(--c2);display:flex;align-items:center;justify-content:center}.cin button.snd{background:var(--lime)}
 .cin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.cin .snd svg{stroke:#0b0d0c}
-.cin button.rec{background:#ff5c5c;animation:ring 1s infinite}
+.cin button.rec{background:rgba(205,239,62,.16);animation:none;color:var(--lime)}
+.cinw{flex:1;position:relative;display:flex}.cinw input{flex:1}
+.vwv{position:absolute;inset:0;border-radius:14px;border:1px solid rgba(205,239,62,.55);background:#0e1110;display:none;align-items:center;gap:10px;padding:0 14px;overflow:hidden}
+.vwv.on{display:flex;animation:vwin .35s ease}
+@keyframes vwin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.vwv b{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;animation:vdot 1.2s ease-in-out infinite}
+@keyframes vdot{50%{opacity:.35}}
+.vwv span{flex:1;display:flex;align-items:center;gap:3px;height:28px}
+.vwv span i{flex:1;max-width:3px;min-width:3px;height:4px;border-radius:3px;background:linear-gradient(#f2f45c,#c4ec3a);transition:height .12s ease}
 /* МЕНЕДЖЕР */
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px}
 .kp div{background:var(--c1);border:1px solid var(--line);border-radius:14px;padding:12px 10px}.kp b{display:block;font-size:22px;font-weight:900}.kp span{font-size:11px;color:var(--mut)}
@@ -216,7 +224,9 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .st iframe{top:0;bottom:0;height:100%}
 .st .bars,.st .hd,.st .cl{text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .st .tapl,.st .tapr{top:80px;bottom:110px;width:30%}
-.st video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.st video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;z-index:1}
+.st video.wide{object-fit:contain}
+.stbg{position:absolute;inset:-40px;background:#000 center/cover no-repeat;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.1);z-index:0}
 .st .mu{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;padding:12px 18px;border-radius:24px;background:rgba(0,0,0,.55);color:#fff;font-weight:700;font-size:13px;backdrop-filter:blur(8px)}.st .mu.on{display:block}
 .st .ldr{position:absolute;inset:0;background:#000 center/cover no-repeat;z-index:1;transition:opacity .5s}.st .ldr.off{opacity:0;pointer-events:none}
 .st .sh2{position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
@@ -421,13 +431,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 <!-- СТОРИС -->
 <div class="st" id="st"><div class="bars" id="stBars"></div><div class="hd"><b id="stN"></b><span id="stM"></span></div><button class="cl" onclick="storyClose()">×</button>
-  <video id="stV" playsinline preload="auto" onended="storyGo(1)"></video><button class="mu" id="stMu" onclick="const V=$('stV');V.muted=false;V.play();this.classList.remove('on')">Включить звук</button><div class="sh2"></div><div class="tapl" onclick="storyGo(-1)"></div><div class="tapr" onclick="storyGo(1)"></div>
+  <div class="stbg" id="stBg"></div><video id="stV" playsinline preload="auto" onended="storyGo(1)"></video><button class="mu" id="stMu" onclick="const V=$('stV');V.muted=false;V.play();this.classList.remove('on')">Включить звук</button><div class="sh2"></div><div class="tapl" onclick="storyGo(-1)"></div><div class="tapr" onclick="storyGo(1)"></div>
   <div class="ft"><button class="cta" onclick="storyClose();lead('Тест-драйв')">Хочу такой же — тест-драйв</button></div></div>
 
 <!-- ЧАТ -->
 <div class="ov" id="chat"><div class="ovh"><div><div class="h2 lm" style="font-size:20px">Спросите BAW</div><div class="mut">Отвечаем сразу, голосом или текстом</div></div><button class="x" onclick="closeOv('chat')">×</button></div>
   <div class="ovb"><div class="msgs" id="msgs"></div><div style="padding:6px 16px" class="chips" id="qch"></div></div>
-  <div class="cin"><input id="cIn" placeholder="Ваш вопрос" onkeydown="if(event.key==='Enter')ask()"><button id="mic" onclick="micGo()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button class="snd" onclick="ask()"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div></div>
+  <div class="cin"><div class="cinw"><input id="cIn" placeholder="Ваш вопрос" onkeydown="if(event.key==='Enter')ask()"><div class="vwv" id="vWv"><b></b><span></span></div></div><button id="mic" onclick="micGo()"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button class="snd" onclick="ask()"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div></div>
 
 <!-- ОТДЕЛ ПРОДАЖ -->
 <div class="ov" id="mgr"><div class="ovh"><div><div class="mut">Так видит отдел продаж</div><div class="h2 lm" style="font-size:20px">Заявки из приложения</div></div><button class="x" onclick="closeOv('mgr')">×</button></div>
@@ -525,8 +535,9 @@ $('mGrid').innerHTML=M.map(m=>'<div class="mc" onclick="studio(\''+m.id+'\')"><d
 $('hRings').innerHTML=R.map((r,i)=>'<div class="ring" onclick="storyOpen('+i+')"><div class="r"><i style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"></i></div>'+r[1].split(' ')[0]+'</div>').join('');
 let SI=0,ST=null;
 function storyOpen(i){SI=i;requestAnimationFrame(stTick);try{SEEN.add(R[i][0]);LS.s('seen',[...SEEN])}catch(e){}$('st').classList.add('on');if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(backAll)}storyDraw()}
+const WIDE=new Set(['28daeb82','427149c9','b725633c','dbf2fa91']);
 function storyDraw(){const r=R[SI],v=RT[r[0]],k=v[0].slice(0,8);$('stN').textContent=r[1];$('stM').textContent=r[2]+', '+r[3];
- const V=$('stV');V.poster='st/'+k+'.jpg';V.src='st/'+k+'.mp4';V.currentTime=0;V.muted=false;const pr=V.play();pr&&pr.catch(()=>{V.muted=true;V.play().catch(()=>{});$('stMu').classList.add('on')});
+ const V=$('stV');$('stBg').style.backgroundImage='url(st/'+k+'.jpg)';V.classList.toggle('wide',WIDE.has(k));V.poster='st/'+k+'.jpg';V.src='st/'+k+'.mp4';V.currentTime=0;V.muted=false;const pr=V.play();pr&&pr.catch(()=>{V.muted=true;V.play().catch(()=>{});$('stMu').classList.add('on')});
  const nx=R[SI+1];if(nx){const l=document.createElement('link');l.rel='preload';l.as='video';l.href='st/'+RT[nx[0]][0].slice(0,8)+'.mp4';document.head.appendChild(l)}
  $('stBars').innerHTML=R.map((x,j)=>'<i><b style="width:'+(j<SI?100:0)+'%"></b></i>').join('');hap()}
 function stTick(){const V=$('stV'),b=$('stBars').children[SI];if(b&&V.duration)b.firstChild.style.width=(V.currentTime/V.duration*100)+'%';if($('st').classList.contains('on'))requestAnimationFrame(stTick)}
@@ -646,8 +657,14 @@ function ask(q,key){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').val
  else a='Хороший вопрос — точно ответит менеджер. Оставьте номер, перезвоним в течение 15 минут';
  if(k){CX.asked.add(k);CX.topic=k}
  if(ASKED===3&&!CX.phone&&!/номер/.test(a))a+='<br><br>Хотите, менеджер перезвонит и ответит на всё сразу? Напишите номер';bot(a);$('qch').innerHTML=''}
+let VWT=null,VWA=null;
+function vwOn(){const w=$('vWv'),sp=w.querySelector('span');const n=Math.max(18,Math.floor((w.offsetWidth||220)/6));sp.innerHTML='<i></i>'.repeat(n);w.classList.add('on');const bars=[...sp.children];
+ let lvl=()=>.35+Math.random()*.5;
+ try{navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const C=new (window.AudioContext||window.webkitAudioContext)(),src=C.createMediaStreamSource(st),an=C.createAnalyser();an.fftSize=256;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);VWA={st,C};lvl=()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));return Math.min(1,m/40+.08)}}).catch(()=>{})}catch(e){}
+ let t=0;clearInterval(VWT);VWT=setInterval(()=>{t+=.35;const L=lvl();bars.forEach((b,i)=>{const h=4+L*24*(.45+.55*Math.abs(Math.sin(t+i*.55)))*(.6+Math.random()*.4);b.style.height=h.toFixed(1)+'px'})},90)}
+function vwOff(){clearInterval(VWT);$('vWv').classList.remove('on');if(VWA){try{VWA.st.getTracks().forEach(x=>x.stop());VWA.C.close()}catch(e){}VWA=null}}
 let REC=null;function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Голос в этом браузере недоступен — напишите текстом');if(REC){REC.stop();return}
- REC=new SR();REC.lang='ru-RU';REC.interimResults=false;$('mic').classList.add('rec');REC.onresult=e=>{VOICE=1;ask(e.results[0][0].transcript)};REC.onend=()=>{$('mic').classList.remove('rec');REC=null};REC.onerror=()=>toast('Не расслышал — попробуйте ещё раз');REC.start();hap('medium')}
+ REC=new SR();REC.lang='ru-RU';REC.interimResults=false;$('mic').classList.add('rec');vwOn();REC.onresult=e=>{VOICE=1;ask(e.results[0][0].transcript)};REC.onend=()=>{$('mic').classList.remove('rec');vwOff();REC=null};REC.onerror=()=>{vwOff();toast('Не расслышал — попробуйте ещё раз')};REC.start();hap('medium')}
 calc();blks[0].classList.add('vis');
 
 /* v3: главная — сторис, кино, модели, подбор, экран подстраивается */
