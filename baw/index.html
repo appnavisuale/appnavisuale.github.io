@@ -860,7 +860,7 @@ $('hRings0').innerHTML=R.map((r,i)=>'<div class="ring'+(SEEN.has(r[0])?' seen':'
 if(QU.size>1)QU=new Set([[...QU][0]]);const chipH=()=>USE.map(u=>'<button data-u="'+u[0]+'"'+(QU.has(u[0])?' class="on"':'')+'>'+u[1]+'</button>').join('');$('qUse').innerHTML='<div class="mq" id="qMq">'+chipH()+chipH()+'</div>';
 $('qUse').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;QU=new Set([u]);$('qUse').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.u===u));LS.s('use',[u]);hap();mqSnap(b);quiz()};
 /* магнит: выбранная плашка мягко встаёт целиком к левому краю, потом лента едет дальше с того же места */
-const PACE=14;let MQT=48;let MQR=null;
+const PACE=7;let MQT=48;let MQR=null;
 function mqSnapC(b){const m=$('cMq');if(!m)return;const W2=m.scrollWidth/2,cur=new DOMMatrixReadOnly(getComputedStyle(m).transform).m41;m.style.animation='none';m.style.transform='translate3d('+cur+'px,0,0)';void m.offsetWidth;let x=18-b.offsetLeft;while(x<-W2)x+=W2;while(x>0)x-=W2;m.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';m.style.transform='translate3d('+x+'px,0,0)';clearTimeout(m._t);m._t=setTimeout(()=>{const T=Math.max(20,W2/PACE),p=(x+W2)/W2;m.style.transition='';m.style.transform='';m.style.animation='mq '+T+'s linear infinite';m.style.animationDelay=(-p*T)+'s'},5000)}
 function mqSnap(b){const q=$('qUse'),m=$('qMq');if(!m)return;const W2=m.scrollWidth/2;const cur=new DOMMatrixReadOnly(getComputedStyle(m).transform).m41;
  m.style.animation='none';m.style.transform='translate3d('+cur+'px,0,0)';void m.offsetWidth;
@@ -990,6 +990,9 @@ document.addEventListener('pointerdown',e=>{el=e.target.closest('.mq,.tr');if(!e
 document.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-x0;if(!mv&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-y0))mv=1;if(mv)a.currentTime=(((t0+sg*dx/sp)%d)+d)%d},{passive:true});
 const up=()=>{if(!on)return;on=0;a.play();if(mv){const k=ev=>{ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',k,true)};document.addEventListener('click',k,true);setTimeout(()=>document.removeEventListener('click',k,true),60)}};
 ['pointerup','pointercancel'].forEach(x=>document.addEventListener(x,up,{passive:true}))})();
+
+/* одна спокойная скорость у всех лент: PACE пикселей в секунду, везде и всегда */
+setInterval(()=>document.querySelectorAll('.mq,.tr').forEach(el=>{const a=el.getAnimations()[0];if(!a||a.playState!=='running')return;const d=a.effect.getComputedTiming().duration/1000,W2=el.scrollWidth/2;if(!d||!W2)return;const r=PACE/(W2/d);if(Math.abs(a.playbackRate-r)>.02)a.playbackRate=r}),700);
 </script>
 </body>
 </html>
