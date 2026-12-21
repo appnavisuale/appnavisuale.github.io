@@ -555,23 +555,53 @@ function mgrDraw(){const L=LS.g('leads',[]).concat(SAMPLE),ag=t=>{const m=Math.r
   return '<div class="ld"><div class="t"><span>№'+x.no+', '+ag(x.t)+'</span>'+tm+'</div><h4>'+x.n+' — '+x.m+'</h4><p>'+x.c+'</p><span class="tag">'+x.kind+'</span>'+(x.ref?'<span class="tag rf">по рекомендации '+x.ref.n+', карта '+x.ref.no+'</span>':'')+(x.rv?'<p class="mut" style="margin-top:6px">Смотрел отзыв '+x.rv.who+' про '+x.rv.model+'</p>':'')+(x.rv?'<p style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(205,239,62,.1);font-size:12px">Начните со слов «Вы смотрели отзыв '+x.rv.who.split(' ')[0]+' про '+x.rv.model.replace('212 ','')+'»</p>':'')+(x.q?'<p class="mut" style="margin-top:6px">Подбор — '+x.q.use.join(', ')+', до '+fm(x.q.budget)+' ₽/мес, подошла '+x.q.model+'</p>':'')+'<div class="st9">'+STS.map((s,k)=>'<button class="'+(x.st===k?'on':'')+'" onclick="mgrSt('+i+','+k+')">'+s+'</button>').join('')+'</div></div>'}).join('')}
 function mgrSt(i,k){const L=LS.g('leads',[]);if(i<L.length){L[i].st=k;LS.s('leads',L)}else SAMPLE[i-L.length].st=k;hap();mgrDraw()}
 /* ---------- консультант ---------- */
-const QCH=['Сколько стоит Adventurer?','Какой платёж в кредит?','Что в наличии?','Где ближайший салон?','Записаться на тест-драйв'];
-let ASKED=0,VOICE=0;
-function chatOpen(){openOv('chat');if(!$('msgs').children.length)bot('Здравствуйте! Я консультант BAW. Спросите про модели, цены, кредит, трейд-ин или салоны — отвечу сразу');$('qch').innerHTML=QCH.map(q=>'<button onclick="ask(\''+q+'\')">'+q+'</button>').join('')}
+/* консультант: помнит разговор, понимает города, подсказки по смыслу */
+let ASKED=0,VOICE=0;const CX={m:null,city:null,topic:null,asked:new Set(),phone:0};
+const CITY_RE=[[/москв|подмосков/,'Москва'],[/благовещ|амур/,'Благовещенск'],[/якут|саха/,'Якутск'],[/хабаров/,'Хабаровск'],[/владивост|артём|артем|примор/,'Артём (Владивосток)'],[/магадан|колым/,'Магадан'],[/петербург|питер|спб/,'Санкт-Петербург'],[/новосиб/,'Новосибирск'],[/екатеринб/,'Екатеринбург'],[/краснодар|кубан/,'Краснодар'],[/иркутск/,'Иркутск'],[/красноярск/,'Красноярск']];
+const LNK=(t,js)=>' <a onclick="'+js+'" style="color:var(--lime);font-weight:700">'+t+' →</a>';
+function cxModel(l){return M.find(x=>{const k=x.n.toLowerCase().replace('212 ','').split(' ')[0];return l.indexOf(k)!==-1})||(/дизел/.test(l)?M.find(x=>x.id==='advd'):null)||(/пикап|pickup/.test(l)?M.find(x=>x.id==='pick'):null)||(/минивэн|мпв|mpv|7 мест|9 мест|семь мест/.test(l)?M.find(x=>x.id==='mpv'):null)||(/грузовик|борт/.test(l)?M.find(x=>x.id==='truck'):null)||(/гаоди|гауди/.test(l)?M.find(x=>x.id==='gao'):null)||(/чанфен|changf/.test(l)?M.find(x=>x.id==='chf'):null)||(/маверо|т10|t10/.test(l)?M.find(x=>x.id==='mav'):null)||(/машинист/.test(l)?M.find(x=>x.id==='mach'):null)||(/adventur|адвенч|эдвенч/.test(l)?M[0]:null)}
+function sugg(){const m=CX.m||QF||M[0],n=m.n.replace('212 ',''),o=[];
+ const add=(k,q)=>{if(!CX.asked.has(k))o.push([k,q])};
+ if(CX.topic==='price'){add('pay','Какой платёж за '+n+'?');add('ti','Сдать свою машину в зачёт');add('td','Записаться на тест-драйв')}
+ else if(CX.topic==='pay'){add('td','Записаться на тест-драйв');add('ti','А если сдать свою машину?');add('stock','Есть в наличии?')}
+ else if(CX.topic==='city'){add('td','Записаться на тест-драйв');add('call','Пусть менеджер перезвонит');add('stock','Что в наличии?')}
+ else if(CX.topic==='off'){add('cmp','Чем отличается Diesel?');add('price','Сколько стоит '+n+'?');add('td','Записаться на тест-драйв')}
+ else{add('price','Сколько стоит '+n+'?');add('pay','Какой платёж в кредит?');add('dl','Где ближайший салон?');add('off','Проедет ли по бездорожью?')}
+ ['price','pay','dl','stock','ti','td','war','off'].forEach(k=>{const Q={price:'Сколько стоит '+n+'?',pay:'Какой платёж в кредит?',dl:'Где ближайший салон?',stock:'Что в наличии?',ti:'Сдать свою машину в зачёт',td:'Записаться на тест-драйв',war:'Какая гарантия?',off:'Проедет ли по бездорожью?'};if(o.length<3)add(k,Q[k])});
+ const seen=new Set();$('qch').innerHTML=o.filter(x=>!seen.has(x[0])&&seen.add(x[0])).slice(0,3).map(x=>'<button data-k="'+x[0]+'">'+x[1]+'</button>').join('');
+ $('qch').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent,b.dataset.k))}
+function chatOpen(){openOv('chat');if(!$('msgs').children.length){const h=new Date().getHours(),g=h>=19||h<7?'Добрый вечер':h<12?'Доброе утро':'Добрый день';
+ bot(g+'! Я консультант BAW.'+(QF?' Вижу, вам подходит '+QF.n+' — '+fm(mo(QF))+' ₽ в месяц.':'')+(RVM?' Вы смотрели отзыв '+RVM.who.split(' ')[0]+' про '+RVM.m.n+'.':'')+' Что подсказать?')}sugg()}
 function addMsg(t,u){const d=document.createElement('div');d.className='mg '+(u?'u':'a');d.innerHTML=t;$('msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
 function bot(t){setTimeout(()=>{addMsg(t);hap('soft');if(VOICE&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ru-RU';speechSynthesis.speak(u)}},450)}
-function ask(q){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').value='';addMsg(t,1);ASKED++;const l=t.toLowerCase(),m=M.find(x=>l.indexOf(x.n.toLowerCase().replace('212 ','').split(' ')[0])!==-1)||(/adventur|адвенч|212/.test(l)?M[0]:null);
- const ph=t.replace(/\D/g,'');if(ph.length>=10){const L=LS.g('leads',[]);L.unshift({no:1000+L.length,kind:'Консультант',n:'Из чата',m:(m||M[0]).n,c:'—',t:Date.now(),st:0,ref:REF||null,q:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_quiz'))}catch(e){return null}})(),rv:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_rev'))}catch(e){return null}})()});LS.s('leads',L);return bot('✓ Заявка в CRM принята. Менеджер перезвонит в течение 15 минут'+(REF?', с пометкой «по рекомендации»':''))}
- let a;if(/цен|стоит|стоимост|сколько/.test(l)&&!/плат|кредит/.test(l))a=m?'BAW '+m.n+' — от '+fm(m.p)+' ₽. В кредит от '+fm(pay(m.p,20,7,9,0))+' ₽ в месяц':'Цены от 2 700 000 ₽ (MPV) до 5 590 000 ₽ (Changfeng). Какая модель интересует?';
- else if(/кредит|плат|рассроч|ипотек/.test(l))a='ВТБ от 9%, взнос от 0%, до 7 лет. Совкомбанк от 9,9%. '+(m?m.n+' — около '+fm(pay(m.p,20,7,9,0))+' ₽ в месяц при взносе 20%':'Например, Adventurer — около '+fm(pay(4399000,20,7,9,0))+' ₽ в месяц')+'. Решение за 15–30 минут';
- else if(/налич/.test(l))a='Adventurer, Diesel, Changfeng, Gaodi, Pickup, MPV и грузовик — в наличии. Точное наличие в вашем городе уточнит менеджер — оставьте номер';
- else if(/салон|дилер|где|адрес|город/.test(l))a='Салоны — Благовещенск, Якутск, Хабаровск, Артём (Владивосток), Магадан, скоро Москва. <a onclick="closeOv(\'chat\');go(\'dealers\');nearest()" style="color:var(--lime);font-weight:700">Найти ближайший →</a>';
- else if(/трейд|сдать|зачёт|зачет/.test(l))a='Оцениваем вашу машину, сумма идёт в зачёт, уезжаете на новом BAW в тот же день. <a onclick="closeOv(\'chat\');go(\'credit\')" style="color:var(--lime);font-weight:700">Посчитать платёж →</a>';
- else if(/гаранти/.test(l))a='Гарантия 5 лет или 150 000 км';
- else if(/просвет|клиренс|проход|бездорож|угол/.test(l))a='212 Adventurer — просвет 235 мм, угол въезда 40,3°. <a onclick="closeOv(\'chat\');studio(\'adv\',\'offroad\')" style="color:var(--lime);font-weight:700">Проверить наклоном телефона →</a>';
- else if(/тест|драйв|запис/.test(l)){a='Отлично! Напишите номер телефона — менеджер перезвонит за 15 минут и подберёт время'}
- else a='Уточню у менеджера. Оставьте номер — перезвоним в течение 15 минут';
- if(ASKED===2&&!/номер/.test(a))a+='<br><br>Хотите, менеджер перезвонит? Напишите номер телефона';bot(a)}
+function ask(q,key){const t=(q||$('cIn').value).trim();if(!t)return;$('cIn').value='';addMsg(t,1);ASKED++;const l=t.toLowerCase();
+ const m=cxModel(l);if(m)CX.m=m;const M0=CX.m||QF||M[0];const cityHit=CITY_RE.find(c=>c[0].test(l));if(cityHit)CX.city=cityHit[1];
+ const ph=t.replace(/\D/g,'');if(ph.length>=10){CX.phone=1;const L=LS.g('leads',[]);L.unshift({no:1000+L.length,kind:'Консультант',n:'Из чата',m:M0.n,c:CX.city||'—',t:Date.now(),st:0,ref:REF||null,q:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_quiz'))}catch(e){return null}})(),rv:(()=>{try{return JSON.parse(sessionStorage.getItem('baw_rev'))}catch(e){return null}})(),chat:[...$('msgs').querySelectorAll('.mg.u')].map(x=>x.textContent).slice(-5)});LS.s('leads',L);CX.asked.add('call');CX.asked.add('td');
+  bot('Готово, заявка у менеджера: '+M0.n+(CX.city?', '+CX.city:'')+'. Перезвоним в течение 15 минут'+(REF?', с пометкой «по рекомендации»':'')+(new Date().getHours()>=19?' — или утром с 09:00, если сейчас поздно':''));return sugg()}
+ let a,k=key||'';
+ if(/^(привет|здравств|добр)/.test(l))a='Здравствуйте! Подскажу по моделям, цене, кредиту и салонам. С чего начнём?';
+ else if(/спасиб|благодар/.test(l))a='Пожалуйста! Если удобно, оставьте номер — менеджер ответит на всё остальное за 15 минут';
+ else if(cityHit&&!/цен|стоит|плат|кредит/.test(l)){k='city';const c=cityHit[1],d=DL.find(x=>x.c.indexOf(c.split(' ')[0])===0);
+  if(d&&!d.soon)a='В '+(c==='Артём (Владивосток)'?'Артёме':c.replace(/а$/,'е').replace(/ск$/,'ске').replace(/н$/,'не'))+' есть салон — '+d.n+', '+d.a+', '+d.t+'.'+LNK('Маршрут',"window.open('https://yandex.ru/maps/?text='+encodeURIComponent('"+d.c+" "+d.a+"'))");
+  else if(c==='Москва')a='Салон в Москве откроется скоро. Купить можно уже сейчас — менеджер расскажет, как оформить и получить машину. Оставьте номер, перезвоним за 15 минут';
+  else a='В '+c+' салона пока нет. Ближайшие — Хабаровск, Благовещенск, Якутск, Артём и Магадан, скоро Москва. Менеджер подскажет, как удобнее купить из вашего города — оставьте номер'}
+ else if(/сравн|отлича|разниц|чем.*луч/.test(l)){k='cmp';a='212 Adventurer RUS — бензин, от 4 399 000 ₽. Adventurer Diesel — дизель и площадка под лебёдку с завода, от 4 570 000 ₽. Gaodi — узкий кузов для лесных троп, Changfeng — городской дизайн и панорамная крыша. Для чего машина — подберу точнее'}
+ else if(/цен|стоит|стоимост|сколько/.test(l)&&!/плат|кредит|мес/.test(l)){k='price';a=m||CX.m?'BAW '+M0.n+' — от '+fm(M0.p)+' ₽. В кредит от '+fm(mo(M0))+' ₽ в месяц.'+LNK('Открыть студию',"closeOv('chat');studio('"+M0.id+"')"):'Цены от 2 700 000 ₽ (MPV) до 5 590 000 ₽ (Changfeng). Какая модель интересует?'}
+ else if(/кредит|плат|рассроч|в месяц|ежемес/.test(l)){k='pay';a=M0.n+' — около '+fm(mo(M0))+' ₽ в месяц при взносе 20% на 7 лет, ВТБ от 9%. Взнос можно от 0%. Решение за 15–30 минут.'+LNK('Посчитать свой',"closeOv('chat');CM='"+M0.id+"';go('credit')")}
+ else if(/налич/.test(l)){k='stock';a='Adventurer, Diesel, Changfeng, Gaodi, Pickup, MPV и грузовик — есть в наличии. Точное наличие и цвета'+(CX.city?' в '+CX.city:' в вашем городе')+' уточнит менеджер — оставьте номер'}
+ else if(/цвет|окрас/.test(l)){k='color';a='212 Adventurer RUS — 8 цветов: чёрный, хаки, белый, серый, лунно-серый, серебристый, красный и жёлтый.'+LNK('Перекрасить в студии',"closeOv('chat');studio('adv','color')")}
+ else if(/салон|дилер|где|адрес|ближайш/.test(l)){k='dl';a='Салоны — Благовещенск, Якутск, Хабаровск, Артём (Владивосток), Магадан, скоро Москва. Из какого вы города?'+LNK('Найти ближайший',"closeOv('chat');go('dealers');nearest()")}
+ else if(/трейд|сдать|зачёт|зачет|свою машин|старую/.test(l)){k='ti';a='Оценим вашу машину, сумма идёт в зачёт — платёж сразу меньше.'+LNK('Посчитать с моей машиной',"closeOv('chat');go('credit');$('tiOn').click()")}
+ else if(/гаранти/.test(l)){k='war';a='Гарантия 5 лет или 150 000 км'}
+ else if(/мест|семь|семей|детьми|дет/.test(l)){k='fam';a='Для семьи — MPV на 7 или 9 мест, от 2 700 000 ₽, или 212 Adventurer: 5 мест и рама для дальних поездок'}
+ else if(/груз|кузов|тонн|работ/.test(l)){k='work';a='212 Pickup — тонна в кузове, от 5 099 000 ₽. Для перевозок — бортовой грузовик, платформа 3×2 м, от 2 900 000 ₽'}
+ else if(/просвет|клиренс|проход|бездорож|угол|брод|лес/.test(l)){k='off';a='212 Adventurer — рама, полный привод с понижающей, просвет 235 мм, угол въезда 40,3°.'+LNK('Проверить наклоном телефона',"closeOv('chat');studio('adv','offroad')")}
+ else if(/тест|драйв|запис|посмотреть вживую|приехать/.test(l)){k='td';a='Отлично! Напишите номер телефона — менеджер перезвонит за 15 минут и подберёт время'+(CX.city?' в '+CX.city:'')}
+ else if(/перезвон|позвон|связ|менеджер/.test(l)){k='call';a='Напишите номер — менеджер перезвонит в течение 15 минут'}
+ else if(/хочу|купить|покупк|беру/.test(l)){k='buy';a='Отличный выбор!'+(CX.city?'':' Из какого вы города? Подскажу ближайший салон.')+' Или сразу оставьте номер — менеджер оформит всё за один звонок'}
+ else a='Хороший вопрос — точно ответит менеджер. Оставьте номер, перезвоним в течение 15 минут';
+ if(k){CX.asked.add(k);CX.topic=k}
+ if(ASKED===3&&!CX.phone&&!/номер/.test(a))a+='<br><br>Хотите, менеджер перезвонит и ответит на всё сразу? Напишите номер';bot(a);setTimeout(sugg,500)}
 let REC=null;function micGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Голос в этом браузере недоступен — напишите текстом');if(REC){REC.stop();return}
  REC=new SR();REC.lang='ru-RU';REC.interimResults=false;$('mic').classList.add('rec');REC.onresult=e=>{VOICE=1;ask(e.results[0][0].transcript)};REC.onend=()=>{$('mic').classList.remove('rec');REC=null};REC.onerror=()=>toast('Не расслышал — попробуйте ещё раз');REC.start();hap('medium')}
 calc();blks[0].classList.add('vis');
