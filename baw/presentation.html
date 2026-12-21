@@ -298,6 +298,9 @@ body.lime #dots button{background:rgba(11,13,12,.3)}body.lime #dots button.on{ba
 #hint i{display:block;width:1px;height:26px;margin:8px auto 0;background:currentColor;animation:hd 1.6s ease-in-out infinite}
 @keyframes hd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .sl section img{opacity:0;transition:opacity .5s ease}.sl section img.ld{opacity:1}
+/* статично — без анимации при листании (руководитель 21.12.2026) */
+.sl section *:not(img){transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
+.sl section img{transform:none!important;transition:opacity .4s ease!important;transition-delay:0s!important}.sl section img.ld{opacity:1!important}
 </style></head><body class="lime">
 <div id="deck"><div class="sl" data-i="0"><section id="cover" lang="ru" class="limebg">
 <div class="split">
