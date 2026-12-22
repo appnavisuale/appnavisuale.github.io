@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ru">
 <head><script>(function(){try{var q=location.search,h=location.hash;if(/[?&]app=1/.test(q)||/tgWebApp/.test(h+q)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;if(innerWidth>=1100&&matchMedia("(hover:hover) and (pointer:fine)").matches&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))location.replace("desktop.html"+q)}catch(e){}})()</script>
-<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="BAW"><meta name="application-name" content="BAW"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="BAW"><meta name="application-name" content="BAW"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>/* ролик главного экрана: свой короткий файл под выбор гостя, известен ещё до отрисовки */
 var HS9={off:'off',hunt:'fam',fam:'fam',work:'work',biz:'city',city:'city'},HK9=(function(){try{return HS9[JSON.parse(localStorage.getItem('baw_use'))[0]]||'off'}catch(e){return 'off'}})();
 (function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='hero_'+HK9+'.jpg?v=1';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797949952"><script>/* свежая версия при каждом открытии */(function(){const B='1797949952';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797950200"><script>/* свежая версия при каждом открытии */(function(){const B='1797950200';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="https://baw.appstoreone.online/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://baw.appstoreone.online/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://baw.appstoreone.online/icon-192.png">
@@ -1087,7 +1087,16 @@ html.dk9 #bLast video{display:none!important}
 html.dk9 #bLast{background:#0b0d0c url(sunset.jpg) 70% center/cover no-repeat!important}
 html.dk9 #s-home .blk:nth-child(7) #hCard{width:470px;justify-self:center}
 
+/* экран до самых краёв: в приложении с экрана «Домой» фон идёт под часы и островок; 100vh — чтобы снизу не оставалось полосы */
+html.sa9,html.sa9 body{height:100vh}
+html.sa9 .wrap,html.sa9 .ov:not(#studio),html.sa9 .sheet,html.sa9 .st{bottom:auto;height:100vh}
+/* мягкий доводчик на телефоне: страницы ведёт pager9 (ниже), стандартное резкое примагничивание выключено */
+html.pg9 #s-home,html.pg9 #shw{scroll-snap-type:none!important}
+html.pg9 #s-home,html.pg9 #s-home .blk,html.pg9 #s-home .rv9,html.pg9 #s-home .chips,html.pg9 #s-home .pc,html.pg9 #s-home .mq,html.pg9 #s-home .rings,html.pg9 #s-home .pdw,html.pg9 #s-home .lq9,html.pg9 #s-home .stage,html.pg9 #s-home #hCard{touch-action:pan-x!important}
+html.pg9 #shw,html.pg9 #shw .shs{touch-action:none!important}
+html.pg9 #s-home #hRev9,html.pg9 #s-home #hRings0{touch-action:none!important;scroll-snap-type:none!important}
 </style>
+<script>if(navigator.standalone===true)document.documentElement.classList.add('sa9')</script>
 </head>
 <body><script>window.DK9=1;(function(){try{if(window.DK9&&innerWidth>=1100&&matchMedia("(hover:hover) and (pointer:fine)").matches||/[?&]dk(=|&|$)/.test(location.search))document.documentElement.classList.add("dk9");var v9=(location.search.match(/[?&]v=([A-D])/)||[])[1];document.documentElement.classList.add("dk"+(v9||"A"));document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('#s-home p.mut'),function(p){p.textContent=p.textContent.replace('Наклоните телефон или ведите пальцем — машина повернётся','Ведите мышкой по машине — она повернётся').replace('листайте пальцем','нажмите, чтобы смотреть')})})}catch(e){}})()</script><div id="sb9" aria-hidden="true"></div><div id="dkLogo" onclick="go('home')"><img src="BAW_logo_lime.png" alt="BAW OFFICIAL RUSSIA"></div><div id="dkR"><a href="tel:+79361212212">+7 (936) 1-212-212</a><button onclick="lead('Тест-драйв')">Тест-драйв</button></div>
 <div class="wrap" id="wrap9">
@@ -1760,8 +1769,53 @@ document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX
 (()=>{const L=[];const add=u=>{if(u&&L.indexOf(u)<0)L.push(u)};try{Object.values(PIMG).forEach(add);M.forEach(m=>{add(m.img);if(DIM[m.id]){add('d_'+m.id+'_f.webp');add('d_'+m.id+'_s.webp')}});COLS.forEach(c=>add('col_'+c[0]+'.webp'));COLS.forEach(c=>{if(c[0]!=='cernyj'){add('d_adv_f_'+c[0]+'.webp');add('d_adv_s_'+c[0]+'.webp')}})}catch(e){}
  window.IMGKEEP=[];const go9=()=>{let i=0;const n=()=>{if(i>=L.length)return;const im=new Image();im.decoding='async';im.src=L[i++];IMGKEEP.push(im);(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(n,30))};n();n()};window.requestIdleCallback?requestIdleCallback(go9,{timeout:1500}):setTimeout(go9,600)})();
 
+/* мягкий доводчик: страница идёт за пальцем, после отпускания плавно доезжает с его же скоростью, без рывка и перелёта.
+   Главная листается по вертикали, «Модели» по горизонтали. Мышь и тачпад — как раньше, средствами браузера */
+(()=>{if(!matchMedia('(pointer:coarse)').matches||!('ontouchstart' in window))return;document.documentElement.classList.add('pg9');
+const W=.0085; /* мягкость: меньше — плавнее и дольше */
+function pager9(el,vert){const P=vert?'scrollTop':'scrollLeft',size=()=>vert?el.clientHeight:el.clientWidth,last=()=>Math.round((vert?el.scrollHeight:el.scrollWidth)/(size()||1))-1;
+ let idx=0,raf=0,t0=null,lock=0,from=0,pts=[],prev=0,mid=0;
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ const glide=(i,v)=>{stop();idx=Math.max(0,Math.min(last(),i));const to=idx*size(),A=el[P]-to;if(Math.abs(A)<1){el[P]=to;return}
+  const m=W*Math.abs(A);v=Math.max(-m,Math.min(m,v));const b=v+W*A;let s=null;
+  const f=n=>{if(s===null)s=n;const t=n-s,x=(A+b*t)*Math.exp(-W*t);if(Math.abs(x)<.5&&t>50){el[P]=to;raf=0;return}el[P]=to+x;raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+ const pos=e=>vert?e.touches[0].clientY:e.touches[0].clientX,oth=e=>vert?e.touches[0].clientX:e.touches[0].clientY;
+ el.addEventListener('touchstart',e=>{if(e.touches.length>1)return;mid=raf;if(raf)stop();else idx=Math.round(el[P]/(size()||1));t0=[pos(e),oth(e)];from=el[P];lock=0;pts=[[e.timeStamp,t0[0]]]},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!t0||e.touches.length>1)return;const p=pos(e),d=p-t0[0],o=oth(e)-t0[1];
+  if(!lock){if(Math.abs(d)<4&&Math.abs(o)<4)return;lock=Math.abs(d)>Math.abs(o)?1:-1;if(lock>0){t0[0]=p;if(vert&&DRAG){DRAG=null;applyTilt()}}}
+  if(lock<0)return;if(e.cancelable)e.preventDefault();pts.push([e.timeStamp,p]);while(pts.length>2&&e.timeStamp-pts[0][0]>90)pts.shift();
+  el[P]=Math.max(0,Math.min(last()*size(),from-(p-t0[0])))},{passive:false});
+ const end=e=>{if(!t0||e.touches.length)return;t0=null;const h=size()||1,x=el[P]/h;if(lock<=0){glide(Math.round(x),0);return}
+  const a=pts[0],z=pts[pts.length-1],v=e.timeStamp-z[0]>80||z[0]===a[0]?0:-(z[1]-a[1])/(z[0]-a[0]);let i=idx;
+  if(Math.abs(v)>.2)i=!mid&&(x-idx)*v<0?idx:idx+Math.sign(v);else if(Math.abs(x-idx)>.15)i=idx+Math.sign(x-idx);
+  glide(Math.max(idx-1,Math.min(idx+1,i)),v)};
+ el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',end,{passive:true});
+ /* поворот экрана или возврат на вкладку — снова ровно по странице */
+ new ResizeObserver(()=>{const h=size();if(!h){stop();t0=null;prev=0;return}if(h===prev)return;if(!prev)idx=Math.round(el[P]/h);prev=h;stop();el[P]=idx*h}).observe(el);
+ return i=>glide(i,0)}
+const H=pager9($('s-home'),true),S9=pager9($('shw'),false);
+/* сторис: лента едет за пальцем и мягко доезжает, карточка встаёт ровно по краю — и влево, и вправо */
+function strip9(el){if(!el)return;const K=.0055;let raf=0,t0=null,lock=0,from=0,pts=[];
+ const stop=()=>{cancelAnimationFrame(raf);raf=0},max=()=>Math.max(0,el.scrollWidth-el.clientWidth);
+ const stops=()=>{const c=[...el.children],m=max();return c.length?[...new Set(c.map(x=>Math.min(m,x.offsetLeft-c[0].offsetLeft)))]:[0]};
+ const glide=(to,v)=>{stop();const A=el.scrollLeft-to;if(Math.abs(A)<1){el.scrollLeft=to;return}const m=K*Math.abs(A);v=Math.max(-m,Math.min(m,v));const b=v+K*A;let s=null;
+  const f=n=>{if(s===null)s=n;const t=n-s,x=(A+b*t)*Math.exp(-K*t);if(Math.abs(x)<.5&&t>50){el.scrollLeft=to;raf=0;return}el.scrollLeft=to+x;raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+ el.addEventListener('touchstart',e=>{if(e.touches.length>1)return;stop();const t=e.touches[0];t0=[t.clientX,t.clientY];from=el.scrollLeft;lock=0;pts=[[e.timeStamp,t0[0]]]},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!t0||e.touches.length>1)return;const t=e.touches[0],d=t.clientX-t0[0],o=t.clientY-t0[1];
+  if(!lock){if(Math.abs(d)<4&&Math.abs(o)<4)return;lock=Math.abs(d)>=Math.abs(o)?1:-1;if(lock>0)t0[0]=t.clientX}
+  if(lock<0)return;if(e.cancelable)e.preventDefault();pts.push([e.timeStamp,t.clientX]);while(pts.length>2&&e.timeStamp-pts[0][0]>90)pts.shift();
+  el.scrollLeft=Math.max(0,Math.min(max(),from-(t.clientX-t0[0])))},{passive:false});
+ const end=e=>{if(!t0||e.touches.length)return;t0=null;const S=stops(),x=el.scrollLeft,a=pts[0],z=pts[pts.length-1],v=lock<=0||e.timeStamp-z[0]>80||z[0]===a[0]?0:-(z[1]-a[1])/(z[0]-a[0]);
+  let c=S;if(Math.abs(v)>.2){c=S.filter(q=>v>0?q>x+1:q<x-1);if(!c.length)c=[v>0?max():0]}
+  const g=x+v*260;glide(c.reduce((p,q)=>Math.abs(q-g)<Math.abs(p-g)?q:p),v)};
+ el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',end,{passive:true})}
+strip9($('hRev9'));strip9($('hRings0'));
+/* «Наверх» и лента моделей едут так же мягко */
+const T=document.querySelector('.top9');if(T)T.onclick=()=>H(0);
+const mm=$('mModels');if(mm)mm.addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;e.stopImmediatePropagation();hap();S9(+b.dataset.i)},true)})();
+
 /* «Модели»: после листания всегда ровно на машине (если браузер не довёл) */
-(()=>{const w=$('shw');if(!w)return;let t;w.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const W=w.clientWidth||1,i=Math.round(w.scrollLeft/W);if(Math.abs(w.scrollLeft-i*W)>2)w.scrollTo({left:i*W,behavior:'smooth'})},140)},{passive:true});
+(()=>{const w=$('shw');if(!w)return;let t;if(!document.documentElement.classList.contains('pg9'))w.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const W=w.clientWidth||1,i=Math.round(w.scrollLeft/W);if(Math.abs(w.scrollLeft-i*W)>2)w.scrollTo({left:i*W,behavior:'smooth'})},140)},{passive:true});
  document.getElementById('s-models').addEventListener('touchmove',e=>{if(!e.target.closest('.shw,#mModels'))e.preventDefault()},{passive:false})})();
 </script>
 <script src="t.js?v=4" defer></script></body>
