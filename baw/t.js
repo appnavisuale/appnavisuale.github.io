@@ -1,23 +1,27 @@
 /* Статистика демо BAW для руководителя (22.12.2026): кто открыл, с чего, что смотрел и нажимал — Эйве, она присылает руководителю.
    Свои визиты не считаем: один раз открыть сайт с ?me=1 на своём телефоне и компьютере. Роботы и проверки не считаются. */
 (function () {
+  var go = function () {
   try {
     var U = 'https://script.google.com/macros/s/AKfycbwNdmm_m1GDOMexQ_gjI70Z6ZsqdmpNyc0CtMMKkzHzwWt12B4IijpwE2_zyGM3RL68/exec?api=bawev';
     var LS = window.localStorage, SS = window.sessionStorage, q = location.search;
-    if (/[?&]me=1/.test(q)) { try { LS.setItem('baw_me', '1'); } catch (e) {} }
-    if (/[?&]me=0/.test(q)) { try { LS.removeItem('baw_me'); } catch (e) {} }
+    /* отметка «это я» — и в памяти, и в cookie: иконка на экране «Домой» на iPhone получает cookie браузера, а память у неё своя */
+    if (/[?&]me=1/.test(q)) { try { LS.setItem('baw_me', '1'); } catch (e) {} document.cookie = 'baw_me=1; path=/; max-age=63072000; SameSite=Lax; Secure'; }
+    if (/[?&]me=0/.test(q)) { try { LS.removeItem('baw_me'); } catch (e) {} document.cookie = 'baw_me=; path=/; max-age=0'; }
+    if (/(^|; )baw_me=1/.test(document.cookie)) return;
     try { if (LS.getItem('baw_me') === '1') return; } catch (e) {}
     if (navigator.webdriver || /HeadlessChrome|bot|crawl|spider|TelegramBot|facebookexternalhit/i.test(navigator.userAgent)) return;
     var rnd = function () { return Math.random().toString(36).slice(2, 10); };
     var vid = ''; try { vid = LS.getItem('baw_vid') || ''; if (!vid) { vid = rnd() + rnd(); LS.setItem('baw_vid', vid); } } catch (e) { vid = 'x' + rnd(); }
     var sid = ''; try { sid = SS.getItem('baw_sid') || ''; if (!sid) { sid = rnd(); SS.setItem('baw_sid', sid); } } catch (e) { sid = rnd(); }
     var page = /presentation/.test(location.pathname) ? 'презентация' : /desktop|desk\./.test(location.pathname) ? 'сайт на компьютере' : 'приложение';
-    var t0 = Date.now(), Q = [], sent = 0;
+    var Q = [], sent = 0, lid = rnd(), secs = 0, pinged = 0;
+    var seen = function () { if (document.visibilityState === 'hidden') return false; if (!pv) return true; return pv.classList.contains('on'); };
     var add = function (k, v) { if (Q.length + sent > 400) return; Q.push({ k: k, v: String(v || '').slice(0, 200), t: Date.now(), p: page }); };
-    var flush = function (end) {
-      if (!Q.length && !end) return;
-      var body = JSON.stringify({ vid: vid, sid: sid, ev: Q.splice(0), end: end ? Math.round((Date.now() - t0) / 1000) : 0, page: page });
-      sent++;
+    var flush = function (end, ping) {
+      if (!Q.length && !end && !ping) return;
+      var body = JSON.stringify({ vid: vid, sid: sid, ev: Q.splice(0), end: end ? 1 : 0, lid: lid, d: secs, page: page });
+      if (!ping) sent++; pinged = secs;
       try { if (navigator.sendBeacon && navigator.sendBeacon(U, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
       try { fetch(U, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (e) {}
     };
@@ -46,8 +50,16 @@
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.value) add('input', (el.placeholder || el.name || 'поле') + ' — ' + el.value);
     }, true);
     document.addEventListener('keydown', function (e) { var el = e.target; if (e.key === 'Enter' && el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.value && el.type !== 'tel' && el.value !== asked) { asked = el.value; add('ask', el.value); } }, true);
-    setInterval(function () { flush(); }, 15000);
+    /* время на сайте — только пока страницу видно; пока смотрят, раз в 30 с отметка (до часа) */
+    setInterval(function () { if (seen()) secs++; }, 1000);
+    setInterval(function () { flush(false, secs - pinged >= 30 && secs < 3600); }, 15000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(true); });
     window.addEventListener('pagehide', function () { flush(true); });
   } catch (e) {}
+  };
+  /* презентация заранее грузится в скрытой рамке — считаем её открытой, только когда показали */
+  var pv = null;
+  try { if (window !== window.top && window.frameElement) pv = window.frameElement.closest('#pv'); } catch (e) {}
+  if (!pv || pv.classList.contains('on')) return go();
+  var w = setInterval(function () { if (pv.classList.contains('on')) { clearInterval(w); go(); } }, 500);
 })();

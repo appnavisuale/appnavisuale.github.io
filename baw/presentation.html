@@ -482,4 +482,4 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 S.forEach(function(s){io.observe(s)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&window.top!==window){try{parent.postMessage('baw-close','*')}catch(x){}}});addEventListener('keydown',function(e){if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
 })();
-</script><script src="t.js?v=1" defer></script></body></html>
+</script><script src="t.js?v=3" defer></script></body></html>
