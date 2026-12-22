@@ -29,7 +29,7 @@ out = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>body{{margin:0;background:#0b0d0c}}</style>
-</head><body><script>location.replace('{site}'+location.search)</script></body></html>
+</head><body><script>location.replace('{site}?src=tg')</script></body></html>
 '''
 (root / app / 'app').mkdir(exist_ok=True); (root / app / 'app' / 'index.html').write_text(out, encoding='utf-8')
 print(gh + 'app/')
