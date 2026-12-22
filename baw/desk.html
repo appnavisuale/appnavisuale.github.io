@@ -2,11 +2,11 @@
 <html lang="ru">
 <head><script>(function(){try{var q=location.search,h=location.hash;if(/[?&]app=1/.test(q)||/tgWebApp/.test(h+q)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;if(innerWidth>=1100&&matchMedia("(hover:hover) and (pointer:fine)").matches&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))location.replace("desktop.html"+q)}catch(e){}})()</script>
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="BAW"><meta name="application-name" content="BAW"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preload" href="hero_poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="hero_poster.jpg?v=4" as="image" fetchpriority="high">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797910566"><script>/* свежая версия при каждом открытии */(function(){const B='1797910566';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797911701"><script>/* свежая версия при каждом открытии */(function(){const B='1797911701';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" sizes="180x180" href="https://baw.appstoreone.online/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://baw.appstoreone.online/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://baw.appstoreone.online/icon-192.png">
@@ -509,7 +509,7 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .hero .pc{-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)!important}
 @keyframes mq{from{transform:translate3d(calc(-50% - 3px),0,0)}to{transform:translate3d(0,0,0)}}
 /* фон виден сразу, видео поверх */
-.hero{background:#0b0d0c url(hero_poster.jpg) 50% 30%/cover no-repeat}
+.hero{background:#0b0d0c url(hero_poster.jpg?v=4) 50% 30%/cover no-repeat}
 .hv{transition:opacity 1.6s ease}
 .hv{opacity:0!important;transition:opacity 1.6s ease!important}.hv.on{opacity:1!important}
 .hi{font-size:11.5px!important;padding:5px 11px!important}
@@ -742,7 +742,7 @@ html:not(.rdy) .scr{visibility:hidden}html:not(.fok) .wrap{opacity:0}html.fok .w
 .shs .car{align-self:stretch!important;width:auto!important;max-width:none!important;margin-left:-8px!important;margin-right:-8px!important}
 #s-dealers .map.dbig{margin:4px 0 6px!important}
 .ring .r{position:relative}.ring .nw{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#cdef3e;color:#0b0d0c;font-style:normal;font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;letter-spacing:.02em;white-space:nowrap;box-shadow:0 0 0 2px #0b0d0c}
-.ring.seen .nw{display:none}
+.ring.seen .nw{display:none}.ring .nw,.rv9i em{background:#cdef3e!important;color:#0b0d0c!important;background-image:none!important}.ring .nw{box-shadow:none!important;text-shadow:none!important;filter:none!important;animation:none!important}
 .bcn{transform-box:fill-box;transform-origin:center;animation:bcn 3.2s ease-in-out infinite;pointer-events:none}.bcc{filter:drop-shadow(0 0 6px #cdef3e) drop-shadow(0 0 14px rgba(205,239,62,.7));pointer-events:none}
 @keyframes bcn{0%,100%{opacity:.75;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 .hvp{opacity:1!important;transition:none!important;pointer-events:none}.hvp.off9{visibility:hidden!important}@media (min-height:760px){#s-credit .crp{padding-top:24px!important;padding-bottom:24px!important;margin-top:14px!important}#s-credit>.sec+div{margin-top:10px}}
@@ -1089,7 +1089,7 @@ html.dk9 #s-home .blk:nth-child(7) #hCard{width:470px;justify-self:center}
 <section class="scr deck on" id="s-home">
   <div class="pager" id="pager"></div>
   <div class="blk hero" data-b id="bHero">
-    <img class="hv hvp" src="hero_poster.jpg" alt="" fetchpriority="high"><video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero_poster.jpg"><source src="hero.mp4?v=2" type="video/mp4"></video><div class="shade hs"></div>
+    <img class="hv hvp" src="hero_poster.jpg?v=4" alt="" fetchpriority="high"><video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero_poster.jpg?v=4"><source src="hero.mp4?v=4" type="video/mp4"></video><div class="shade hs"></div>
     <div class="top tops"><div class="rings sm" id="hRings0"></div></div>
     <div class="in">
       <div class="hi" id="hHi"></div><div class="hq9" id="hQ"></div>
@@ -1129,7 +1129,7 @@ html.dk9 #s-home .blk:nth-child(7) #hCard{width:470px;justify-self:center}
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" style="text-align:center">Клуб владельцев BAW</div><p class="mut" style="text-align:center;margin-top:6px">Металлическая карта владельца — скидки на сервис, клубные выезды и подарки друзьям</p>
       <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="getCard()">Получить карту</button></div></div>
   </div>
-  <div class="blk" data-b id="bLast"><button class="top9" aria-label="Наверх" onclick="(function(){const H=document.getElementById('s-home');try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}})()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><img class="bgx9" id="lImg" src="x03_last.webp" alt="BAW 212 X03" decoding="async"><div class="shade"></div>
+  <div class="blk" data-b id="bLast"><button class="top9" aria-label="Наверх" onclick="(function(){const H=document.getElementById('s-home');try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}})()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none"><source src="last.mp4?v=2" type="video/mp4"></video><div class="shade"></div>
     <div class="in"><div class="h2 lm">Почувствуйте BAW сами</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
       <div class="row2"><button class="cta" onclick="lead('Тест-драйв')">Записаться на тест-драйв</button></div>
       <div class="row2"><a class="cta gh" href="tel:88005508463">8 800 550-84-63</a><a class="cta gh" href="https://t.me/bawofficialru">Telegram</a></div>
