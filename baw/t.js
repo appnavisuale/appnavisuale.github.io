@@ -39,6 +39,7 @@
       }
       return '';
     };
+    window.bawT = function (k, v) { add(k, v); flush(); };   /* заявка отправлена — сразу */
     var asked = '';
     document.addEventListener('click', function (e) { var s = lbl(e.target); if (s) add('tap', s);
       try { var c = e.target; for (var i = 0; c && i < 4; i++) c = c.parentElement; var f = c && c.querySelector('textarea, input[type=text], input:not([type])');
