@@ -59,16 +59,23 @@ def main():
             if REV.search(t) and 'yt:' + vid not in seen: found.append(('yt', vid, t, 'https://www.youtube.com/shorts/' + vid))
     except Exception as e: print('YouTube:', e)
     heads = {re.sub(r'\W+', '', x.get('head', '')).lower()[:40] for x in L}
+    # тот же человек уже в сторис (встроенный отзыв из Telegram или прошлый новый) — второй раз не добавляем
+    GEN = {'новый владелец', 'покупатель'}
+    try: names = {n.lower() for n in re.findall(r"\[\d+,'([^']+)'", open(os.path.join(ROOT, '..', 'index.html'), encoding='utf-8').read())[:6]}
+    except Exception: names = set()
+    names |= {x.get('name', '').lower() for x in L if x.get('k') and not x.get('dup')}
+    names -= GEN
     added = 0
     for src, vid, t, url in sorted(found, key=lambda x: {'tg': 0, 'rt': 1, 'yt': 2}[x[0]]):
         head = re.sub(r'\W+', '', t.strip().split('\n')[0]).lower()[:40]
         if head and head in heads: L.append({'src': src, 'id': vid, 'dup': 1, 'head': t.strip().split('\n')[0][:80]}); continue
+        if name_of(t).lower() in names: L.append({'src': src, 'id': vid, 'dup': 1, 'head': t.strip().split('\n')[0][:80]}); continue
         stem = 'n' + hashlib.md5((src + str(vid)).encode()).hexdigest()[:7]
         try:
             dur = save(stem, ['yt-dlp', '-q', '-f', 'best[height<=1080][ext=mp4]/best[height<=1080]/best', url] if src in ('rt', 'yt') else ['curl', '-sL', '--max-time', '300', '-o', os.path.join(ROOT, stem + '.mp4.src'), url])
         except Exception as e: print('Скачать не вышло', src, vid, e); continue
         L.insert(0, {'src': src, 'id': vid, 'k': stem, 'name': name_of(t), 'model': model_of(t), 'dur': dur, 'head': t.strip().split('\n')[0][:80]})
-        heads.add(head); added += 1; print('Новый отзыв', src, vid, name_of(t))
+        heads.add(head); names.add(name_of(t).lower()); added += 1; print('Новый отзыв', src, vid, name_of(t))
     json.dump(L, open(NEW, 'w'), ensure_ascii=False, indent=1)
     print('добавлено', added)
 if __name__ == '__main__': main()
