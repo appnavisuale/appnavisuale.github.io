@@ -2,11 +2,13 @@
 <html lang="ru">
 <head><script>(function(){try{var q=location.search,h=location.hash;if(/[?&]app=1/.test(q)||/tgWebApp/.test(h+q)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;if(innerWidth>=1100&&matchMedia("(hover:hover) and (pointer:fine)").matches&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))location.replace("desktop.html"+q)}catch(e){}})()</script>
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="BAW"><meta name="application-name" content="BAW"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preload" href="hero_poster.jpg?v=5" as="image" fetchpriority="high">
+<script>/* ролик главного экрана: свой короткий файл под выбор гостя, известен ещё до отрисовки */
+var HS9={off:'off',hunt:'fam',fam:'fam',work:'work',biz:'city',city:'city'},HK9=(function(){try{return HS9[JSON.parse(localStorage.getItem('baw_use'))[0]]||'off'}catch(e){return 'off'}})();
+(function(){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='hero_'+HK9+'.jpg?v=1';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797912303"><script>/* свежая версия при каждом открытии */(function(){const B='1797912303';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797944100"><script>/* свежая версия при каждом открытии */(function(){const B='1797944100';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" sizes="180x180" href="https://baw.appstoreone.online/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://baw.appstoreone.online/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://baw.appstoreone.online/icon-192.png">
@@ -509,9 +511,9 @@ body.night .hv{filter:brightness(.72) saturate(.85)}
 .hero .pc{-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)!important}
 @keyframes mq{from{transform:translate3d(calc(-50% - 3px),0,0)}to{transform:translate3d(0,0,0)}}
 /* фон виден сразу, видео поверх */
-.hero{background:#0b0d0c url(hero_poster.jpg?v=5) 50% 30%/cover no-repeat}
+.hero{background:#0b0d0c}
 .hv{transition:opacity 1.6s ease}
-.hv{opacity:0!important;transition:opacity 1.6s ease!important}.hv.on{opacity:1!important}
+.hv{opacity:0!important;transition:none!important}.hv.on{opacity:1!important}
 .hi{font-size:11.5px!important;padding:5px 11px!important}
 .mg.ty{display:flex;gap:5px;width:max-content;padding:14px 16px}.mg.ty i{width:7px;height:7px;border-radius:50%;background:#98a19a;animation:tyb 1.2s infinite}.mg.ty i:nth-child(2){animation-delay:.2s}.mg.ty i:nth-child(3){animation-delay:.4s}
 @keyframes tyb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
@@ -912,7 +914,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .fab2{position:absolute;right:82px;bottom:calc(var(--nav) + 14px + var(--sab));z-index:31;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--l1),var(--l2));color:#0b0d0c;display:flex;align-items:center;justify-content:center;border:0;opacity:0;transform:scale(.4) translateX(-40px);pointer-events:none;transition:opacity .35s ease,transform .42s cubic-bezier(.2,.8,.2,1),bottom .38s cubic-bezier(.2,.8,.2,1)}
 .fab2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 body.fb9 .fab2{opacity:1;transform:none;pointer-events:auto}body.nv9h .fab2{bottom:calc(14px + var(--sab))}
-.bgx9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:41% 50%;z-index:0;opacity:0;transition:opacity .6s ease}.bgx9.ld9{opacity:1}.bgv9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease}.bgv9.on9{opacity:1}
+.bgx9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:41% 50%;z-index:0;opacity:0;transition:opacity .6s ease}.bgx9.ld9{opacity:1}.bgv9{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease}.bgv9.on9{opacity:1}html.dk9 #bLast .bgv9{display:none!important}
 
 /* «Так видит отдел продаж» — список листается до конца, ровные плитки */
 #mgr .ovb{overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;display:block!important}
@@ -988,7 +990,7 @@ html:not(.dk9) #dkLogo,html:not(.dk9) #dkR{display:none!important}
 <section class="scr deck on" id="s-home">
   <div class="pager" id="pager"></div>
   <div class="blk hero" data-b id="bHero">
-    <img class="hv hvp" src="hero_poster.jpg?v=5" alt="" fetchpriority="high"><video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="hero_poster.jpg?v=5"><source src="hero.mp4?v=5" type="video/mp4"></video><div class="shade hs"></div>
+    <img class="hv hvp" id="hImg" alt="" fetchpriority="high"><video class="hv" id="hVid" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto"></video><script>(function(){var p='hero_'+HK9;document.getElementById('hImg').src=p+'.jpg?v=1';var v=document.getElementById('hVid');v.muted=true;v.src=p+'.mp4?v=1'})()</script><div class="shade hs"></div>
     <div class="top tops"><div class="rings sm" id="hRings0"></div></div>
     <div class="in">
       <div class="hi" id="hHi"></div><div class="hq9" id="hQ"></div>
@@ -1028,7 +1030,7 @@ html:not(.dk9) #dkLogo,html:not(.dk9) #dkR{display:none!important}
     <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" style="text-align:center">Клуб владельцев BAW</div><p class="mut" style="text-align:center;margin-top:6px">Металлическая карта владельца — скидки на сервис, клубные выезды и подарки друзьям</p>
       <div id="hCard"></div><div class="row2" style="padding:0 18px"><button class="cta" onclick="getCard()">Получить карту</button></div></div>
   </div>
-  <div class="blk" data-b id="bLast"><button class="top9" aria-label="Наверх" onclick="(function(){const H=document.getElementById('s-home');try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}})()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none"><source src="last.mp4?v=2" type="video/mp4"></video><div class="shade"></div>
+  <div class="blk" data-b id="bLast"><button class="top9" aria-label="Наверх" onclick="(function(){const H=document.getElementById('s-home');try{H.scrollTo({top:0,behavior:'smooth'})}catch(e){H.scrollTop=0}})()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><div class="lq9"><button data-a="Есть ли машины в наличии?">В наличии?</button><button data-a="Сколько стоит ТО?">Цена ТО?</button><button data-a="Какой расход топлива?">Расход?</button></div><img class="bgv9 on9" id="lPos" alt=""><video class="bgv9" id="lVid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none"><source src="last.mp4?v=2" type="video/mp4"></video><div class="shade"></div>
     <div class="in"><div class="h2 lm">Почувствуйте BAW сами</div><p class="mut" style="margin-top:6px">Менеджер перезвонит в течение 15 минут, ежедневно с 09:00 до 19:00</p>
       <div class="row2"><button class="cta" onclick="lead('Тест-драйв')">Записаться на тест-драйв</button></div>
       <div class="row2"><a class="cta gh" href="tel:88005508463">8 800 550-84-63</a><a class="cta gh" href="https://t.me/bawofficialru">Telegram</a></div>
@@ -1459,9 +1461,13 @@ function mqSnap(b){const q=$('qUse'),m=$('qMq');if(!m)return;const W2=m.scrollWi
 (()=>{const q=$('qUse');let t;const hold=()=>{q.classList.add('ps');clearTimeout(t);t=setTimeout(()=>q.classList.remove('ps'),4000)};['touchstart','pointerdown'].forEach(x=>q.addEventListener(x,hold,{passive:true}))})();
 $('qB').value=LS.g('bud',70000);$('qB').oninput=()=>{hap('soft');LS.s('bud',+$('qB').value);quiz()};
 /* фон под выбор: свой отрезок ролика (дальше — свой ролик модели) */
-const SEG={off:[4.2,9],hunt:[9,12.5],fam:[9,12.5],work:[13,17.2],biz:[0.7,4],city:[0.7,4]};let SEGK='';
-function bgFor(u){const v=$('hVid');if(!v||!SEG[u]||SEGK===u)return;const first=!SEGK;SEGK=u;const go=()=>{try{v.currentTime=SEG[u][0]}catch(e){}};if(first){v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true});return}
- v.classList.add('sw');setTimeout(()=>{go();v.classList.remove('sw')},450)}
+function bgFor(u){const k=HS9[u];if(!k||HK9===k)return;HK9=k;const v=$('hVid'),i=$('hImg'),p='hero_'+k;
+ i.src=p+'.jpg?v=1';i.classList.remove('off9');v.classList.remove('on');v.src=p+'.mp4?v=1';heroPlay()}
+/* фоновые видео. В режиме энергосбережения iPhone не запускает видео сам: тогда вместо него идёт движущаяся картинка, а с первым касанием — само видео */
+let NOAUTO=0;
+function bgPlay(v,img,anim){v.muted=true;const pr=v.play();if(pr)pr.catch(e=>{if(!e||e.name!=='NotAllowedError')return;NOAUTO=1;const src=anim();if(img.dataset.an===src)return;img.dataset.an=src;const im=new Image();im.onload=()=>{if(img.dataset.an===src&&v.paused)img.src=src};im.src=src})}
+function heroPlay(){bgPlay($('hVid'),$('hImg'),()=>'hero_'+HK9+'.webp?v=1')}
+function lastPlay(){bgPlay($('lVid'),$('lPos'),()=>'last.webp?v=1')}
 /* подиум моделей */
 let POD=[],PODK=-1,PODSW=LS.g('podsw',0);
 function podSet(k){const x=POD[k];if(!x)return;if(k>0&&!PODSW&&!window.PEEK){PODSW=1;LS.s('podsw',1)}[...$('qAll').querySelectorAll('.pdi')].forEach((e,j)=>e.classList.toggle('on',j===k));if(PODK!==k){PODK=k;hap('soft')}podTop();
@@ -1480,10 +1486,16 @@ function quiz(){const B=+$('qB').value;$('qBv').textContent=B>=150000?'боль�
  try{sessionStorage.setItem('baw_quiz',JSON.stringify({use:[...QU].map(u=>WHY[u]),budget:B,model:m.n}))}catch(e){}}
 quiz();
 /* видео — плавно, только когда первый экран виден */
-(()=>{const v=$('hVid');v.muted=true;const k=()=>{v.play().catch(()=>{})};k();['touchstart','pointerdown','scroll'].forEach(x=>document.addEventListener(x,k,{once:true,passive:true,capture:true}))})();
-(()=>{const v=$('hVid');v.addEventListener('timeupdate',()=>{const g=SEG[SEGK];if(g&&v.currentTime>g[1]+.05&&!v.classList.contains('sw')){v.classList.add('sw');setTimeout(()=>{try{v.currentTime=g[0]}catch(e){}v.classList.remove('sw')},450)}});const on=()=>v.classList.add('on');v.addEventListener('playing',on);if(v.readyState>2)on();
- new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{root:deck,threshold:.2}).observe($('bHero'));
- document.addEventListener('visibilitychange',()=>document.hidden?v.pause():v.play().catch(()=>{}))})();
+(()=>{const v=$('hVid'),i=$('hImg');let vis=1,lv=0;
+ /* видео сменяет свой же первый кадр одним махом, без затемнения; кадр убираем чуть позже, чтобы не мелькнула пустота */
+ v.addEventListener('timeupdate',()=>{if(v.currentTime>0&&!v.paused&&!v.classList.contains('on')){v.classList.add('on');setTimeout(()=>{if(v.classList.contains('on'))i.classList.add('off9')},300)}});
+ heroPlay();
+ new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;vis?heroPlay():v.pause()}),{root:deck,threshold:.2}).observe($('bHero'));
+ document.addEventListener('visibilitychange',()=>document.hidden?v.pause():vis&&heroPlay());
+ /* касание снимает запрет автозапуска сразу с обоих видео */
+ const l=$('lVid');new IntersectionObserver(es=>es.forEach(e=>lv=e.isIntersecting),{root:deck,threshold:.35}).observe($('bLast'));
+ const tap=()=>{if(!NOAUTO)return;[[v,vis],[l,lv]].forEach(([x,on])=>{if(x.paused){const p=x.play();p&&p.then(()=>{NOAUTO=0;if(!on)x.pause()}).catch(()=>{})}})};
+ ['touchend','click'].forEach(x=>document.addEventListener(x,tap,{passive:true,capture:true}))})();
 /* экран подстраивается: рекомендация, время суток, город и зима */
 (()=>{const q=new URLSearchParams(location.search),now=new Date(),h=q.has('h')?+q.get('h'):now.getHours(),mon=now.getMonth();
  const tz=q.get('tz')||(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
@@ -1517,7 +1529,7 @@ setTimeout(()=>{if(PODSW)return;const P=$('qAll'),it=P.querySelectorAll('.pdi')[
 (()=>{const Q=[['Что важнее?',[['Проходимость','Проходимость'],['Платёж','Платёж в месяц']]],['Куда ездите?',[['За город','За город и в лес'],['По городу','По городу']]],['Есть машина на обмен?',[['Да','Да, сдам в зачёт'],['Нет','Покупаю впервые']]],['Сколько вас?',[['5 и больше','Нас пятеро и больше'],['2–3','Двое-трое']]]];
  const h=(new URLSearchParams(location.search).has('h')?+new URLSearchParams(location.search).get('h'):new Date().getHours()),g=h>=19||h<5?'Добрый вечер':h<12?'Доброе утро':'Добрый день';let n=LS.g('qn',0);LS.s('qn',n+1);const q=Q[n%Q.length];
  const B=$('hQ');B.innerHTML='<div class="ql9"><span class="qt">'+q[0]+'</span>'+q[1].map(a=>'<button data-a="'+a[1]+'">'+a[0]+'</button>').join('')+'</div>';
- setTimeout(()=>B.classList.add('rd'),900);
+ B.classList.add('rd');
  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{hap('medium');QOPEN=g+'. '+q[0].replace('?','')+' — '+'что для вас главное?';QOPEN=g+'. '+q[0];chatOpen();setTimeout(()=>ask(b.dataset.a),300)})})();
 
 /* дилеры E — ряды */
@@ -1560,7 +1572,6 @@ setInterval(()=>{const e=$('tiSv');if(!e||!$('s-credit').classList.contains('ti'
 
 /* «Обновить» оставляет тот же раздел, без прыжков */
 document.addEventListener('click',e=>{const a=e.target.closest('#clBody a.vt9,#clBody a.so9');if(!a)return;const u=a.getAttribute('href');a.classList.add('pr9');setTimeout(()=>a.classList.remove('pr9'),450);hap();const T=window.Telegram&&Telegram.WebApp;if(T&&T.initData){e.preventDefault();if(/^https:\/\/t\.me\//.test(u))T.openTelegramLink(u);else T.openLink(u,{try_instant_view:false});return}if(/^https:\/\/t\.me\/([\w]+)$/.test(u)&&/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();const d=u.split('/').pop();let gone=0;const f=()=>{gone=1};addEventListener('pagehide',f,{once:true});location.href='tg://resolve?domain='+d;setTimeout(()=>{if(!gone&&!document.hidden)location.href=u},900)}},true);(function(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!sa)return;document.documentElement.classList.add('pwa');const f=()=>{const w=$('wrap9');if(!w)return;const port=innerHeight>=innerWidth,sh=port?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);const h=Math.max(innerHeight,sh);document.documentElement.style.setProperty('--appH',h+'px');};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
-(function(){const v=$('hVid'),i=document.querySelector('.hvp');if(!v||!i)return;const off=()=>{if(v.currentTime>0.05&&!v.paused)i.classList.add('off9')};v.addEventListener('playing',()=>setTimeout(off,120));v.addEventListener('timeupdate',off);v.addEventListener('error',()=>i.classList.remove('off9'))})();
 (function(){const d=document.createElement('div');d.id='ptr9';document.body.appendChild(d);try{if(sessionStorage.getItem('baw_ptr')){sessionStorage.removeItem('baw_ptr');}if(0){d.style.opacity=1;d.style.transform='scale(1,1)';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('out')));setTimeout(()=>{d.classList.remove('out');d.style.opacity=0},3400)}}catch(e){}let y0=null,x0=0,on=false,dy=0;const T=80;
 const blocked=t=>document.querySelector('.ov.on,.sheet.on,.st.on')||t.closest('input,textarea,select,#rot9,.map,#slope');
 const topOf=t=>{let e=t;while(e&&e!==document.body){if(e.scrollHeight>e.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(e).overflowY))return e.scrollTop<=0;e=e.parentElement}return true};
@@ -1570,7 +1581,7 @@ addEventListener('touchend',()=>{if(y0===null)return;y0=null;d.style.transition=
 (function(){const H=$('s-home');if(!H)return;let last=0;const B=document.body;
  H.addEventListener('scroll',()=>{const y=H.scrollTop,hh=H.clientHeight;last=y;B.classList.toggle('fb9',y>hh*.55&&y<H.scrollHeight-hh*1.4);B.classList.toggle('tp9',y>hh*.55)},{passive:true});
  const nav0=window.go;window.go=function(sx){B.classList.remove('nv9h','fb9','tp9');return nav0.apply(this,arguments)};
- {const li=$('lImg');if(li){const ok=()=>li.classList.add('ld9');if(li.complete&&li.naturalWidth)ok();else{li.addEventListener('load',ok);li.addEventListener('error',ok)}}}const v=$('lVid'),L=$('bLast');if(v&&L&&'IntersectionObserver' in window){v.addEventListener('playing',()=>v.classList.add('on9'));new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){try{v.preload='auto';v.play().catch(()=>{})}catch(z){}}else{try{v.pause()}catch(z){}}})},{root:H,threshold:.35}).observe(L)}})();
+ {const li=$('lImg');if(li){const ok=()=>li.classList.add('ld9');if(li.complete&&li.naturalWidth)ok();else{li.addEventListener('load',ok);li.addEventListener('error',ok)}}}const v=$('lVid'),L=$('bLast'),P=$('lPos');if(v&&L&&P){const po=()=>{if(!P.src)P.src='last_poster.jpg?v=1'};if(document.readyState==='complete')po();else addEventListener('load',po);v.addEventListener('timeupdate',()=>{if(v.currentTime>0)v.classList.add('on9')});if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){po();v.preload='auto';o.disconnect()}}),{root:H,rootMargin:'100% 0px'}).observe(L);new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?lastPlay():v.pause()),{root:H,threshold:.35}).observe(L)}}})();
 /* умные подсказки: по цвету, модели, городу, времени и карте */
 const LQ_TZ={'Asia/Magadan':'Магадан','Asia/Srednekolymsk':'Магадан','Asia/Yakutsk':'Якутск','Asia/Chita':'Благовещенск','Asia/Vladivostok':'Хабаровск','Asia/Khandyga':'Якутск','Europe/Moscow':'Москва'};
 function lqCtx(){const d=new Date(),h=d.getHours(),wd=d.getDay(),mo=d.getMonth();let col='';try{col=COLS.find(c=>c[0]===colNow())[2]}catch(e){}
