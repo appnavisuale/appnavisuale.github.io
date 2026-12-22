@@ -1117,7 +1117,7 @@ html.dk9 #s-home .blk:nth-child(7) #hCard{width:470px;justify-self:center}
       <div class="row2"><button class="cta" onclick="go('credit')">Посчитать свой платёж</button></div></div>
   </div>
   <div class="blk" data-b style="background:linear-gradient(180deg,#0b0d0c,#121613 45%,#0b0d0c)">
-    <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm">8 владельцев рассказывают</div><p class="mut" style="margin-top:6px">Видеоотзывы, как сторис — листайте пальцем</p>
+    <div class="in" style="margin-bottom:auto;margin-top:auto"><div class="h2 lm" id="hRevN">9 владельцев рассказывают</div><p class="mut" style="margin-top:6px">Видеоотзывы, как сторис — листайте пальцем</p>
       <div class="rings" id="hRings" style="display:none"></div><div class="rv9" id="hRev9"></div>
       <div class="row2"><button class="cta" onclick="storyOpen(0)">Смотреть отзывы</button></div></div>
   </div>
@@ -1338,7 +1338,9 @@ function garage(){const d=S.m.dim||S.m.dimg,G={L:+$('gL').value,W:+$('gW').value
  $('gSvg').innerHTML='<rect x="'+ox+'" y="'+oy+'" width="'+gw+'" height="'+gh+'" fill="none" stroke="'+(ok?'#cdef3e':'#8a918c')+'" stroke-width="2" stroke-dasharray="6 4" rx="4"/><rect x="'+(170-cw/2)+'" y="'+(75-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="10" fill="#2a312c" stroke="#f3f5f2" stroke-width="1.5"/><text x="170" y="80" text-anchor="middle" fill="#f3f5f2" font-size="11" font-weight="700" font-family="Montserrat">'+(S.m.id==='mpv'?'MPV':S.m.n.split(' ')[0])+'</text>';hap('soft')}
 /* ---------- модели ---------- */
 /* ---------- сторис ---------- */
-function rv9Draw(){const el=$('hRev9');if(!el)return;let SN;try{SN=SEEN}catch(e){SN=new Set}el.innerHTML=R.slice(0,10).map((r,i)=>!RT[r[0]]?'':'<button class="rv9c" onclick="storyOpen('+i+')"><span class="rv9i" style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,.45)"/><path d="M9.5 7.5v9l7.5-4.5z" fill="#fff"/></svg>'+(r[3]==='Новый отзыв'&&!SN.has(r[0])?'<em>Новое</em>':'')+'</span><b>'+r[1]+'</b><small>'+r[2]+'</small></button>').join('')}
+/* заголовок: число отзывов считается по списку R, вместе с формой слова */
+function revTitle(n){const a=n%10,b=n%100,one=a===1&&b!==11,few=a>1&&a<5&&(b<12||b>14);return n+(one?' владелец рассказывает':few?' владельца рассказывают':' владельцев рассказывают')}
+function rv9Draw(){const h=$('hRevN');if(h)h.textContent=revTitle(R.filter(r=>RT[r[0]]).length);const el=$('hRev9');if(!el)return;let SN;try{SN=SEEN}catch(e){SN=new Set}el.innerHTML=R.map((r,i)=>!RT[r[0]]?'':'<button class="rv9c" onclick="storyOpen('+i+')"><span class="rv9i" style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,.45)"/><path d="M9.5 7.5v9l7.5-4.5z" fill="#fff"/></svg>'+(r[3]==='Новый отзыв'&&!SN.has(r[0])?'<em>Новое</em>':'')+'</span><b>'+r[1]+'</b><small>'+r[2]+'</small></button>').join('')}
 try{rv9Draw()}catch(e){}
 $('hRings').innerHTML=R.map((r,i)=>'<div class="ring" onclick="storyOpen('+i+')"><div class="r"><i style="background-image:url(st/'+RT[r[0]][0].slice(0,8)+'.jpg)"></i></div>'+r[1].split(' ')[0]+'</div>').join('');
 let SI=0,ST=null;
