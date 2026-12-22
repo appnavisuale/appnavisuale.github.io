@@ -8,7 +8,7 @@ var HS9={off:'off',hunt:'fam',fam:'fam',work:'work',biz:'city',city:'city'},HK9=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797950438"><script>/* свежая версия при каждом открытии */(function(){const B='1797950438';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797951500"><script>/* свежая версия при каждом открытии */(function(){const B='1797951500';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="https://baw.appstoreone.online/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://baw.appstoreone.online/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://baw.appstoreone.online/icon-192.png">
@@ -992,14 +992,23 @@ html.app9 body.nh9 .nav{transform:translateY(14px);opacity:0;pointer-events:none
 
 html:not(.dk9) #dkLogo,html:not(.dk9) #dkR{display:none!important}
 
-/* экран до самых краёв: в приложении с экрана «Домой» фон идёт под часы и островок; 100vh — чтобы снизу не оставалось полосы */
-html.sa9,html.sa9 body{height:100vh}
-html.sa9 .wrap,html.sa9 .ov:not(#studio),html.sa9 .sheet,html.sa9 .st{bottom:auto;height:100vh}
+/* экран до самых краёв: фон идёт под часы и островок. 100vh — только когда страница и правда начинается под часами (sat9);
+   у старой иконки страница ниже часов, а 100vh равен всему экрану, и низ уезжал за край */
+html.sat9,html.sat9 body{height:100vh}
+html.sat9 .wrap,html.sat9 .ov,html.sat9 .sheet,html.sat9 .st{bottom:auto!important;height:100vh}
 /* мягкий доводчик на телефоне: страницы ведёт pager9 (ниже), стандартное резкое примагничивание выключено */
 html.pg9 #s-home,html.pg9 #shw{scroll-snap-type:none!important}
 html.pg9 #s-home,html.pg9 #s-home .blk,html.pg9 #s-home .rv9,html.pg9 #s-home .chips,html.pg9 #s-home .pc,html.pg9 #s-home .mq,html.pg9 #s-home .rings,html.pg9 #s-home .pdw,html.pg9 #s-home .lq9,html.pg9 #s-home .stage,html.pg9 #s-home #hCard{touch-action:pan-x!important}
 html.pg9 #shw,html.pg9 #shw .shs{touch-action:none!important}
 html.pg9 #s-home #hRev9,html.pg9 #s-home #hRings0{touch-action:none!important;scroll-snap-type:none!important}
+/* студия на весь экран: в приложении окно до самого низа, под ним не видно главной; содержимое вкладок занимает всю высоту */
+html.app9 #studio{bottom:0!important}
+#studio #sPanel>.box{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly;margin:6px 18px 8px!important}
+#studio.gar #sPanel>.box{justify-content:flex-start;padding-top:14px!important;padding-bottom:14px!important}
+#studio.gar #gSvg{flex:1 1 50px;min-height:44px;max-height:136px!important}
+#studio.gar.off #sPanel label.l{margin-top:auto!important}
+html.app9 #studio #sPanel .dim img{height:clamp(118px,21vh,220px)!important}
+#sStage[style*="display: none"]~#sModes{margin-top:10px}
 </style>
 <script>if(navigator.standalone===true)document.documentElement.classList.add('sa9')</script>
 </head>
@@ -1200,9 +1209,9 @@ function tiltLoop(){cardTilt9();const tx=Math.max(-1,Math.min(1,TILT.y/30)),ty=M
  if(Math.abs(TC.x-tx)<.001&&Math.abs(TC.y-ty)<.001&&Math.abs(TILT.y)<.05&&!S.gyro&&!DRAG){TLOOP=0;return}requestAnimationFrame(tiltLoop)}
 
 
-/* меню прячется при листании главной — только в приложении */
+/* приложение: нижнее меню, чат и подсказки всегда на своём месте, при листании не прячутся и не съезжают */
 (function(){const app=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!app)return;document.documentElement.classList.add('app9');
- const H=$('s-home');let pi=0,t=null;H.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(H.scrollTop/H.clientHeight);document.body.classList.toggle('nh9',H.scrollTop>H.clientHeight*.3);pi=i},60)},{passive:true});
+ const H=$('s-home');let pi=0,t=null;H.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(H.scrollTop/H.clientHeight);pi=i},60)},{passive:true});
  const ob=new MutationObserver(()=>{if(!H.classList.contains('on'))document.body.classList.remove('nh9')});ob.observe(H,{attributes:true,attributeFilter:['class']})})();
 
 /* студия: панель никогда не обрезается — если не помещается, машина становится чуть меньше */
@@ -1693,19 +1702,20 @@ function pager9(el,vert){const P=vert?'scrollTop':'scrollLeft',size=()=>vert?el.
   const m=W*Math.abs(A);v=Math.max(-m,Math.min(m,v));const b=v+W*A;let s=null;
   const f=n=>{if(s===null)s=n;const t=n-s,x=(A+b*t)*Math.exp(-W*t);if(Math.abs(x)<.5&&t>50){el[P]=to;raf=0;return}el[P]=to+x;raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
  const pos=e=>vert?e.touches[0].clientY:e.touches[0].clientX,oth=e=>vert?e.touches[0].clientX:e.touches[0].clientY;
- el.addEventListener('touchstart',e=>{if(e.touches.length>1)return;mid=raf;if(raf)stop();else idx=Math.round(el[P]/(size()||1));t0=[pos(e),oth(e)];from=el[P];lock=0;pts=[[e.timeStamp,t0[0]]]},{passive:true});
+ el.addEventListener('touchstart',e=>{if(e.touches.length>1||e.touches[0].clientY>innerHeight-30){t0=null;return}mid=raf;if(raf)stop();else idx=Math.round(el[P]/(size()||1));t0=[pos(e),oth(e)];from=el[P];lock=0;pts=[[e.timeStamp,t0[0]]]},{passive:true});
  el.addEventListener('touchmove',e=>{if(!t0||e.touches.length>1)return;const p=pos(e),d=p-t0[0],o=oth(e)-t0[1];
   if(!lock){if(Math.abs(d)<4&&Math.abs(o)<4)return;lock=Math.abs(d)>Math.abs(o)?1:-1;if(lock>0){t0[0]=p;if(vert&&DRAG){DRAG=null;applyTilt()}}}
   if(lock<0)return;if(e.cancelable)e.preventDefault();pts.push([e.timeStamp,p]);while(pts.length>2&&e.timeStamp-pts[0][0]>90)pts.shift();
   el[P]=Math.max(0,Math.min(last()*size(),from-(p-t0[0])))},{passive:false});
- const end=e=>{if(!t0||e.touches.length)return;t0=null;const h=size()||1,x=el[P]/h;if(lock<=0){glide(Math.round(x),0);return}
+ const end=e=>{if(!t0||e.touches.length)return;if(document.hidden)return back();t0=null;const h=size()||1,x=el[P]/h;if(lock<=0){glide(Math.round(x),0);return}
   const a=pts[0],z=pts[pts.length-1],v=e.timeStamp-z[0]>80||z[0]===a[0]?0:-(z[1]-a[1])/(z[0]-a[0]);let i=idx;
   if(Math.abs(v)>.2)i=!mid&&(x-idx)*v<0?idx:idx+Math.sign(v);else if(Math.abs(x-idx)>.15)i=idx+Math.sign(x-idx);
   glide(Math.max(idx-1,Math.min(idx+1,i)),v)};
- el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',end,{passive:true});
+ const back=()=>{if(t0===null)return;t0=null;lock=0;glide(idx,0)};/* свернули приложение или жест забрала система — остаёмся на той же странице */
+ el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',back,{passive:true});document.addEventListener('visibilitychange',back);addEventListener('blur',back);
  /* поворот экрана или возврат на вкладку — снова ровно по странице */
  new ResizeObserver(()=>{const h=size();if(!h){stop();t0=null;prev=0;return}if(h===prev)return;if(!prev)idx=Math.round(el[P]/h);prev=h;stop();el[P]=idx*h}).observe(el);
- return i=>glide(i,0)}
+ return i=>{if(i===undefined){if(t0||raf)return;i=Math.round(el[P]/(size()||1))}glide(i,0)}}
 const H=pager9($('s-home'),true),S9=pager9($('shw'),false);
 /* сторис: лента едет за пальцем и мягко доезжает, карточка встаёт ровно по краю — и влево, и вправо */
 function strip9(el){if(!el)return;const K=.0055;let raf=0,t0=null,lock=0,from=0,pts=[];
@@ -1725,7 +1735,16 @@ function strip9(el){if(!el)return;const K=.0055;let raf=0,t0=null,lock=0,from=0,
 strip9($('hRev9'));strip9($('hRings0'));
 /* «Наверх» и лента моделей едут так же мягко */
 const T=document.querySelector('.top9');if(T)T.onclick=()=>H(0);
+window.SNAP9=()=>{if($('s-home').clientHeight)H();if($('shw').clientWidth)S9()};
 const mm=$('mModels');if(mm)mm.addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;e.stopImmediatePropagation();hap();S9(+b.dataset.i)},true)})();
+
+/* экран всегда ровно по краям: после закрытия любого окна, клавиатуры, поворота и возврата в приложение */
+(()=>{const D=document.documentElement,pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';document.body.appendChild(pr);
+ const typing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&document.activeElement.type!=='range';
+ const fit=()=>{D.classList.toggle('sat9',navigator.standalone===true&&pr.offsetHeight>0);if(typing())return;if(scrollX||scrollY)scrollTo(0,0);D.scrollTop=0;document.body.scrollTop=0;const w=$('wrap9');if(w)w.scrollTop=0;window.SNAP9&&SNAP9()};
+ let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};fit();
+ ['closeOv','closeSheet','storyClose'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){const a=document.activeElement;if(typing()&&a.closest('.ov,.sheet,.st'))a.blur();const r=f.apply(this,arguments);soon();setTimeout(fit,400);return r}});
+ document.addEventListener('focusout',()=>setTimeout(soon,120));addEventListener('resize',soon);addEventListener('orientationchange',soon);addEventListener('pageshow',soon);document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});window.visualViewport&&visualViewport.addEventListener('resize',soon)})();
 
 /* «Модели»: после листания всегда ровно на машине (если браузер не довёл) */
 (()=>{const w=$('shw');if(!w)return;let t;if(!document.documentElement.classList.contains('pg9'))w.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const W=w.clientWidth||1,i=Math.round(w.scrollLeft/W);if(Math.abs(w.scrollLeft-i*W)>2)w.scrollTo({left:i*W,behavior:'smooth'})},140)},{passive:true});
