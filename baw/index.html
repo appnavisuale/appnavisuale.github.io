@@ -8,7 +8,7 @@ var HS9={off:'off',hunt:'fam',fam:'fam',work:'work',biz:'city',city:'city'},HK9=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797945100"><script>/* свежая версия при каждом открытии */(function(){const B='1797945100';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797950000"><script>/* свежая версия при каждом открытии */(function(){const B='1797950000';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="https://baw.appstoreone.online/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://baw.appstoreone.online/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://baw.appstoreone.online/icon-192.png">
@@ -336,9 +336,12 @@ input[type=range]{width:100%;accent-color:var(--lime);height:28px}
 .ov.on{display:flex}
 @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 .ovh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;padding-top:calc(14px + env(safe-area-inset-top))}
-/* студия: заголовок с воздухом сверху — и под островком, и в браузере */
-#studio .ovh{padding-top:calc(32px + env(safe-area-inset-top))!important}
-@media(max-height:720px){#studio .ovh{padding-top:calc(22px + env(safe-area-inset-top))!important}}
+/* шапка окон: воздух сверху и крестик на одном месте во всех окнах и историях */
+:root{--xt:calc(32px + env(safe-area-inset-top))}
+@media(max-height:720px){:root{--xt:calc(22px + env(safe-area-inset-top))}}
+.ovh{align-items:flex-start!important;padding-top:var(--xt)!important}
+.ovh>div{min-width:0}
+.ovh .x{flex:none}
 .ovh .x{width:36px;height:36px;border-radius:50%;background:var(--c1);border:1px solid var(--line);font-size:20px;line-height:1}
 .ovb{flex:1;overflow-y:auto;padding-bottom:28px}
 .sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
@@ -356,9 +359,9 @@ input[type=range]{width:100%;accent-color:var(--lime);height:28px}
 .st{position:fixed;inset:0;z-index:90;background:#000;display:none;max-width:520px;margin:0 auto}.st.on{display:block}
 .st .bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:3}
 .st .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.st .bars i b{display:block;height:100%;width:0;background:#fff}
-.st .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));left:14px;right:56px;z-index:3}
+.st .hd{position:absolute;top:var(--xt);left:16px;right:64px;z-index:3}
 .st .hd b{display:block;font-size:14px}.st .hd span{font-size:12px;color:#ccc}
-.st .cl{position:absolute;top:calc(20px + env(safe-area-inset-top));right:12px;z-index:4;width:36px;height:36px;font-size:24px;color:#fff}
+.st .cl{position:absolute;top:var(--xt);right:16px;z-index:4;width:36px;height:36px;font-size:24px;color:#fff}
 .st iframe{position:absolute;top:calc(70px + env(safe-area-inset-top));left:0;right:0;bottom:90px;width:100%;height:calc(100% - 160px - env(safe-area-inset-top));border:0;background:#000}
 .st .tapl,.st .tapr{position:absolute;top:70px;bottom:90px;width:22%;z-index:2}.st .tapl{left:0}.st .tapr{right:0}
 .st .ft{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3}
