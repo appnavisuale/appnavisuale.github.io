@@ -17,7 +17,7 @@
     var page = /presentation/.test(location.pathname) ? 'презентация' : /desktop|desk\./.test(location.pathname) ? 'сайт на компьютере' : 'приложение';
     var Q = [], sent = 0, lid = rnd(), secs = 0, pinged = 0;
     var seen = function () { if (document.visibilityState === 'hidden') return false; if (!pv) return true; return pv.classList.contains('on'); };
-    var add = function (k, v) { if (Q.length + sent > 400) return; Q.push({ k: k, v: String(v || '').slice(0, 200), t: Date.now(), p: page }); };
+    var add = function (k, v) { if (Q.length + sent > 400) return; Q.push({ k: k, v: String(v || '').slice(0, k === 'open' ? 900 : 200), t: Date.now(), p: page }); };
     var flush = function (end, ping) {
       if (!Q.length && !end && !ping) return;
       var body = JSON.stringify({ vid: vid, sid: sid, ev: Q.splice(0), end: end ? 1 : 0, lid: lid, d: secs, page: page });
@@ -34,7 +34,7 @@
         if (el.matches && el.matches('button,a,[role=button],[data-t],[data-m],[onclick],label,.pill,.chip,.tab,input[type=range]')) {
           var s = (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.value || el.getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
           if (!s && el.querySelector) { var im = el.querySelector('img[alt]'); if (im) s = im.getAttribute('alt'); }
-          return s.slice(0, 60);
+          return s.replace(/[×✕↗→←]/g, '').trim().slice(0, 60);
         }
       }
       return '';
