@@ -17,7 +17,10 @@
     var page = /presentation/.test(location.pathname) ? 'презентация' : /desktop|desk\./.test(location.pathname) ? 'сайт на компьютере' : 'приложение';
     var Q = [], sent = 0, lid = rnd(), secs = 0, pinged = 0;
     var seen = function () { if (document.visibilityState === 'hidden') return false; if (!pv) return true; return pv.classList.contains('on'); };
-    var add = function (k, v) { if (Q.length + sent > 400) return; Q.push({ k: k, v: String(v || '').slice(0, k === 'open' ? 900 : 200), t: Date.now(), p: page }); };
+    /* личное не отправляем (24.12.2026): телефоны и почта скрыты, из полей — только «заполнено», имя из ссылки-приглашения убрано */
+    var hide = function (v) { return String(v || '').replace(/\+?\d(?:[\s().\-–—]*\d){9,}/g, '[номер скрыт]').replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[почта скрыта]'); };
+    var noName = function (u) { return String(u || '').replace(/([?&])n=[^&#]*/g, '$1'); };
+    var add = function (k, v) { if (k !== 'open') v = hide(v); if (Q.length + sent > 400) return; Q.push({ k: k, v: String(v || '').slice(0, k === 'open' ? 900 : 200), t: Date.now(), p: page }); };
     var flush = function (end, ping) {
       if (!Q.length && !end && !ping) return;
       var body = JSON.stringify({ vid: vid, sid: sid, ev: Q.splice(0), end: end ? 1 : 0, lid: lid, d: secs, page: page });
@@ -27,7 +30,7 @@
     };
     var tg = !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) || /Telegram/i.test(navigator.userAgent);
     var st = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-    add('open', JSON.stringify({ ua: navigator.userAgent, sw: screen.width, sh: screen.height, tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), mt: navigator.maxTouchPoints || 0, lang: navigator.language || '', ref: document.referrer || '', tg: tg ? 1 : 0, home: st ? 1 : 0, q: q.slice(0, 100) }));
+    add('open', JSON.stringify({ ua: navigator.userAgent, sw: screen.width, sh: screen.height, tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), mt: navigator.maxTouchPoints || 0, lang: navigator.language || '', ref: noName(document.referrer), tg: tg ? 1 : 0, home: st ? 1 : 0, q: noName(q).slice(0, 100) }));
     flush();
     var lbl = function (el) {
       for (var i = 0; el && i < 6; i++, el = el.parentElement) {
@@ -42,15 +45,15 @@
     window.bawT = function (k, v) { add(k, v); flush(); };   /* заявка отправлена — сразу */
     var asked = '';
     document.addEventListener('click', function (e) { var s = lbl(e.target); if (s) add('tap', s);
-      try { var c = e.target; for (var i = 0; c && i < 4; i++) c = c.parentElement; var f = c && c.querySelector('textarea, input[type=text], input:not([type])');
-        if (f && f.value && f.value !== asked && f.type !== 'tel') { asked = f.value; add('ask', f.value); } } catch (x) {} }, true);
+      try { var c = e.target; for (var i = 0; c && i < 4; i++) c = c.parentElement; var f = c && c.querySelector('#cIn');   /* только чат: поля форм не вопрос */
+        if (f && f.value && f.value !== asked) { asked = f.value; add('ask', f.value); } } catch (x) {} }, true);
     document.addEventListener('change', function (e) {
       var el = e.target; if (!el || !el.tagName) return;
       if (el.type === 'tel' || /phone|tel|пароль|password/i.test(el.name + el.placeholder)) { add('form', (el.placeholder || el.name || 'телефон') + ' заполнено'); return; }
       if (el.type === 'range') { add('range', (el.getAttribute('aria-label') || 'ползунок') + ' ' + el.value); return; }
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.value) add('input', (el.placeholder || el.name || 'поле') + ' — ' + el.value);
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.value) add('input', (el.placeholder || el.name || 'поле') + (el.tagName === 'SELECT' ? ' — ' + el.value : ' заполнено'));
     }, true);
-    document.addEventListener('keydown', function (e) { var el = e.target; if (e.key === 'Enter' && el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.value && el.type !== 'tel' && el.value !== asked) { asked = el.value; add('ask', el.value); } }, true);
+    document.addEventListener('keydown', function (e) { var el = e.target; if (e.key === 'Enter' && el && el.id === 'cIn' && el.value && el.value !== asked) { asked = el.value; add('ask', el.value); } }, true);
     /* время на сайте — только пока страницу видно; пока смотрят, раз в 30 с отметка (до часа) */
     setInterval(function () { if (seen()) secs++; }, 1000);
     setInterval(function () { flush(false, secs - pinged >= 30 && secs < 3600); }, 15000);
