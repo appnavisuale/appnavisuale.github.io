@@ -8,7 +8,7 @@ var HS9={off:'off',hunt:'fam',fam:'fam',work:'work',biz:'city',city:'city'},HK9=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1797951500"><script>/* свежая версия при каждом открытии */(function(){const B='1797951500';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0d0c"><meta name="baw-build" content="1798112800"><script>/* свежая версия при каждом открытии */(function(){const B='1798112800';function chk(){fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="baw-build" content="(\d+)"/);if(m&&m[1]!==B){try{if(sessionStorage.getItem('baw_upd')===m[1])return;sessionStorage.setItem('baw_upd',m[1])}catch(e){}{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}}).catch(()=>{})}chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="https://baw.appstoreone.online/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="https://baw.appstoreone.online/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://baw.appstoreone.online/icon-192.png">
@@ -1310,9 +1310,9 @@ function tiltLoop(){cardTilt9();const tx=Math.max(-1,Math.min(1,TILT.y/30)),ty=M
  if(Math.abs(TC.x-tx)<.001&&Math.abs(TC.y-ty)<.001&&Math.abs(TILT.y)<.05&&!S.gyro&&!DRAG){TLOOP=0;return}requestAnimationFrame(tiltLoop)}
 
 
-/* приложение: нижнее меню, чат и подсказки всегда на своём месте, при листании не прячутся и не съезжают */
+/* приложение: меню прячется при листании главной, подсказки и чат опускаются на его место; на первом экране меню возвращается */
 (function(){const app=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!app)return;document.documentElement.classList.add('app9');
- const H=$('s-home');let pi=0,t=null;H.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(H.scrollTop/H.clientHeight);pi=i},60)},{passive:true});
+ const H=$('s-home');let pi=0,t=null;H.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(H.scrollTop/H.clientHeight);document.body.classList.toggle('nh9',H.scrollTop>H.clientHeight*.3);pi=i},60)},{passive:true});
  const ob=new MutationObserver(()=>{if(!H.classList.contains('on'))document.body.classList.remove('nh9')});ob.observe(H,{attributes:true,attributeFilter:['class']})})();
 
 /* студия: панель никогда не обрезается — если не помещается, машина становится чуть меньше */
