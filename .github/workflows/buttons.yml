@@ -1,0 +1,15 @@
+# Раз в сутки (09:20 по Бали) и после каждой правки приложения: нажать все кнопки «Нужен ты» на выдуманных данных.
+name: Кнопки «Нужен ты»
+on:
+  schedule: [{ cron: '20 1 * * *' }]
+  push: { branches: [main], paths: ['index.html', '.github/scripts/buttons.js'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  buttons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node .github/scripts/buttons.js
