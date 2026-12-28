@@ -1,5 +1,5 @@
 // Перед выкладкой открывает главную на всех размерах экрана (данные выдуманные, сервер не трогается) и не выпускает,
-// если экран завис, перерисовывается по кругу, падает с ошибкой, меню не переключается или есть прокрутка вбок. Без ИИ.
+// если экран мигает при переключении вкладок, завис, перерисовывается по кругу, падает с ошибкой, меню не переключается или есть прокрутка вбок. Без ИИ.
 // node .github/scripts/screens.js [index.html] [размер,размер]
 const { chromium } = require('playwright'), path = require('path');
 const html = path.resolve(process.argv[2] || path.join(__dirname, '../../index.html'));
@@ -7,6 +7,7 @@ const html = path.resolve(process.argv[2] || path.join(__dirname, '../../index.h
 const SIZES = ['tg 375x600', 'tg 375x667', 'tg 390x740', 'tg 390x844', 'tg 393x659', 'tg 430x740', 'tg 430x932',
   'web 375x548', 'web 390x664', 'web 390x700', 'web 430x740',
   'web 744x1133', 'web 1133x744', 'web 820x1180', 'web 1180x820', 'web 1366x1024', 'web 1440x790', 'web 1470x956'];
+const BLINK = ['tg 390x844', 'tg 375x667', 'web 390x664'];
 const ROLES = ['руководитель', 'менеджер'];
 const MENU = ['tasks', 'day', 'feed', 'me', 'day', 'eywa', 'day'];
 const wait = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('ЗАВИС')), ms))]);
@@ -63,6 +64,18 @@ async function one(b, size, role) {
       await wait(p.mouse.click(at[0], at[1]), 8000); await p.waitForTimeout(350);
       const now = await wait(p.evaluate(() => VIEW), 8000);
       if (now !== v) { bad.push('меню не переключило на ' + v); break; }
+    }
+    /* кадр переключения (руководитель 28.12.2026): пока раздел проявляется, он прозрачный, и слои могут встать иначе — сравниваем обычный кадр с таким же в этот момент */
+    if (BLINK.includes(size)) for (const th of ['soft', 'air']) {
+      await wait(p.evaluate(th => { window.thResolve = () => {}; TH = th; thApply(); go('day'); }, th), 8000); await p.waitForTimeout(900);
+      const st9 = await p.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}' }); await p.waitForTimeout(250);
+      const A = (await p.screenshot()).toString('base64');
+      await p.evaluate(() => { document.getElementById('tk').style.opacity = '0.999'; }); await p.waitForTimeout(250);
+      const B = (await p.screenshot()).toString('base64');
+      await p.evaluate(() => { document.getElementById('tk').style.opacity = ''; }); await st9.evaluate(x => x.remove());
+      const n = await wait(p.evaluate(async L => { const D = await Promise.all(L.map(async u => { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; }));
+        let n = 0; for (let i = 0; i < D[0].length; i += 4) if (Math.abs(D[0][i] - D[1][i]) + Math.abs(D[0][i + 1] - D[1][i + 1]) + Math.abs(D[0][i + 2] - D[1][i + 2]) > 12) n++; return n; }, [A, B]), 15000);
+      if (n > 300) bad.push('мигание при переключении вкладок, тема ' + th + ', точек ' + n);
     }
     if (errs.length) bad.push('ошибка на странице, ' + errs[0]);
   } catch (e) { bad.push(/ЗАВИС|Timeout/.test(e.message) ? 'экран завис' : e.message.split('\n')[0]); }
