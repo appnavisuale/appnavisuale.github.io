@@ -2733,6 +2733,19 @@ html body.th-air #dsnd .nd9b>span.y{background:rgb(var(--ka))!important;color:#f
 html body.th-air #bnav>.btr9{background:#fff!important;box-shadow:0 6px 22px rgba(20,30,60,.12)!important}
 html body.th-air #bnav>.bcp9{background:rgba(var(--ka),.11)!important;box-shadow:none!important}
 </style>
+<style id="st3468">
+html body .wkp.pa9,html body .wkp.pa9m{border-radius:20px;padding:18px;margin-bottom:12px}
+html body .pa9k{font-size:13px;opacity:.6}html body .pa9 .wkb9{font-size:clamp(40px,13vw,52px);line-height:1.15;margin-bottom:6px}html body .pa9 .wkb9.g9{font-size:24px}
+html body .pa9r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(127,127,127,.18);font-size:14.5px}html body .pa9r span{min-width:0}html body .pa9r small{display:block;font-size:12px;opacity:.55;margin-top:2px;line-height:1.35}html body .pa9r b{font-weight:500;white-space:nowrap}
+html body .pa9 .wkst.pa9c{display:flex;justify-content:space-between;background:rgba(var(--ka,147,180,245),.13);border-radius:14px;padding:13px 14px;margin:8px 0 0;cursor:pointer}html body .pa9c em{font-style:normal}
+html body .pa9 .cbbtn#wkpay{margin-top:12px;height:52px;border-radius:16px!important;background:rgb(var(--ka,147,180,245))!important;color:var(--kon,#10131a)!important;font-weight:700!important;font-size:16px;box-shadow:none!important}
+html body .pa9 .cbbtn#wkpay.w{filter:brightness(1.12)}
+html body .pa9b{display:flex;gap:8px;margin-top:8px}html body .pa9b>*{flex:1;display:flex;align-items:center;justify-content:center;height:44px;margin:0;padding:0 8px;border-radius:14px;background:rgba(127,127,127,.16);font-size:14px;cursor:pointer;text-align:center;color:inherit;opacity:1}
+html body .pa9h{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}html body .pa9h span{opacity:.6}
+html body .pa9m .wkbar{height:6px!important;border-radius:3px;margin-bottom:6px}html body .pa9m .wkbar u{background:rgba(var(--ka,147,180,245),.4)!important}
+html body .pa9w{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;border-top:1px solid rgba(127,127,127,.18)}html body .pa9w i{flex:none;width:12px;height:12px;border-radius:6px;border:2px solid rgba(127,127,127,.5)}html body .pa9w.now i,html body .pa9w.ok i{border-color:rgb(var(--ka,147,180,245));background:rgb(var(--ka,147,180,245))}html body .pa9w span{width:56px;opacity:.65}html body .pa9w.now span{opacity:1}html body .pa9w em{font-style:normal;opacity:.6;font-size:13px}html body .pa9w b{margin-left:auto;font-weight:500}
+html body .pa9last{font-size:12.5px;opacity:.55;border-top:1px solid rgba(127,127,127,.18);padding-top:10px}
+</style>
 </head>
 <body>
 <!-- 3249 (руководитель 18.12.2026, «убери белое окно, сразу интро», повтор): айфон держит белый экран запуска, пока на странице нет содержимого (200 знаков текста или картинка); этот невидимый блок и раскладка сразу после интро дают первый кадр с интро, не дожидаясь всей программы; шрифт блока системный намеренно — текст в ещё не загруженном Manrope движок не считает, сам блок не виден --><div id="vne9" aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:.02;pointer-events:none;font:1px/1 sans-serif!important;color:transparent;-webkit-user-select:none;user-select:none"><canvas width="64" height="64" style="width:1px;height:1px"></canvas>Navisuale — вся работа агентства в одном пространстве. Эйва здесь, Эйва рядом, Эйва видит и подсказывает. Задачи, проекты, публикации, статистика и команда собраны вместе, чтобы день шёл спокойно и ничего не терялось. Свет Эйвы дышит, пока приложение открывается и собирает свежие данные по проектам и задачам команды.</div>
@@ -3570,33 +3583,28 @@ function wkReset(tg){Object.keys(WKD).forEach(function(k){if(k.indexOf(tg+'|')==
 /* 2438 (руководитель 15.12.2026, вариант A): шапка кабинета — роль и сколько проектов ведёт; лига — в блоке Club early birds */
 function roleSub(r,pj){var t=String(r||'').toLowerCase(),n=Array.isArray(pj)?pj.length:Number(pj)||0,a=/админ/.test(t),m=/менедж/.test(t),rl=a&&m?'администратор и менеджер':a?'администратор':m?'менеджер':t||'команда',k=n%10,h=n%100;return rl+(n?', '+n+' '+(k===1&&h!==11?'проект':k>=2&&k<=4&&(h<12||h>14)?'проекта':'проектов'):'')}
 function cabWkH(P){var y=P.pay,w=y.wk,mn=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],dl=function(d){return Number(d.slice(8,10))+' '+mn[Number(d.slice(5,7))-1]},sh=function(d){return Number(d.slice(8,10))+' '+mn[Number(d.slice(5,7))-1].slice(0,3)};
-  var mm=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'][Number(String((y.calc||{}).ym||'').slice(5,7))-1]||'',W9=w.weeks||[],h='';
-  /* 2411 (руководитель 15.12.2026, окно A1): линия недель с точками, подпись «осталось к выплате» */
-  var tl9='';if(W9.length){var ni=0;W9.forEach(function(x,i){if(x.st!=='fut')ni=i});tl9='<div class="cbg">'+esc(mm)+' по неделям</div><div class="wtl" style="--p:'+(W9.length>1?Math.round(ni/(W9.length-1)*100):0)+'%">'+W9.map(function(x,i){var lb=x.st==='past'?(x.paid?'✓ '+num(x.paid):'—'):x.st==='now'?(x.paid?'✓ '+num(x.paid):'сейчас'):num(x.est||0);var n9=W9.length-1,ps=n9?i/n9:0;return '<div class="'+(x.st==='past'&&x.paid?'ok':x.st)+'" data-i="'+i+'" style="left:calc(8px + (100% - 16px) * '+ps+');transform:translateX('+(i===0?'-8px':i===n9?'calc(-100% + 8px)':'-50%')+')"><i></i><b>'+lb+'</b>'+sh(x.d)+'</div>'}).join('')+'</div><div class="wtx" id="wtx"></div>'}
-  var sp9=function(v,n){return '<span><b>'+num(v)+'</b>'+n+'</span>'};
-  /* проверить перед оплатой — открытые пункты недели */
+  var mmN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],c9=y.calc||{},mm=mmN[Number(String(c9.ym||'').slice(5,7))-1]||'',Mm=mm.charAt(0).toUpperCase()+mm.slice(1),lf=Math.max(0,w.left||0),W9=w.weeks||[],h='';
+  /* 3468 (руководитель 28.12.2026, вариант A «один чек»): сумма, из чего она строками (ставка за проекты и алмазы), проверка, кнопка; ниже месяц по неделям и проекты */
   var WK=WKD[CABP+'|0'],I=(WK&&WK.items||[]).filter(function(x){var d=x.key&&WKL[x.key]!=null?WKL[x.key]:x.dec;return d==null});
-  /* 2414: проверка перед оплатой — только сверху (vd9), здесь не повторяем */
-  h+='<div class="wkp">';
-  if(!w.total)h+='<div class="cbn" style="margin:0 0 4px">к выплате за неделю</div><div class="wkb9 g9">✓ Оплачено</div><div class="cbn">'+(w.paidW?'за проекты '+num(w.paidW)+', ':'')+(w.left?'остаток месяца '+num(w.left)+' — в следующий понедельник':'месяц закрыт')+'</div>';
-  else{/* 2431 (руководитель 15.12.2026, вариант A1): сумма крупно один раз, ниже из чего она, полоска месяца без повтора суммы, статус проверки, кнопка без суммы, что дальше */
-    var nx9=w.payOn&&w.payOn>w.mon,c9=y.calc||{},lf=Math.max(0,w.left||0),mmN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],nym=function(ym){var a=Number(String(ym).slice(5,7));return mmN[a%12]};
-    h+='<div class="cbn" style="margin:0 0 2px">'+(nx9?'выплата '+dl(w.payOn):'выплата этой недели')+'</div><div class="wkb9">'+num(w.total)+' ₽</div><div class="wksp9">';   /* 3463 (руководитель 28.12.2026, вариант B): из чего сумма — тремя плитками */
-    if(w.share)h+=sp9(w.share,'проекты');
-    if(w.dNet)h+=sp9(w.dNet,'алмазы');
-    if(w.total>w.raw)h+=sp9(w.total-w.raw,'в запас');
+  var rw=function(t,s,v,id){return '<div class="pa9r"'+(id?' id="'+id+'"':'')+'><span>'+t+(s?'<small>'+s+'</small>':'')+'</span><b>'+v+'</b></div>'};
+  var yl=y.line?esc(y.line.charAt(0).toLowerCase()+y.line.slice(1)).replace('перевести ','перевести\u00a0'):'';
+  h+='<div class="wkp pa9">';
+  if(!w.total)h+='<div class="pa9k">выплата этой недели</div><div class="wkb9 g9">✓ Оплачено</div><div class="cbn">'+(w.paidW?'за проекты '+num(w.paidW)+', ':'')+(w.left?'остаток за '+esc(mm)+' '+num(w.left)+' — в следующий понедельник':'месяц закрыт')+'</div><label class="cbrc"><input type="file" accept="image/*" data-k="week" hidden>Прикрепить чек — уйдёт в личку</label>';
+  else{h+='<div class="pa9k">'+(w.payOn&&w.payOn>w.mon?'выплата '+dl(w.payOn):'выплата этой недели')+'</div><div class="wkb9">'+num(w.total)+' ₽</div><div class="pa9l">';
+    h+=rw('Ставка за проекты',w.share?esc(mm)+', доля недели из '+num(c9.tot||0):esc(mm)+' уже выплачен',num(w.share||0),'pa9pj');
+    h+=rw('Премия алмазами',yl||'за задачи и Early Birds',num(w.dNet||0));
+    if(w.total>w.raw)h+=rw('Округление','уйдёт в запас, вычтется потом',num(w.total-w.raw));
     h+='</div>';
-    if(c9.tot){var pd=Math.min(100,Math.round((c9.paid||0)/c9.tot*1000)/10),sh9=Math.min(100-pd,Math.round(Math.min(w.share,lf)/c9.tot*1000)/10);h+='<div class="wkmb"><div class="wkmh">'+esc(mm)+'</div><div class="wkbar"><i style="width:'+pd+'%"></i><u style="width:'+sh9+'%"></u></div><div class="wkbe"><span>оплачено '+num(c9.paid||0)+'</span><span>из '+num(c9.tot)+'</span></div></div>'}
-    if(WK)h+=I.length?'<div class="wkst o">Проверить перед оплатой — '+I.length+'</div>':'<div class="wkst">✓ Неделя проверена, всё в порядке</div>';
-    h+='<button class="cbbtn" id="wkpay">Оплатить</button><div class="wkl2"><span id="wkoth">Другая сумма</span><label class="cbrc"><input type="file" accept="image/*" data-k="week" hidden>Прикрепить чек</label></div>';
-    h+='<div class="cbpd" id="wkothf" style="display:none"><input id="cbamt" inputmode="numeric" placeholder="Сколько перевёл за проекты"><button class="cbbtn s" id="cbpd">Отметить оплату</button></div>';
-    var nw=W9.filter(function(x){return x.st==='fut'&&x.d>(w.payOn||w.mon)&&x.est})[0];if(nw)h+='<div class="wknx">Дальше — '+dl(nw.d)+', около '+num(nw.est)+', '+(nw.nx?'первая доля '+nym(c9.ym||''):(nw.est>=lf-w.share?'закрывает '+esc(mm):'доля за '+esc(mm)))+'</div>'}
+    if(WK)h+=I.length?'<div class="wkst o pa9c">Проверить перед оплатой — '+I.length+'<em>›</em></div>':'<div class="wkst">✓ Неделя проверена, всё в порядке</div>';
+    h+='<button class="cbbtn" id="wkpay">Оплатить</button><div class="pa9b"><label class="cbrc"><input type="file" accept="image/*" data-k="week" hidden>Прикрепить чек</label><span id="wkoth">Другая сумма</span></div>';
+    h+='<div class="cbpd" id="wkothf" style="display:none"><input id="cbamt" inputmode="numeric" placeholder="Сколько перевёл за проекты"><button class="cbbtn s" id="cbpd">Отметить оплату</button></div>'}
   h+='</div>';
-  if(y.line)h=h.replace(/<\/div>$/,'<div class="cbn">'+esc('Алмазы — '+y.line.charAt(0).toLowerCase()+y.line.slice(1))+'</div></div>');
-  if(!w.total)h=h.replace(/<\/div>$/,'<label class="cbrc"><input type="file" accept="image/*" data-k="week" hidden>Прикрепить чек — уйдёт в личку</label></div>');
-  if(w.last)h+='<div class="wlast">прошлая выплата '+dl(w.last.d)+', '+num(w.last.v)+' ₽'+(w.last.rc?', чек отправлен':'')+'</div>';
-  h+=tl9+calcH(y.calc,CABP);
-  return h}
+  if(c9.tot){var pd=Math.min(100,Math.round((c9.paid||0)/c9.tot*1000)/10),ps=Math.min(100-pd,Math.round(Math.min(w.share||0,lf)/c9.tot*1000)/10);
+    h+='<div class="wkp pa9m"><div class="pa9h"><b>'+esc(Mm)+'</b><span>'+num(c9.paid||0)+' из '+num(c9.tot)+'</span></div><div class="wkbar"><i style="width:'+pd+'%"></i><u style="width:'+ps+'%"></u></div>';
+    h+=W9.filter(function(x){return x.st!=='past'?(x.st==='now'||x.est):x.paid}).map(function(x){var ok=x.paid>0,nw=x.st==='now';return '<div class="pa9w'+(ok?' ok':nw?' now':'')+'"><i></i><span>'+sh(x.d)+'</span><em>'+(ok?'оплачено':nw?'сейчас':x.nx?'следующий месяц':'')+'</em><b>'+num(ok?x.paid:nw?w.total:x.est)+'</b></div>'}).join('');
+    if(w.last&&!W9.some(function(x){return x.paid>0}))h+='<div class="pa9last">прошлая выплата '+dl(w.last.d)+', '+num(w.last.v)+' ₽'+(w.last.rc?', чек отправлен':'')+'</div>';
+    h+='</div>'}
+  return h+calcH(y.calc,CABP)}
 /* 2551 (руководитель 16.12.2026, «как у менеджеров»): оплата в долларах раз в 2 недели (10 и 25) — тот же вид, что недельная выплата менеджеров: дата, сумма крупно, из чего она, полоска месяца, проверка недели, «Оплатить» */
 function cabUsd(y){var c=y.calc||{},left=Math.max(0,(c.tot||0)-(c.paid||0)),half=Math.ceil((c.tot||0)/2),share=Math.min(left,half),m=String(y.dueTxt||'').match(/\$\s*([\d\s]+(?:[.,]\d+)?)/),du=m&&y.due>0?Number(m[1].replace(/\s/g,'').replace(',','.')):0;return {share:share,left:left,du:du,tot:Math.round((share+du)*100)/100}}
 function usd9(v){var r=Math.round(v*100)/100;return '$'+(r%1?num(Math.floor(r))+','+String(Math.round(r%1*100)).padStart(2,'0'):num(r))}
@@ -6464,7 +6472,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
 /* 2611 (руководитель 16.12.2026, «выкинуло из карточки в Мои задачи»): новая версия не перезагружает приложение, пока открыта карточка, окно или идёт ввод — ждёт спокойного момента */
 var APPNEW=0;function appBusy(){try{var a=document.activeElement;/* 2809 (руководитель 16.12.2026, «закрыл Студию — трек перестал, должен играть всегда»): пока играет музыка, новая версия не перезагружает приложение — подхватится, когда музыка остановится */if(window.EYS&&VIEW==='eywa'&&/rec|think|speak/.test(String(EYS.st)))return true;return ($('cp')&&$('cp').classList.contains('on'))||!!$('npop')||(function(){var L=document.querySelectorAll('.sh9,.nsh');for(var j=0;j<L.length;j++){if(!L[j].querySelector('#stu9'))return true}return false})()||($('sh')&&$('sh').classList.contains('on'))||!!(a&&/INPUT|TEXTAREA/.test(a.tagName))||!!(a&&a.isContentEditable)}catch(e){return true}}setInterval(function(){if(APPNEW&&!appBusy()&&document.visibilityState==='visible'){APPNEW=0;APPCK=0;appCheck()}},15000);
-var APPV='3467';var APPNOTE='Починила зависание экрана входа в браузере';   /* 3055 (руководитель 17.12.2026): после выкладки один раз тихо сверху «Обновила — …»; APPNOTE менять с каждой версией */
+var APPV='3468';var APPNOTE='Выплата одним чеком — видно, из чего сумма';   /* 3055 (руководитель 17.12.2026): после выкладки один раз тихо сверху «Обновила — …»; APPNOTE менять с каждой версией */
 /* 3090 (руководитель 17.12.2026, «подпись обновления ломает страницу, она прыгает»): строку «Обновила — …» не показываем нигде; APPNOTE остаётся только в коде */(function(){var sv=null;try{sv=localStorage.getItem('nv:seenv');localStorage.setItem('nv:seenv',APPV)}catch(z){}if(0&&sv&&sv!==APPV&&APPNOTE){var sh=function(){var dd=document.querySelector('.ds9 .dsd');if(VIEW==='day'&&dd){var o9=dd.innerHTML,sw9=function(f){dd.style.transition='opacity .5s ease';dd.style.opacity='0';setTimeout(function(){f();dd.style.opacity='1'},500)};sw9(function(){dd.classList.add('upd9d');dd.textContent='Обновила — '+APPNOTE});setTimeout(function(){sw9(function(){dd.classList.remove('upd9d');dd.innerHTML=o9})},5000);return}   /* 3071: дата и строка обновления сменяются плавным растворением */   /* 3067 (скрин руководителя): на «Сегодня» строка обновления встаёт вместо даты и ничего не перекрывает */var d=document.createElement('div');d.id='upd9';d.textContent='Обновила — '+APPNOTE;document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});setTimeout(function(){d.classList.remove('on');setTimeout(function(){d.remove()},600)},4200)};setTimeout(function(){if(document.body)sh();else document.addEventListener('DOMContentLoaded',sh)},3200)}})();
 /* 3055: потянул «Сегодня» вниз — проверка новой версии и свежие данные, без закрытия */
 /* 3057 (руководитель 17.12.2026, «да, хорошо»): потянул вниз на любом экране — экран обновляет свои данные; индикатор — свет Эйвы: разгорается по мере потягивания, при отпускании дышит, пока идёт обновление */
