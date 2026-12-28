@@ -1,0 +1,4 @@
+#!/bin/sh
+# 3469: перед каждой новой версией прошлая (та, что сейчас у людей) сохраняется рядом — если новая не запустится, приложение откроет её
+git diff --cached --quiet -- index.html && exit 0
+git show origin/main:index.html > prev.html && git add prev.html
