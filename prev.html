@@ -3182,6 +3182,11 @@ html body:not(.lt):not(.thl) .wkp.pa9 .pa9b label,html body:not(.lt):not(.thl) .
 /* 3477: «Новое» открывается одним слоем; в кабинете колокольчик рядом с именем */
 #ntl.skin9,#ntl .skin9{animation:none!important}
 html body.vme9 #tk .cab>.cbhd{margin-top:0!important}html:not(.fsc9) body.vme9 #tk .cab>.cbhd{padding-right:52px}
+/* 3478 (руководитель 29.12.2026): «+» в ленте — матовое стекло во всех темах и чуть ниже; «Нужен ты» посередине между приветствием и проектами */
+html body[class] #fab9 #fab9fix,html body[class] #fab9 .fb9{bottom:calc(84px + env(safe-area-inset-bottom))!important;background:rgba(40,42,48,.38)!important;color:#fff!important;-webkit-backdrop-filter:blur(16px) saturate(1.5)!important;backdrop-filter:blur(16px) saturate(1.5)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.3)!important}
+html body[class] #fab9.op .fb9{background:rgba(40,42,48,.6)!important}
+html body[class] #fab9 .fb9m{bottom:calc(154px + env(safe-area-inset-bottom))!important}
+html body.h9x.vday #tk .ds9 #dsnd{margin-top:7px!important;margin-bottom:3px!important}
 </style>
 <script>/* 3413 (руководитель 28.12.2026): никаких заставок перед приложением — открывается сразу */try{void document.body.offsetHeight}catch(e){}try{var W9=window.Telegram&&window.Telegram.WebApp;if(W9&&W9.ready){var c9=(new Date().getHours()>=7&&new Date().getHours()<19?'#FFFFFF':'#212123');try{c9=localStorage.getItem("nv:hdc")||c9}catch(z){}W9.ready();if(W9.setHeaderColor)W9.setHeaderColor(c9);if(W9.setBackgroundColor)W9.setBackgroundColor(c9)}}catch(e){}</script>
 
@@ -5019,7 +5024,10 @@ function needItems(){var L=[],R=REV;if(R&&SB&&SB.lead&&!TEST){['eye','no'].forEa
   if(SB&&SB.lead&&!TEST&&DLT&&DLT.length){var sk9=dlSkip(),D9=DLT.filter(function(t){return !(sk9[t.id]&&sk9[t.id]>Date.now())});if(D9.length)L.push({c:'Действие',w:'Эйва',p:'',t:'Похоже, сделаны — закрыть? '+D9.length,v:'',vk:'',k:'dl',dl:D9})}
   return L}
 /* 3087: бережное обновление экрана — сравнивает новую разметку с текущей и меняет только отличия; блоки, которые ведёт своя функция (у них есть _h, например «Нужен ты»), не трогает */
-function morph9(a,b){var ac=a.childNodes,bc=b.childNodes,i=0;for(;i<bc.length;i++){var bn=bc[i],an=ac[i];if(!an){a.appendChild(bn.cloneNode(true));continue}
+function morph9(a,b){var ac=a.childNodes,bc=b.childNodes,i=0;for(;i<bc.length;i++){var bn=bc[i],an=ac[i];
+  var kk=bn.nodeType===1&&(bn.getAttribute('data-t')||bn.getAttribute('data-pc'));if(kk&&an&&!(an.nodeType===1&&(an.getAttribute('data-t')||an.getAttribute('data-pc'))===kk))for(var q=i+1;q<ac.length;q++){var cn=ac[q];if(cn.nodeType===1&&cn.nodeName===bn.nodeName&&(cn.getAttribute('data-t')||cn.getAttribute('data-pc'))===kk){a.insertBefore(cn,an);an=cn;break}}   /* 3478 */
+  if(kk&&an&&an.nodeType===1){var ak=an.getAttribute('data-t')||an.getAttribute('data-pc');if(ak&&ak!==kk){var later=false;for(var r=i+1;r<bc.length;r++){var z=bc[r];if(z.nodeType===1&&(z.getAttribute('data-t')||z.getAttribute('data-pc'))===ak){later=true;break}}if(later){a.insertBefore(bn.cloneNode(true),an);continue}}}
+  if(!an){a.appendChild(bn.cloneNode(true));continue}
   if(an.nodeType!==bn.nodeType||an.nodeName!==bn.nodeName||(an.nodeType===1&&(an.id||'')!==(bn.id||''))){a.replaceChild(bn.cloneNode(true),an);continue}
   if(an.nodeType!==1){if(an.nodeValue!==bn.nodeValue)an.nodeValue=bn.nodeValue;continue}
   var A=an.attributes,B=bn.attributes,j;for(j=A.length-1;j>=0;j--){if(!bn.hasAttribute(A[j].name))an.removeAttribute(A[j].name)}for(j=0;j<B.length;j++){if(an.getAttribute(B[j].name)!==B[j].value)an.setAttribute(B[j].name,B[j].value)}
@@ -6617,7 +6625,7 @@ function colRename(n){if(n.isContentEditable)return;var old=n.textContent,col=n.
 /* v2272: новая версия приложения подхватывается сама — без Cmd+Shift+R */
 /* 2611 (руководитель 16.12.2026, «выкинуло из карточки в Мои задачи»): новая версия не перезагружает приложение, пока открыта карточка, окно или идёт ввод — ждёт спокойного момента */
 var APPNEW=0;function appBusy(){try{var a=document.activeElement;/* 2809 (руководитель 16.12.2026, «закрыл Студию — трек перестал, должен играть всегда»): пока играет музыка, новая версия не перезагружает приложение — подхватится, когда музыка остановится */if(window.EYS&&VIEW==='eywa'&&/rec|think|speak/.test(String(EYS.st)))return true;return ($('cp')&&$('cp').classList.contains('on'))||!!$('npop')||(function(){var L=document.querySelectorAll('.sh9,.nsh');for(var j=0;j<L.length;j++){if(!L[j].querySelector('#stu9'))return true}return false})()||($('sh')&&$('sh').classList.contains('on'))||!!(a&&/INPUT|TEXTAREA/.test(a.tagName))||!!(a&&a.isContentEditable)}catch(e){return true}}setInterval(function(){if(APPNEW&&!appBusy()&&document.visibilityState==='visible'){APPNEW=0;APPCK=0;appCheck()}},15000);
-var APPV='3477';var APPNOTE='«Новое» — одна лента по всем делам, кабинет в свете Эйвы';   /* 3055 (руководитель 17.12.2026): после выкладки один раз тихо сверху «Обновила — …»; APPNOTE менять с каждой версией */
+var APPV='3478';var APPNOTE='Обновления без мерцания, «+» в ленте матовый, «Нужен ты» по центру';   /* 3055 (руководитель 17.12.2026): после выкладки один раз тихо сверху «Обновила — …»; APPNOTE менять с каждой версией */
 /* 3090 (руководитель 17.12.2026, «подпись обновления ломает страницу, она прыгает»): строку «Обновила — …» не показываем нигде; APPNOTE остаётся только в коде */(function(){var sv=null;try{sv=localStorage.getItem('nv:seenv');localStorage.setItem('nv:seenv',APPV)}catch(z){}if(0&&sv&&sv!==APPV&&APPNOTE){var sh=function(){var dd=document.querySelector('.ds9 .dsd');if(VIEW==='day'&&dd){var o9=dd.innerHTML,sw9=function(f){dd.style.transition='opacity .5s ease';dd.style.opacity='0';setTimeout(function(){f();dd.style.opacity='1'},500)};sw9(function(){dd.classList.add('upd9d');dd.textContent='Обновила — '+APPNOTE});setTimeout(function(){sw9(function(){dd.classList.remove('upd9d');dd.innerHTML=o9})},5000);return}   /* 3071: дата и строка обновления сменяются плавным растворением */   /* 3067 (скрин руководителя): на «Сегодня» строка обновления встаёт вместо даты и ничего не перекрывает */var d=document.createElement('div');d.id='upd9';d.textContent='Обновила — '+APPNOTE;document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});setTimeout(function(){d.classList.remove('on');setTimeout(function(){d.remove()},600)},4200)};setTimeout(function(){if(document.body)sh();else document.addEventListener('DOMContentLoaded',sh)},3200)}})();
 /* 3055: потянул «Сегодня» вниз — проверка новой версии и свежие данные, без закрытия */
 /* 3057 (руководитель 17.12.2026, «да, хорошо»): потянул вниз на любом экране — экран обновляет свои данные; индикатор — свет Эйвы: разгорается по мере потягивания, при отпускании дышит, пока идёт обновление */
@@ -6914,4 +6922,15 @@ var DFIT9={t:0,busy:0};function dayFit9(){if(DFIT9.busy)return;var b=document.bo
   if(over>2&&rows){var h=Math.max(66,88-Math.ceil(over/rows));de.style.setProperty('--tlh',h+'px');b.classList.add('dfit9')}}catch(e){}setTimeout(function(){DFIT9.busy=0},50)}
 (function(){var go=function(){if(DFIT9.t)return;DFIT9.t=setTimeout(function(){DFIT9.t=0;dayFit9()},200)};setInterval(dayFit9,2500);try{new MutationObserver(function(m){if(DFIT9.busy)return;go()}).observe(document.getElementById('tk')||document.body,{childList:true,subtree:true})}catch(e){}window.addEventListener('resize',go);setTimeout(go,600)})();
 </script><script>(function(){try{var t=document.getElementById('tk');if(!t)return;new MutationObserver(function(){if(t.classList.contains('hxbbp9')&&!t.querySelector('.hxbb9'))t.classList.remove('hxbbp9')}).observe(t,{childList:true})}catch(e){}})();   /* 3366: ушёл из раздела — отступ под «Назад» убирается */
+
+/* 3478 (руководитель 29.12.2026, «чтобы обновления были незаметны»): тот же экран получил свежие данные — ничего не проявляется заново и не прыгает.
+   Переход на другой экран и ответ на нажатие — с мягким появлением, как раньше; живой свет (бесконечный) и проявление из заглушки (skin9) не трогаем */
+(function(){if(!window.MutationObserver||!Element.prototype.getAnimations)return;var tap=0,since={};
+['pointerdown','keydown','click'].forEach(function(n){addEventListener(n,function(){tap=Date.now()},true)});
+function watch(id){var box=document.getElementById(id);if(!box)return;new MutationObserver(function(ms){var k=String(VIEW)+'|'+DAYTAB+'|'+((BOARD&&BOARD.id)||'');var s=since[id];
+  if(!s||s.k!==k){since[id]={k:k,t:Date.now()};return}
+  if(Date.now()-s.t<250||Date.now()-tap<600)return;
+  box.getAnimations({subtree:true}).forEach(function(a){try{if(a.animationName&&a.animationName!=='skin9'&&a.effect.getTiming().iterations!==Infinity&&a.playState!=='finished')a.finish()}catch(z){}})
+}).observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}
+watch('tk');watch('ntl')})();
 </script></body></html>
