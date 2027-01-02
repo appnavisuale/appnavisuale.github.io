@@ -20,7 +20,7 @@ const run1 = async () => {
     for (const f of ['openLink', 'openTelegramLink']) window.Telegram.WebApp[f] = () => calls.push('open');
     for (const f of ['revLoad', 'needTasks']) window[f] = () => {};
     window.REV = null; window.MGT = []; window.TODAY = { at: '12:00', name: 'Тест', dash: { date: 'суббота, 1 января', pubs: [] } }; window.VIEW = 'day';
-    const mk = k => ({ k, id: k === 'ltk' ? 'a|1|2' : k === 'agw' ? 'st' : k + '1', n: k + '1', t: 'Дело ' + k, x: 'Дело ' + k, s: 'строка', w: 'сегодня', p: 'Проект', pn: 'P', code: 'P', c: 'x', u: 'https://example.com', board: 'b1',
+    let mk = k => ({ k, id: k === 'ltk' ? 'a|1|2' : k === 'agw' ? 'st' : k + '1', n: k + '1', t: 'Дело ' + k, x: 'Дело ' + k, s: 'строка', w: 'сегодня', p: 'Проект', pn: 'P', code: 'P', c: 'x', u: 'https://example.com', board: 'b1',
       fav: ['Отзывы'], btns: [{ t: 'Понятно', d: 'ok' }], ps: ['P'], html: 'x', tot: 1, top: [], days: [{ d: '2026-01-01', v: 1 }],
       list: [{ n: 'P', p: 'Проект', t: 'пункт', need: 1, ok: 0, vk: 'ok', i: { sum: 1, lk: [] } }], it: [{ x: 'a', t: 'b' }] });
     const dia = j => ({ p: 'Проект ' + j, who: 'Тест', tg: 'test', task: 'Задача', sum: 10, r: j, no: j, lk: [], v: { ok: 1, t: 'видит' } });
@@ -29,7 +29,7 @@ const run1 = async () => {
     const showLead = async k => { closeSheets(); window.SB.lead = 1; window.VIEW = 'day'; window.NEEDT = []; window.DLT = []; window.DIA9 = null; window.NDP9 = {}; window.DSH9 = null;
       window.NX = { need: k === 'diag' ? [] : [mk(k)], ev: [] }; window.REV = k === 'diag' ? { ok: [dia(1), dia(2)], eye: [], no: [] } : null; window.RVD9 = {}; localStorage.removeItem('nv:nx'); dashDraw(); await S(20); const el = document.getElementById('dsnd'); if (!el) return null; el._h = ''; el.innerHTML = ''; ntNeed(); return el.querySelector('.nd9'); };
     const showTeam = async k => { closeSheets(); window.SB.lead = 0; window.VIEW = 'day'; window.MGT = []; window.ND9I = 0; window.NX = { need: [mk(k)], ev: [] }; localStorage.removeItem('nv:nx'); host._h = ''; host.innerHTML = ''; mgrNeed(host); await S(20); return host.querySelector('.nd9'); };
-    for (const [who, list, show] of [['', LEAD, showLead], ['у команды ', TEAM, showTeam], ['', ['diag'], showLead]]) for (const k of list) {
+    for (const [who, list, show] of [['', LEAD, showLead], ['у команды ', TEAM, showTeam], ['', ['diag'], showLead], ['с выбором ', ['ldn'], async k => { const o = mk; mk = j => Object.assign(o(j), { acts: [['n', 'Не надо'], ['y', 'Заказать']] }); const r = await showLead(k); mk = o; return r; }]]) for (const k of list) {
       let card; errs.length = 0;
       try { card = await show(k); } catch (e) { bad.push(who + k + ' — карточка не рисуется, ' + e.message); continue; }
       if (!card) { bad.push(who + k + ' — карточка не показалась'); continue; }
